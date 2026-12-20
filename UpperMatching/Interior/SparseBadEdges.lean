@@ -2,10 +2,10 @@ import UpperMatching.Interior.BadEdges.Moment
 import UpperMatching.Interior.Assembly
 
 /-!
-# Lemma 4.7: the set of bad edges is sparse
+# Lemma 3.9: the set of bad edges is sparse
 
-`sparseBadEdges_of : BoundedDeletion → BoundedDeletionEdges → SparseBadEdges`
-(`proof.md`, lines 430–452).  Only `BoundedDeletionEdges` (with at most three edges) is used.
+`sparseBadEdges_of : BoundedDeletion → BoundedDeletionEdges → SparseBadEdges`.
+Only `BoundedDeletionEdges` (with at most three edges) is used.
 
 The proof for one instance is in `Interior/BadEdges/`:
 * `Count.lean`: step 1, `geo_count` (at least `d⁴/80` configurations for `d ≥ 800`);
@@ -51,7 +51,7 @@ namespace UpperMatching
 
 open BadEdges
 
-/-- Lemma 4.7 (`proof.md`, lines 430–452): under the hypotheses of Lemma 4.6, `b₀ / d` is
+/-- Lemma 3.9: under the hypotheses of Lemma 3.8, `b₀ / d` is
 negligible. -/
 theorem sparseBadEdges_of (_hbd : BoundedDeletion) (hbe : BoundedDeletionEdges) :
     SparseBadEdges := by

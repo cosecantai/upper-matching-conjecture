@@ -1,9 +1,9 @@
 import UpperMatching.Fixed.Reveal
 
 /-!
-# Section 6.3 (Lemma 6.4): moments of independent retention indicators
+# Lemma 5.4: moments of independent retention indicators
 
-Tools for the proof of `RevealLabelBound` (`proof.md` 690–727).  Everything is about the
+Tools for the proof of `RevealLabelBound`.  Everything is about the
 expectation `bernE p F` of a function `F` of the random set `R` of retained rows (each row is
 retained independently with probability `p`).
 

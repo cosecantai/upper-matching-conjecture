@@ -2,22 +2,22 @@ import UpperMatching.Interior.Edits.Regime
 import UpperMatching.Interior.BlockScale
 
 /-!
-# Lemma 4.9: signed edits (`proof.md`, C.8, lines 473–521)
+# Lemma 3.12: signed edits
 
 `signedEdits_of : CentralMass → SignedEdits`: on a sequence of saddles with `m = N - k → ∞`,
-`1/d` negligible and a labelling of the benchmark with `a/d` negligible, the inequality (C.1)
+`1/d` negligible and a labelling of the benchmark with `a/d` negligible, the inequality (3.4)
 holds with every factor `ε > 0` for all large indices.
 
 The proof is in the files of `Interior/Edits`:
 
-* `Expansion.lean`: the signed expansion (C.13) over the sets of changed edges;
+* `Expansion.lean`: the signed expansion over the sets of changed edges;
 * `Block.lean`: the residual block estimate `(d x)^s F_{H-U}(x) ≤ 2^s F_H(x)` and the residual
   polynomials of one or two removed vertices in a labelled benchmark;
-* `Linear.lean`: the block identities behind (C.14)/(C.15) and the dominated polynomials;
-* `Paired.lean`: the two paired contributions `L2`, `L3`: their values (C.14) and their
-  decompositions (C.15);
+* `Linear.lean`: the block identities behind (3.44)/(3.46) and the dominated polynomials;
+* `Paired.lean`: the two paired contributions `L2`, `L3`: their values (3.44) and their
+  decompositions (3.46);
 * `Core.lean`: the remainder, and the deterministic estimate `Edits.core` for one instance;
-* `Regime.lean`: the integral over the circle and (C.1) for one instance (`Edits.C1_signed`).
+* `Regime.lean`: the integral over the circle and (3.4) for one instance (`Edits.C1_signed`).
 
 This file checks the hypotheses of `Edits.C1_signed` for large indices.
 -/
@@ -28,7 +28,7 @@ open scoped Classical Real Topology
 
 namespace UpperMatching
 
-/-- **Lemma 4.9** (`proof.md`, lines 473–521) from the central mass of Lemma 4.2. -/
+/-- **Lemma 3.12** from the central mass of Lemma 3.3(iv). -/
 theorem signedEdits_of (hcm : CentralMass) : SignedEdits := by
   intro S k x a hs hm hd ha hedit ε hε
   obtain ⟨c, hc, K, hK⟩ := hcm

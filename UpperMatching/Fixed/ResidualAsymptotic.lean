@@ -1,9 +1,9 @@
 import UpperMatching.Fixed.Residual.Asymp
 
 /-!
-# Lemma 6.6, (D.11): the asymptotic form of the residual counts
+# Lemma 5.7(ii): the asymptotic form of the residual counts
 
-`residualAsymptotic : ResidualAsymptotic` (`proof.md` 771–779, proof 785–789; article (28)): for
+`residualAsymptotic : ResidualAsymptotic`: for
 a paired labelling with class sizes `d ± C` and a set `T` of `2h` vertices,
 `|d^h m_{k-h}(K₀ - T) / Z - tcoef r L (b - q(T))| ≤ C' / d`, with `k = dr - L`,
 `Z = (d!)^r d^L`, `C' = 16 r B² (2r)^{2L}`, `B = C + 2h + 2L`, for
@@ -11,7 +11,7 @@ a paired labelling with class sizes `d ± C` and a set `T` of `2h` vertices,
 
 ## Route
 
-As in the source, but organised by the numbers of edges per pair instead of the choice of the
+As in the paper, but organised by the numbers of edges per pair instead of the choice of the
 uncovered vertices.
 
 * Exact count (`Residual.count_paired`): the complete model minus `T` is the disjoint union of
@@ -69,7 +69,7 @@ lemma chargeSum_sub {V : Type*} [Fintype V] {r : ℕ} (cls : V → Fin r × Bool
 end Residual
 
 open Residual in
-/-- **Lemma 6.6, (D.11)**. -/
+/-- **Lemma 5.7(ii)**. -/
 theorem residualAsymptotic : ResidualAsymptotic := by
   intro r L hr hL C h
   obtain ⟨B, hB⟩ : ∃ B, B = C + 2 * h + 2 * L := ⟨_, rfl⟩

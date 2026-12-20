@@ -2,7 +2,7 @@ import UpperMatching.Interior.Defs
 import UpperMatching.OneBlock
 
 /-!
-# Lemma 4.4, step 1: logarithmic derivatives count path-injective tree maps
+# Lemma 3.5, step 1: logarithmic derivatives count path-injective tree maps
 
 `G` is a graph on a finite vertex set.  A *state* is a vertex `v` together with the list `anc` of
 its ancestors (the most recent first).  `tl G n v anc` is the number of maps of plane rooted
@@ -12,7 +12,7 @@ recursion that splits off the first child of the root and its subtree:
 `tl (n+1) v anc = ∑_{w ∼ v, w ∉ anc} ∑_{m ≤ n} tl m w (v :: anc) · tl (n-m) v anc`.
 
 * `ser_mul_matchPoly`: the generating series of `(-1)^n tl n v anc` is the ratio
-  `F_{G - anc - v} / F_{G - anc}` of matching polynomials (`proof.md`, line 337).
+  `F_{G - anc - v} / F_{G - anc}` of matching polynomials.
 * `logDerivCoeff_matchPoly`: `j [z^j] log F_G = (-1)^{j-1} (1/2) ∑_v tl j v []`.
 * `tl_le`: `tl n v anc ≤ catalan n · d^n ≤ (4d)^n` in a graph of maximum degree `d`.
 -/
@@ -117,7 +117,7 @@ lemma filter_erase_eq_av (v : V) (anc : List V) :
     not_or]
   exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨fun hw => G.loopless.irrefl v (hw ▸ h.1), h.2⟩, h.1⟩⟩
 
-/-- The series of `tl` is the ratio `F_{G - anc - v} / F_{G - anc}` (`proof.md`, line 337). -/
+/-- The series of `tl` is the ratio `F_{G - anc - v} / F_{G - anc}`. -/
 theorem ser_mul_matchPoly (v : V) (anc : List V) (hv : v ∉ anc) :
     ser G v anc * ((matchPoly G (anc.toFinset)ᶜ : ℚ[X]) : PowerSeries ℚ)
       = ((matchPoly G ((v :: anc).toFinset)ᶜ : ℚ[X]) : PowerSeries ℚ) := by
@@ -166,9 +166,9 @@ lemma sum_matchPoly_erase :
   rw [this]
   ring
 
-/-- The identity of `proof.md`, line 336: `j [z^j] log F_G(z) = (-1)^{j-1} P_j` with
-`2 P_j = ∑_v tl j v []` the number of path-injective maps of plane rooted trees with `j`
-edges. -/
+/-- The identity of step 1 of the proof of Lemma 3.5:
+`j [z^j] log F_G(z) = (-1)^{j-1} P_j` with `2 P_j = ∑_v tl j v []` the number of
+path-injective maps of plane rooted trees with `j` edges. -/
 theorem logDerivCoeff_matchPoly (j : ℕ) (hj : 1 ≤ j) :
     logDerivCoeff (matchPoly G Finset.univ) j
       = -((-1) ^ j * (∑ v : V, (tl G j v [] : ℚ))) / 2 := by
@@ -204,7 +204,7 @@ theorem logDerivCoeff_matchPoly (j : ℕ) (hj : 1 ≤ j) :
   unfold logDerivCoeff
   linarith
 
-/-! ### The crude bound (`proof.md`, line 341) -/
+/-! ### The crude bound -/
 
 /-- A convolution of two sequences bounded by `catalan m · d^m`. -/
 lemma conv_le {a b : ℕ → ℕ} {d n : ℕ} (ha : ∀ m ≤ n, a m ≤ catalan m * d ^ m)

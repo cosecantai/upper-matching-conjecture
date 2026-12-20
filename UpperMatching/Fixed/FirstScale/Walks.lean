@@ -3,8 +3,8 @@ import UpperMatching.Fixed.Statements
 /-!
 # The vacancy coefficients are strictly largest at charge zero
 
-`proof.md`, line 835: "the bracketed leading integral `⟨T(z)(1 - Re z^q)⟩` has a strictly
-positive minimum over these finitely many charges".  Here `⟨T z^{-w}⟩ = tcoef r L w` is the
+The leading integral `⟨T(z)(1 - Re z^q)⟩` is strictly positive for the finitely many charges
+`q` of added edges ((5.30)).  Here `⟨T z^{-w}⟩ = tcoef r L w` is the
 number of words of length `2L` in the `2r` classes with total charge `w`, divided by `(2L)!`.
 
 We prove `tcoef r L w + 1/(2L)! ≤ tcoef r L 0` for every `w ≠ 0` without integrals: a word of

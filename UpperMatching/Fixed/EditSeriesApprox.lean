@@ -2,9 +2,9 @@ import UpperMatching.Fixed.EditExpansion
 import UpperMatching.Fixed.EditBalance
 
 /-!
-# (D.13): the edit series approximates `m_k(G) / Z`
+# Lemma 5.10(i): the edit series approximates `m_k(G) / Z`
 
-`proof.md`, lines 804–812 (article (30)), resting on (D.9)–(D.12).  For a `d`-regular graph `G`
+Resting on (5.22), Lemma 5.7 and Lemma 5.9(i).  For a `d`-regular graph `G`
 on `2 d r` vertices with a paired cell structure (class sizes `d ± C`, at most `C d` added
 edges), `k = d r - L`, `Z = (d!)^r d^L` and `d ≥ d₀(r, L, C, ε)`:
 
@@ -12,7 +12,7 @@ edges), `k = d r - L`, `Z = (d!)^r d^L` and `d ≥ d₀(r, L, C, ε)`:
 
 the sum over all matchings `S` in the set `ℰ = E(G) Δ E(K_0)` of changed edges.
 
-Proof (the one of the source, with the constants made explicit).
+Proof (the one of the paper).
 
 * `|ℰ| ≤ c₃ d` with `c₃ = 2C + 2rC + rC²`: there are at most `C d` added edges, and by the
   second identity of `EditBalance` the missing edges are at most
@@ -108,7 +108,7 @@ lemma tcoef_le (r L : ℕ) (w : Fin r → ℤ) :
   gcongr
   exact_mod_cast Finset.card_le_univ _
 
-/-- The number of changed edges is `O(d)`: at most `C d` added edges and, by (D.12), at most
+/-- The number of changed edges is `O(d)`: at most `C d` added edges and, by Lemma 5.9(i), at most
 `C d + 2 r C d + r C²` missing edges. -/
 lemma card_changed_le {r : ℕ} {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {d C : ℕ} (hd : 1 ≤ d) (hreg : G.IsRegularOfDegree d) (hV : Fintype.card V = 2 * d * r)
@@ -136,7 +136,8 @@ lemma card_changed_le {r : ℕ} {V : Type} [Fintype V] (G : SimpleGraph V) [Deci
 end Approx
 
 open Approx in
-/-- **(D.13)** from the residual bound (D.10) and the residual asymptotics (D.11). -/
+/-- **Lemma 5.10(i)** from the residual bound (Lemma 5.7(i)) and the residual asymptotics
+(Lemma 5.7(ii)). -/
 theorem editSeriesApprox_of (hres : ResidualBound) (hasym : ResidualAsymptotic) :
     EditSeriesApprox := by
   intro r L hr hL C ε hε
@@ -179,7 +180,7 @@ theorem editSeriesApprox_of (hres : ResidualBound) (hasym : ResidualAsymptotic) 
   have hEcard : ((edgesIn (symmDiff G (modelGraph cls partner)) Finset.univ).card : ℝ)
       ≤ (c₃ : ℝ) * d := by
     exact_mod_cast card_changed_le G hdpos hreg hV cls hstr
-  -- the exact expansion (D.9), in real numbers
+  -- the exact expansion (5.22), in real numbers
   have hexp : (matchCount G (d * r - L) : ℝ)
       = ∑ S ∈ editFam G (modelGraph cls partner), if S.card ≤ d * r - L then
           (editSign (modelGraph cls partner) S : ℝ)

@@ -28,33 +28,33 @@ def blockGraph (d r : ℕ) : SimpleGraph (Fin r × (Fin d ⊕ Fin d)) where
   symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
   loopless := ⟨fun _ h => h.2.ne rfl⟩
 
-/-- **Theorem A.**  One threshold for all degrees and all matching sizes. -/
+/-- **Theorem 1.1.**  One threshold for all degrees and all matching sizes. -/
 def UpperMatchingOfLargeOrder : Prop :=
   ∃ n₀ : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d r k : ℕ),
     G.IsRegularOfDegree d → Fintype.card V = 2 * d * r → n₀ ≤ Fintype.card V →
       matchCount G k ≤ matchCount (blockGraph d r) k
 
-/-- Proposition 3.1: perfect matchings. -/
+/-- Proposition 2.2: perfect matchings. -/
 def MatchCountPerfectLe : Prop :=
   ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d r : ℕ),
     G.IsRegularOfDegree d → Fintype.card V = 2 * d * r →
       matchCount G (d * r) ≤ d.factorial ^ r
 
-/-- Corollary 5.3: a violation has boundedly many blocks and boundedly many vacancies. -/
+/-- Corollary 4.4: a violation has boundedly many blocks and boundedly many vacancies. -/
 def Localization : Prop :=
   ∃ C : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d r k : ℕ),
     G.IsRegularOfDegree d → Fintype.card V = 2 * d * r →
     matchCount (blockGraph d r) k < matchCount G k →
       1 ≤ r ∧ r ≤ C ∧ k < d * r ∧ d * r - k ≤ C
 
-/-- Theorem 6.1: fixed block count and vacancy count, large degree. -/
+/-- Theorem 5.1: fixed block count and vacancy count, large degree. -/
 def FixedParameters : Prop :=
   ∀ r L : ℕ, 0 < r → 0 < L →
     ∃ d₀ : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ),
       d₀ ≤ d → G.IsRegularOfDegree d → Fintype.card V = 2 * d * r →
         matchCount G (d * r - L) ≤ matchCount (blockGraph d r) (d * r - L)
 
-/-- Section 7: Theorem A is the combination of Corollary 5.3 and Theorem 6.1. -/
+/-- Section 6: Theorem 1.1 is the combination of Corollary 4.4 and Theorem 5.1. -/
 theorem upperMatchingOfLargeOrder_of (hloc : Localization) (hfix : FixedParameters) :
     UpperMatchingOfLargeOrder := by
   obtain ⟨C, hC⟩ := hloc

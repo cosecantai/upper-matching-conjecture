@@ -2,13 +2,13 @@ import UpperMatching.Interior.Statements
 import UpperMatching.Block
 
 /-!
-# Proposition 5.1: the fixed-size bound
+# Proposition 4.1: the fixed-size bound
 
-`proof.md`, lines 535–561 (E.1).  For every fixed size `k` there is `N₀` with
+For every fixed size `k` there is `N₀` with
 `m_k(G) ≤ m_k(H)` for all `d`-regular graphs `G` on `2 d r` vertices with `N = d r ≥ N₀`, where
 `H = r · K_{d,d}`.
 
-The route is the discrete form of the source argument.  With `c_j(F) = [z^j] z F'/F`
+With `c_j(F) = [z^j] z F'/F`
 (`logDerivCoeff`), the identity `z F' = (z F'/F) F` gives the recurrence
 `j m_j = ∑_{i=1}^{j} c_i m_{j-i}` (`FixedSizeAux.coeff_recurrence`).  Subtracting the recurrences
 of the two graphs, the differences `Δ_j = m_j(H) - m_j(G)` satisfy
@@ -591,7 +591,7 @@ end Instance
 
 end FixedSizeAux
 
-/-- **Proposition 5.1** (`proof.md`, lines 535–561): the fixed-size bound, from the rooted-tree
+/-- **Proposition 4.1**: the fixed-size bound, from the rooted-tree
 expansion.  (The assertion `NoDefect` is not needed on this route: when `T = U = 0` the
 recurrence gives `m_k(H) = m_k(G)` directly.) -/
 theorem fixedSize_of (htree : TreeExpansion) : FixedSize := by

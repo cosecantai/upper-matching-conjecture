@@ -1,10 +1,9 @@
 import UpperMatching.Fixed.Label.Core
 
 /-!
-# Section 6.3: the probabilistic core of Lemma 6.4 (`RevealLabelBound`)
+# The probabilistic core of Lemma 5.4 (`RevealLabelBound`)
 
-`revealLabelBound_of : MarginalBound → LabelCost → RevealLabelBound` (`proof.md` 690–727,
-(D.6), (D.7); article Section 6.3).
+`revealLabelBound_of : MarginalBound → LabelCost → RevealLabelBound` ((5.13), (5.15)).
 
 If the adjacency matrix of `H` (at most `κ d` vertices, degrees in `[d - C, d]`, permanent gap at
 most `B`) has an eigenvalue `μ d` with `|μ| ≥ 9/10` and `d (1 - μ²) > M`, then
@@ -264,8 +263,8 @@ theorem revealJ_ge_of_mode {W : Type*} [Fintype W] [DecidableEq W] (H : SimpleGr
 
 end Label
 
-/-- **The probabilistic core of Lemma 6.4**, from the marginal bound (D.2) and the label cost
-of Lemma 6.2. -/
+/-- **The probabilistic core of Lemma 5.4**, from the marginal bound (Lemma 5.2(iii)) and the label
+cost (Lemma 5.2(iv)). -/
 theorem revealLabelBound_of (hmar : MarginalBound) (hlab : LabelCost) : RevealLabelBound := by
   obtain ⟨m₀, hm⟩ := hmar
   obtain ⟨C₁, hC₁⟩ := hlab

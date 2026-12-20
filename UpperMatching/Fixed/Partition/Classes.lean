@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Partition.Codeg
 
 /-!
-# Lemma 6.5, combinatorial half: the classes (`proof.md` 747–753)
+# Lemma 5.5(ii): the classes
 
 `G` has all degrees `d` (`Reg G d`) and total defect `∑_u defect G d u ≤ K d³`.
 

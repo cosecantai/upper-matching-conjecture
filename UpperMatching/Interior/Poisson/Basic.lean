@@ -1,7 +1,7 @@
 import UpperMatching.Interior.Bernoulli
 
 /-!
-# Poisson approximation for sums of independent trials (`proof.md`, E.2, lines 573–583)
+# Poisson approximation for sums of independent trials
 
 Shared lemmas for `Interior/PoissonMass.lean` and `Interior/BoundedDeficit.lean`.
 

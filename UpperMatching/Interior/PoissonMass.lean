@@ -2,7 +2,7 @@ import UpperMatching.Interior.Statements
 import UpperMatching.Interior.Poisson.Basic
 
 /-!
-# Theorem 5.2, the reference probability (`proof.md`, E.2, line 575)
+# Lemma 4.2(i): the reference probability
 
 `poissonMass : PoissonMass`: on a sequence of saddles with a constant number `s₀ ≥ 1` of
 vacancies and `r → ∞`, `p_H(x, k) → e^{-s₀} s₀^{s₀} / s₀!`.
@@ -101,7 +101,7 @@ theorem abs_pprob_FH_sub_poisson_le (Γ : Inst) {k s₀ : ℕ} {x : ℝ} (hs : �
 end Poisson
 
 open Poisson in
-/-- Theorem 5.2, the reference probability (`proof.md`, line 575). -/
+/-- Lemma 4.2(i), the reference probability. -/
 theorem poissonMass : PoissonMass := by
   intro s₀ hs₀ S k x hsad hk hr
   have hR : Tendsto (fun n => ((S n).r : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp hr

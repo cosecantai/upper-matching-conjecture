@@ -3,7 +3,7 @@ import UpperMatching.Interior.Section3
 import UpperMatching.Interior.PoissonMass
 
 /-!
-# Theorem 5.2, deficits bounded above (`proof.md`, E.2, lines 577–583)
+# Lemma 4.2(ii): deficits bounded above
 
 `boundedDeficit : BoundedDeficit`: on a sequence of saddles with a constant number `s₀ ≥ 1` of
 vacancies, `r → ∞` and `D(x) ≤ D₁`, the integral of `|φ_H - φ_G|` over `[-π, π]` tends to `0`.
@@ -456,7 +456,7 @@ theorem norm_pchar_FH_sub_FG_le (Γ : Inst) {k s₀ : ℕ} {x D₁ : ℝ} (hs : 
 end Poisson
 
 open Poisson in
-/-- Theorem 5.2, deficits bounded above (`proof.md`, lines 577–583).  The lower bound `η` on the
+/-- Lemma 4.2(ii), deficits bounded above.  The lower bound `η` on the
 deficit is not used. -/
 theorem boundedDeficit : BoundedDeficit := by
   intro s₀ hs₀ S k x hsad hk hr hbd

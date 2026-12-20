@@ -3,9 +3,9 @@ import UpperMatching.Interior.Round.Count
 import UpperMatching.Interior.Round.Build
 
 /-!
-# Rounding the good edges (the deterministic part of Lemma 4.8)
+# Rounding the good edges (Lemma 3.10)
 
-`proof.md`, lines 463–471.  If the number `b₀` of bad edges is at most `d / 100`, the number of
+If the number `b₀` of bad edges is at most `d / 100`, the number of
 triangles at most `d³ / 100` and the number `U` of three-edge paths with nonadjacent ends at most
 `d⁴ / 100`, and `d ≥ 1`, then the benchmark can be labelled on the vertices of `G` so that it
 contains every good edge: `Γ.EditWithin Γ.b0`.
@@ -51,8 +51,7 @@ theorem editWithin_of_le (Γ : Inst) (hd : 0 < Γ.d) (hb : 20 * Γ.b0 ≤ Γ.d)
 
 end Round
 
-/-- **Rounding the good edges** (the deterministic part of Lemma 4.8; `proof.md`,
-lines 463–471), with `θ = 1/100` and `d₀ = 1`. -/
+/-- **Rounding the good edges** (Lemma 3.10), with `θ = 1/100` and `d₀ = 1`. -/
 theorem rounding : Rounding := by
   refine ⟨1 / 100, by norm_num, 1, ?_⟩
   intro Γ hd hb hT hU

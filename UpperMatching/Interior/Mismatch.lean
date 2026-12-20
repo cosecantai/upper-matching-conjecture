@@ -3,7 +3,7 @@ import UpperMatching.Interior.Mismatch.Dual
 import UpperMatching.Interior.Mismatch.Exchange
 
 /-!
-# Lemma 4.5: the quantitative mismatch bound (`proof.md`, C.4, lines 355–400)
+# Lemma 3.7: the quantitative mismatch bound
 
 `mismatch : Mismatch`: for a `d`-regular graph on `2 d r` vertices and a real activity
 `0 < y ≤ d`, `E W ≤ 200 d (d/y)² Δ(y)`.
@@ -28,7 +28,7 @@ lemma aeval_mu (a b : ℕ) (y : ℝ) :
       ((a.choose k : ℝ) * (b.choose k : ℝ) * (k.factorial : ℝ)) * y ^ k := by
   simp [mu, map_sum]
 
-/-- `g ≥ 1/2` for `y ≤ d` (`proof.md`, line 392), in the form `b(y) ≤ 2 d (b(y) - y b'(y)/d)`. -/
+/-- `g ≥ 1/2` for `y ≤ d`, in the form `b(y) ≤ 2 d (b(y) - y b'(y)/d)`. -/
 lemma block_le_two_mul {d : ℕ} (hd : 1 ≤ d) {y : ℝ} (hy : 0 ≤ y) (hyd : y ≤ d) :
     aeval y (blockPoly d) ≤ 2 * d * aeval y (cPoly d) := by
   obtain ⟨n, rfl⟩ : ∃ n, d = n + 1 := ⟨d - 1, by omega⟩
@@ -96,9 +96,9 @@ lemma aeval_derivative_blockPoly (d : ℕ) (y : ℝ) :
     aeval y (derivative (blockPoly d)) = (derivative (blockR d)).eval y := by
   rw [blockR, derivative_map, eval_map_algebraMap]
 
-/-! ### The real dual (`proof.md`, lines 367–371 and 388–399) -/
+/-! ### The real dual -/
 
-/-- The recurrence (C.7) for the values at `y` of the dual polynomials of Lemma 3.4
+/-- The recurrence (3.28) for the values at `y` of the dual polynomials of Lemma 2.5
 (not normalized by `b(y)`). -/
 lemma real_dual (d : ℕ) (y : ℝ) (f : ℕ → ℚ[X])
     (hrec : ∀ i, i ≤ d →
@@ -204,7 +204,7 @@ lemma commonFree_eq (Γ : Inst) (M : Finset (Sym2 Γ.V)) (u v : Γ.V) :
   congr
 
 /-- The bound for one matching: `κ W(M)` is at most the sum of the real summands over the
-ordered matched edges (`proof.md`, line 400). -/
+ordered matched edges. -/
 lemma W_le (Γ : Inst) {F : ℕ → ℝ} {κ : ℝ} (hκ : 0 ≤ κ)
     (hz : ∀ k, k + 2 ≤ Γ.d → κ / (((k : ℝ) + 1) * ((k : ℝ) + 2)) ≤ F k - F (k + 1))
     {M : Finset (Sym2 Γ.V)} (hM : M ∈ matchFam Γ.G Finset.univ) :
@@ -246,7 +246,7 @@ lemma W_le (Γ : Inst) {F : ℕ → ℝ} {κ : ℝ} (hκ : 0 ≤ κ)
 end MismatchAux
 
 open MismatchAux OneBlock in
-/-- **Lemma 4.5** (`proof.md`, C.4, equation (C.6)): `E W ≤ 200 d (d/y)² Δ(y)`. -/
+/-- **Lemma 3.7** (inequality (3.25)): `E W ≤ 200 d (d/y)² Δ(y)`. -/
 theorem mismatch : Mismatch := by
   intro Γ y hy hyd
   have hd : 1 ≤ Γ.d := by

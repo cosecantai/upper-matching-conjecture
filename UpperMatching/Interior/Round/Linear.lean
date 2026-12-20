@@ -3,7 +3,7 @@ import UpperMatching.Interior.Defs
 /-!
 # Rounding the good edges: the linear-algebra step
 
-`proof.md`, lines 463–465.  For an instance `Γ` (a `d`-regular graph) we work with the adjacency
+Step 1 of the proof of Lemma 3.10.  For an instance `Γ` (a `d`-regular graph) we work with the adjacency
 operator `op` on functions `Γ.V → ℝ` (not divided by `d`), and prove by Cauchy–Schwarz and double
 counting, without spectral theory:
 
@@ -185,9 +185,9 @@ lemma walk5_eq_ip (u v : Γ.V) : (Γ.walk5 u v : ℝ) = ip Γ (row2 Γ u) (row3 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun w _ => (key w).symm
 
-/-- The linear-algebra step (`proof.md`, lines 463–465): if `w` is joined to both `u` and `v` by
+/-- The linear-algebra step: if `w` is joined to both `u` and `v` by
 at least `(39/40) d⁴` walks with five edges, then `u` and `v` have at least `9 d / 10` common
-neighbours.  (The source obtains `4 d / 5`.) -/
+neighbours. -/
 theorem cn_ge_of_walk {u v w : Γ.V} (hu : 39 * Γ.d ^ 4 ≤ 40 * Γ.walk5 u w)
     (hv : 39 * Γ.d ^ 4 ≤ 40 * Γ.walk5 v w) : 9 * Γ.d ≤ 10 * cn Γ u v := by
   rcases Nat.eq_zero_or_pos Γ.d with hd0 | hdpos

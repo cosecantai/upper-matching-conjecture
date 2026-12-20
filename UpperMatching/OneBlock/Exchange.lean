@@ -1,7 +1,7 @@
 import UpperMatching.OneBlock.Dual
 
 /-!
-# The one-block inequality: the graph side (Lemma 3.3)
+# The one-block inequality: the graph side (Lemma 2.4)
 
 `G` is a graph on a finite vertex set in which every vertex has `d` neighbours.  For a matching
 `M`, a vertex is *free* if no edge of `M` covers it, and `fdeg G M u` is the number of free
@@ -424,7 +424,7 @@ lemma sum_second (f : ℕ → ℚ[X]) :
   rw [sum_erase_const, fdeg]
   ring
 
-/-- **Lemma 3.3 in dual form.**  For a family `f` that decreases coefficientwise along
+/-- **Lemma 2.4 in dual form.**  For a family `f` that decreases coefficientwise along
 `0, …, d - 1`, the dual sum has nonnegative coefficients. -/
 theorem exchange_nn (f : ℕ → ℚ[X])
     (hf : ∀ i j, i ≤ j → j + 1 ≤ d → Nn (f i - f j)) :

@@ -3,9 +3,7 @@ import UpperMatching.Fixed.Loss.MatchPoly
 import UpperMatching.Fixed.Loss.Fourier
 
 /-!
-# Lemma 6.7: the edit series as an average of `T z^{-b} W(z)` over the finite torus
-
-`proof.md`, lines 795–812 ((D.12), the definition of `W`, the main term of (D.13)).
+# Lemma 5.10(ii): the edit series as an average of `T z^{-b} W(z)` over the finite torus
 
 For a paired labelling `cls : V → Fin r × Bool` with complete model `K`:
 
@@ -15,12 +13,12 @@ For a paired labelling `cls : V → Fin r × Bool` with complete model `K`:
   (`qe_model`), and for an added edge it is `q(x) + q(y)` for two classes that are not partners
   (`qe_added`); the charge of the ends of a matching is the sum of the charges of its edges
   (`chargeSum_cover`);
-* `wgt cls d θ e = ε_e z^{q(e)} / d` is the weight `w_e(z)` of the source, and
+* `wgt cls d θ e = ε_e z^{q(e)} / d` is the weight `w_e(z)` of the paper, and
   `mpoly (wgt cls d θ) (chg G cls)` is `W(z)`;
 * `editSeries_eq_avg`: `editSeries = M^{-r} ∑_k T(θ_k) z_k^{-b} W(z_k)` over the grid, for
   `M > 2 |V| + 2 L`;
 * `editSeries_le_avg`: hence `editSeries ≤ M^{-r} ∑_k T(θ_k) |W(z_k)|`, since `T ≥ 0`;
-* the consequences of (D.12) that are used: `edge_balance` (`| |E_+| - |E_-| | ≤ r C²`),
+* the consequences of Lemma 5.9(i) that are used: `edge_balance` (`| |E_+| - |E_-| | ≤ r C²`),
   `card_missing_at_add` (the missing edges at `v` and the partner degree of `v` add up to the
   size of the partner class), `card_added_at_le` (at most `d` added edges at a vertex).
 -/
@@ -210,7 +208,7 @@ theorem editSeries_le_avg (G : SimpleGraph V) (cls : V → Fin r × Bool) (d L :
           * mpoly (wgt cls d (ang M k)) (chg G cls)‖ := Complex.re_le_norm _
     _ = ‖mpoly (wgt cls d (ang M k)) (chg G cls)‖ := by rw [norm_mul, norm_chi, one_mul]
 
-/-! ### The consequences of (D.12) -/
+/-! ### The consequences of Lemma 5.9(i) -/
 
 lemma sum_card_classOf (cls : V → Fin r × Bool) :
     ∑ j : Fin r, ((classOf cls (j, true)).card + (classOf cls (j, false)).card)
@@ -263,7 +261,7 @@ lemma abs_sum_prod_sub_le {d C : ℕ} (cls : V → Fin r × Bool) (hV : Fintype.
     _ = r * (C : ℤ) ^ 2 := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-/-- **(D.12), first part**: `| |E_+| - |E_-| | ≤ r C²`. -/
+/-- **(5.26), first part**: `| |E_+| - |E_-| | ≤ r C²`. -/
 lemma edge_balance {G : SimpleGraph V} [DecidableRel G.Adj] {d C : ℕ}
     (hreg : G.IsRegularOfDegree d) (hV : Fintype.card V = 2 * d * r) (cls : V → Fin r × Bool)
     (hsz : CellSizes cls d C) :

@@ -2,14 +2,13 @@ import UpperMatching.Interior.Edits.Regime
 import UpperMatching.Interior.BlockScale
 
 /-!
-# Theorem 5.2, the parallel step: edits with a fixed number of vacancies
-(`proof.md`, lines 585–595)
+# Lemma 4.2(iii): edits with a fixed number of vacancies
 
 `fewVacanciesEdits_of : PoissonMass → FewVacanciesEdits`: on a sequence of saddles with a
 constant number `s₀ ≥ 1` of vacancies, `r → ∞`, `d → ∞` and a labelling of the benchmark with
-`a/d → 0`, the inequality (C.1) holds with every factor `ε > 0` for all large indices.
+`a/d → 0`, the inequality (3.4) holds with every factor `ε > 0` for all large indices.
 
-The deterministic part is shared with Lemma 4.9 (`Interior/Edits`); the conclusion for one
+The deterministic part is shared with Lemma 3.12 (`Interior/Edits`); the conclusion for one
 instance is `Edits.C1_few`.  This file checks its hypotheses for large indices: the block gap
 is `g = s₀/r → 0`, the integral over the circle is at most `4 g η + 2ρ`, and the reference
 probability tends to the positive Poisson limit.
@@ -21,7 +20,7 @@ open scoped Classical Real Topology
 
 namespace UpperMatching
 
-/-- **Theorem 5.2, the parallel step** (`proof.md`, lines 585–595) from the Poisson limit of
+/-- **Lemma 4.2(iii)** from the Poisson limit of
 the reference probability. -/
 theorem fewVacanciesEdits_of (hpm : PoissonMass) : FewVacanciesEdits := by
   intro s₀ hs0 S k x a hs hk hr hd ha hedit ε hε

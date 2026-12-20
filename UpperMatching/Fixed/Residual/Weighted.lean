@@ -2,7 +2,7 @@ import UpperMatching.Fixed.Statements
 import UpperMatching.Interior.NoDefect
 
 /-!
-# Residual counts (Lemma 6.6): weighted matching sums
+# Residual counts (Lemma 5.7): weighted matching sums
 
 For a real weight `x`, `wsum G S x = ∑_M x^{|M|}` over the matchings of `G` inside `S` is the value
 at `x` of the matching polynomial of `G[S]`.

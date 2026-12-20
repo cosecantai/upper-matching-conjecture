@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Partition.Classes
 
 /-!
-# Lemma 6.5, combinatorial half: the pairing of the classes (`proof.md` 751–753)
+# Lemma 5.5(ii): the pairing of the classes
 
 `G` has all degrees `d`, total defect at most `K d³`, and `cls : V → ι` is a labelling whose
 restriction to the good vertices is the partition into classes (`Classes.lean`).

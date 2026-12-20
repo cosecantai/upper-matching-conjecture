@@ -1,19 +1,18 @@
 import UpperMatching.Fixed.Label.Setup
 
 /-!
-# Section 6.3 (Lemma 6.4): a near-unit mode, deterministic estimates ((D.6))
+# Lemma 5.4: a near-unit mode, deterministic estimates ((5.13))
 
 Let `f` be a real eigenvector of the adjacency matrix for the eigenvalue `μ d`, scaled by
 `∑ f_j² = d / 4`, with `9/10 ≤ |μ| ≤ 1`, in a graph with all degrees in `[d - C, d]`, `4 C ≤ d`,
-on at most `κ d` vertices (`proof.md` 694–702).  With `a_i = ∑_j P_{ij} f_j` (`rowAvg`):
+on at most `κ d` vertices.  With `a_i = ∑_j P_{ij} f_j` (`rowAvg`):
 
 * `|f_i| ≤ 1`, `|a_i| ≤ 1`, `|a_i - μ f_i| ≤ 2 C / d`;
 * `|∑_{i ∼ j} a_i - d μ² f_j| ≤ 2 C` and `|∑ a_i - ∑ f_j| ≤ 3 κ C`;
 * `∑ P_{ij} (f_j - a_i)² ≥ (1 - μ²) d / 4 - C - 5 κ C` (`energy_ge`);
 * `∑ P_{ij} (a_i - μ² f_j)² ≥ μ⁴ ∑ P_{ij} (f_j - a_i)²` (`slope_ge`).
 
-The source uses `b_j = ∑_i A_{ij} a_i / e_j`; here `b_j = μ² f_j`, which differs from it by
-`O(1/d)` and makes the second sum of (D.6) an exact computation.
+Here `b_j = μ² f_j`, which makes the second sum of (5.13) an exact computation.
 -/
 
 set_option linter.unusedSectionVars false
@@ -213,7 +212,7 @@ lemma abs_sum_rowAvg_sub_le (hd1 : 0 < d) (hd4 : 4 * C ≤ d)
   have := abs_add_le (∑ i, (rowAvg H f i - μ * f i)) ((μ - 1) * ∑ j, f j)
   linarith
 
-/-- The first sum of (D.6), from below. -/
+/-- The first sum of (5.13), from below. -/
 lemma energy_ge (hd1 : 0 < d) (hd4 : 4 * C ≤ d)
     (hcard : Fintype.card W ≤ κ * d) (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d)
     (hN : ∀ i, ∑ j ∈ H.neighborFinset i, f j = μ * (d : ℝ) * f i)
@@ -308,7 +307,7 @@ lemma energy_ge (hd1 : 0 < d) (hd4 : 4 * C ≤ d)
         field_simp
   nlinarith
 
-/-- The second sum of (D.6), with `b_j = μ² f_j`, is at least `μ⁴` times the first. -/
+/-- The second sum of (5.13), with `b_j = μ² f_j`, is at least `μ⁴` times the first. -/
 lemma slope_ge (hd1 : 0 < d) (hd4 : 4 * C ≤ d)
     (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d) (f : W → ℝ) (μ : ℝ) :
     μ ^ 4 * energy H f (rowAvg H f)

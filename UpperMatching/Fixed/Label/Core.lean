@@ -3,9 +3,9 @@ import UpperMatching.Fixed.Label.Mode
 import UpperMatching.Fixed.Label.Slope
 
 /-!
-# Section 6.3 (Lemma 6.4): the lower bound for `J(p)` from one near-unit mode
+# Lemma 5.4: the lower bound for `J(p)` from one near-unit mode
 
-`proof.md` 711–727.  The three ingredients
+The three ingredients
 
 * `two_mul_card_small_lt` (most witnesses have a large slope),
 * `bernE_labelV_le` (`𝔼 V ≤ 2 p X + O_p(1)`),
@@ -131,7 +131,7 @@ theorem revealE_abs_labelD_ge {Ω : Finset (Equiv.Perm W)} (hne : Ω.Nonempty)
     exact_mod_cast hhalf
   nlinarith
 
-/-- The scalar inequality at the end of the proof of Lemma 6.4. -/
+/-- The scalar inequality at the end of the proof of Lemma 5.4. -/
 lemma final_numeric {J EV LD t C₁ : ℝ} (hJ : 0 ≤ J) (hC : 1 ≤ C₁) (ht : 1 ≤ t)
     (hEV : EV ≤ 4 * t ^ 2) (hLD : t / 24 ≤ LD)
     (hcost : LD ≤ C₁ * (Real.sqrt (J * EV) + J)) : 1 / (5184 * C₁ ^ 2) ≤ J := by

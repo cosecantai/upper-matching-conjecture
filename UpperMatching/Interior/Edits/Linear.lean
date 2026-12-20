@@ -2,9 +2,9 @@ import UpperMatching.Interior.Edits.Block
 import UpperMatching.Interior.Bernoulli
 
 /-!
-# Lemma 4.9, steps 3 and 4: the terms with one changed edge
+# Lemma 3.12, steps 3 and 4: the terms with one changed edge
 
-`proof.md`, lines 493–513, equations (C.14) and (C.15).
+Equations (3.44) and (3.46).
 
 Write `b = ∏_{i < d} (1 + λ_i z)` for the block polynomial, `b_i` for the product without the
 factor `i`, and `b_{ik}` for the product without the factors `i ≠ k`.  With `K_{a,b}` the
@@ -19,14 +19,14 @@ matching polynomial of the complete bipartite graph:
 The two polynomials `L3 d r = z b^{r-2} (K_{d-1,d-1} b - K_{d-1,d}²)` and
 `L2 d r = z b^{r-1} (K_{d-1,d-1} - K_{d-2,d})` are the contributions to `F_H - F_G` of an added
 edge between two blocks, resp. inside one side of a block, paired with a removed edge.  By the
-two identities they are combinations with positive coefficients of the polynomials (C.15),
+two identities they are combinations with positive coefficients of the polynomials (3.46),
 `z² F_H(z) / ((1 + λ z)(1 + λ' z))`.
 
-* `eval_L3`, `eval_L2`: equation (C.14), `L(x)/F_H(x) = x V / d²`, resp.
+* `eval_L3`, `eval_L2`: equation (3.44), `L(x)/F_H(x) = x V / d²`, resp.
   `x (g q - V) / (d² (d - 1))`;
 * `Dom`: a polynomial `P` with `P(x) ≥ 0` and `|P(x e^{it}) - P(x) φ(t)| ≤ P(x) β`; the property
   is stable under sums and positive multiples;
-* `dom_component`: a polynomial (C.15) is dominated with
+* `dom_component`: a polynomial (3.46) is dominated with
   `β = ((1 - p) + (1 - p')) |e^{it} - 1| · |φ_R(t)|`;
 * `dom_L3`, `dom_L2`: the two contributions are dominated with
   `β = min(2, 2g) |e^{it} - 1| exp(-2 (V_H - 1/2) sin²(t/2))`.
@@ -142,7 +142,7 @@ lemma theta_lin (s : Finset ι) : theta s.card (lin l s) = ∑ i ∈ s, lin l (s
 
 end Lin
 
-/-! ### The two identities behind (C.15) -/
+/-! ### The two identities behind (3.46) -/
 
 section Identities
 
@@ -332,7 +332,7 @@ lemma Dom.of_C_mul {c : ℝ} (hc : 0 < c) (h : Dom F x t β (C c * P)) : Dom F x
 
 end Dom
 
-/-- `exp(-2 v sin²(t/2))`, the bound (C.3) for a law of variance `v`. -/
+/-- `exp(-2 v sin²(t/2))`, the bound (3.6) for a law of variance `v`. -/
 noncomputable def gauss (v t : ℝ) : ℝ := Real.exp (-2 * v * Real.sin (t / 2) ^ 2)
 
 lemma gauss_pos (v t : ℝ) : 0 < gauss v t := Real.exp_pos _
@@ -358,7 +358,7 @@ lemma gauss_anti {v v' : ℝ} (h : v ≤ v') (t : ℝ) : gauss v' t ≤ gauss v 
   have h2 : 0 ≤ Real.sin (t / 2) ^ 2 := sq_nonneg _
   nlinarith
 
-/-- **A polynomial (C.15) is dominated** (`proof.md`, lines 515–519): if
+/-- **A polynomial (3.46) is dominated**: if
 `F = (1 + a z)(1 + a' z) R(z)`, then `z² R(z)`, normalised by its value at `x`, differs from
 `φ_F` on the circle by at most `((1 - p) + (1 - p')) |e^{it} - 1| |φ_R|`. -/
 lemma dom_component {F R : ℝ[X]} {x t a a' E κ : ℝ} (hx : 0 ≤ x) (ha : 0 ≤ a) (ha' : 0 ≤ a')

@@ -1,20 +1,20 @@
 import UpperMatching.Interior.LargeDef.Saddle
 
 /-!
-# Lemma 4.3: deficits above an inverse power (`proof.md`, C.2, lines 307–325)
+# Lemma 3.4: deficits above an inverse power
 
 `largeDeficit_of : CentralMass → LargeDeficit`: on any sequence of saddles with
-`m = min(k, N - k) → ∞` and `D(x) ≥ m^{-A}` for a fixed `A`, the inequality (C.1) holds with
+`m = min(k, N - k) → ∞` and `D(x) ≥ m^{-A}` for a fixed `A`, the inequality (3.4) holds with
 every factor `ε > 0` for all large indices.
 
 The proof is in the files of `Interior/LargeDef`:
 
-* `Transfer.lean`: the polynomial transfer (step 4 of the source proof), pure complex analysis;
+* `Transfer.lean`: the polynomial transfer (step 3 of the proof), pure complex analysis;
 * `Continuation.lean`: the analytic continuation of `s ↦ D(x e^s)` and its bounds in the
-  orientation in which both expected counts are `O(m)` (steps 2 and 3);
+  orientation in which both expected counts are `O(m)` (steps 1 and 2);
 * `Arc.lean`: the integral over the circle from the estimate on the central arc, and the
-  passage to (C.1) (steps 1 and 5);
-* `Saddle.lean`: equation (C.4) and (C.1) at one saddle under explicit inequalities.
+  passage to (3.4) (step 4);
+* `Saddle.lean`: equation (3.17) and (3.4) at one saddle under explicit inequalities.
 
 This file chooses the degree `ℓ = ⌈2 (A + 2) log m⌉` and checks the inequalities for large `m`.
 -/
@@ -91,7 +91,7 @@ lemma eventually_scale (A : ℕ) {ε c : ℝ} (hε : 0 < ε) (hc : 0 < c) :
 
 end LargeDef
 
-/-- Lemma 4.3 (`proof.md`, lines 307–325), from the central mass of Lemma 4.2. -/
+/-- Lemma 3.4, from the central mass of Lemma 3.3(iv). -/
 theorem largeDeficit_of (hcm : CentralMass) : LargeDeficit := by
   intro S k x hsad hm hA ε hε
   obtain ⟨A, hA⟩ := hA

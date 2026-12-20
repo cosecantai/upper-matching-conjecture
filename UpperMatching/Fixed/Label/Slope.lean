@@ -1,13 +1,13 @@
 import UpperMatching.Fixed.Label.Setup
 
 /-!
-# Section 6.3 (Lemma 6.4): most witnesses have a large slope
+# Lemma 5.4: most witnesses have a large slope
 
-`proof.md` 704–709.  For `w_{ij} = (a_i - b_j)² ≤ 4` and `S(σ) = ∑_i w_{i σ(i)}`, at most half of
+For `w_{ij} = (a_i - b_j)² ≤ 4` and `S(σ) = ∑_i w_{i σ(i)}`, at most half of
 the permutations in `Ω` have `S(σ) < y / 2`, where `y = ∑_{ij} P_{ij} w_{ij}`, as soon as
 `y > 768 (B + log 2)` (`two_mul_card_small_lt`).  Otherwise the permutations of small slope form a
 subfamily of density at least one half, with gap at most `B + log 2`, and the marginal bound
-(D.2) for this subfamily contradicts `∑ M'_{ij} w_{ij} < y / 2` by the Cauchy–Schwarz inequality
+(Lemma 5.2(iii)) for this subfamily contradicts `∑ M'_{ij} w_{ij} < y / 2` by the Cauchy–Schwarz inequality
 (`marg_cs`).
 -/
 
@@ -67,7 +67,7 @@ lemma sum_margP_mul (w : W → W → ℝ) :
   refine Finset.sum_congr rfl fun j _ => ?_
   split_ifs <;> simp
 
-/-- Cauchy–Schwarz against the divergence of (D.2). -/
+/-- Cauchy–Schwarz against the divergence of Lemma 5.2(iii). -/
 lemma marg_cs (Ω : Finset (Equiv.Perm W)) (w : W → W → ℝ) (hw0 : ∀ i j, 0 ≤ w i j)
     (hw4 : ∀ i j, w i j ≤ 4) :
     (∑ i, ∑ j, margP H i j * w i j - ∑ i, ∑ j, margM Ω i j * w i j) ^ 2

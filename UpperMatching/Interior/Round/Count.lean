@@ -3,7 +3,7 @@ import UpperMatching.Interior.Round.Classes
 /-!
 # Rounding the good edges: the two counting contradictions
 
-`proof.md`, lines 469–471.
+Steps 3 and 4 of the proof of Lemma 3.10.
 
 * `not_rel_gn`: no class is paired with itself, by counting triangles (uses `100 T ≤ d³`);
 * `nq_eq`: every class has exactly `d` members, by counting three-edge paths between the ends of
@@ -46,7 +46,7 @@ lemma card_triples_le :
     exact Set.ncard_le_ncard (fun t ht => himg t (Finset.mem_coe.mp ht)) (Set.toFinite _)
   omega
 
-/-- No class is paired with itself (`proof.md`, line 469). -/
+/-- No class is paired with itself. -/
 lemma not_rel_gn (h : Hyp Γ) (hT : 100 * Γ.T ≤ Γ.d ^ 3) (u : Γ.V) : ¬ Rel Γ u (gn h u) := by
   intro hself
   have hrel : ∀ x, Rel Γ u x → ∀ y, Good Γ x y → Rel Γ x y := by
@@ -139,7 +139,7 @@ lemma card_paths_le (h : Hyp Γ) (hT : 100 * Γ.T ≤ Γ.d ^ 3) :
     rw [← e'] at hrel
     exact not_rel_gn h hT q.1.1 hrel.symm
 
-/-- Every class has exactly `d` members (`proof.md`, line 471). -/
+/-- Every class has exactly `d` members. -/
 lemma nq_eq (h : Hyp Γ) (hT : 100 * Γ.T ≤ Γ.d ^ 3) (hU : 100 * Γ.U ≤ Γ.d ^ 4)
     (q : Quotient (setoid h)) : nq h q = Γ.d := by
   by_contra hne

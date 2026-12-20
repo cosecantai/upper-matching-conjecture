@@ -1,16 +1,16 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# (D.9): the exact signed expansion over matchings of changed edges
+# (5.22): the exact signed expansion over matchings of changed edges
 
-`proof.md`, lines 757–763 (article (26)).  For two graphs `G`, `K` on the same finite vertex set,
+For two graphs `G`, `K` on the same finite vertex set,
 
 `m_k(G) = ∑_S (∏_{e ∈ S} ε_e) m_{k-|S|}(K - V(S))`,
 
 the sum over the matchings `S` with at most `k` edges in the set `E(G) Δ E(K)` of changed edges,
 `ε_e = +1` for `e ∈ E(G) \ E(K)` and `ε_e = -1` for `e ∈ E(K) \ E(G)`.
 
-The proof is the one of the source.  Let `g_H(e) ∈ {0, 1}` be the indicator of `e ∈ E(H)`
+The proof is the one of the paper.  Let `g_H(e) ∈ {0, 1}` be the indicator of `e ∈ E(H)`
 (`Edit.ind`).  The matchings with `j` edges of `H` inside `T` are counted by the sum of
 `∏_{e ∈ N} g_H(e)` over all sets `N` of `j` pairwise disjoint pairs inside `T`, i.e. the
 `j`-matchings of the complete graph (`Edit.matchCountIn_eq_sum_prod`).  Write
@@ -185,7 +185,7 @@ end
 end Edit
 
 open Edit in
-/-- **(D.9)** (`proof.md` 757–763): the exact signed expansion over matchings of changed edges. -/
+/-- **(5.22)**: the exact signed expansion over matchings of changed edges. -/
 theorem editExpansion : EditExpansion := by
   intro V _ G K k
   -- the matchings of the complete graph with `k` edges, and those with at most `k` edges

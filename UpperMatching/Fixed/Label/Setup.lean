@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Label.Moments
 
 /-!
-# Section 6.3 (Lemma 6.4): the reveal statistics for one permutation, and the bound for `𝔼 V`
+# Lemma 5.4: the reveal statistics for one permutation, and the bound for `𝔼 V`
 
 For a fixed supported permutation `σ` the statistics of the reveal are functions of the set `R`
 of retained rows.  With `N_i = nbrRows H σ i` (the rows `h` with `σ h` adjacent to `i`):
@@ -11,7 +11,7 @@ of retained rows.  With `N_i = nbrRows H σ i` (the rows `h` with `σ h` adjacen
 * the bad event `s_i < p d / 2` has probability at most `1024 / (p d)²` (`bernE_bad_le`);
   only the fourth moment and Markov's inequality are used, and no union bound;
 * `𝔼 V ≤ 2 p ∑_{ij} P_{ij} (f_j - a_i)² + 8 κ + 4096 κ / p²` (`bernE_labelV_le`), the first
-  estimate of (D.7) (`proof.md` 713–717).
+  estimate of (5.15).
 -/
 
 set_option linter.unusedSectionVars false
@@ -231,7 +231,7 @@ lemma bernE_eta_mul_eta_le (p : ℝ) (i h : W) :
   · simp only [hih, ↓reduceIte, add_zero]
     exact le_of_eq (bernE_eta_mul_eta p (Ne.symm hih))
 
-/-- The first estimate of (D.7): `𝔼 V ≤ 2 p ∑ P_{ij} (f_j - a_i)² + O_p(1)`. -/
+/-- The first estimate of (5.15): `𝔼 V ≤ 2 p ∑ P_{ij} (f_j - a_i)² + O_p(1)`. -/
 theorem bernE_labelV_le {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1) {d C κ : ℕ}
     (hpd : 1 ≤ p * (d : ℝ)) (hCd : 4 * C ≤ d) (hcard : Fintype.card W ≤ κ * d)
     (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d) {σ : Equiv.Perm W}

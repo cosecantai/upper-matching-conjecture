@@ -1,11 +1,11 @@
 import UpperMatching.Interior.Statements
 
 /-!
-# Lemma 4.7, step 1: the deterministic count
+# Lemma 3.9, step 1: the deterministic count
 
 Counting lemmas for dependent choices, and the count of the configurations
 `u ~ w`, `v ~ z`, `w ~ s`, `s ~ t`, `t ≁ z` on six distinct vertices attached to an oriented
-bad edge `(u, v)` (`proof.md`, lines 436–440): there are at least `d⁴ / 80` of them when
+bad edge `(u, v)`: there are at least `d⁴ / 80` of them when
 `d ≥ 800`.
 -/
 
@@ -181,7 +181,7 @@ lemma cnt_adj (u : Γ.V) : cnt (fun w => Γ.G.Adj u w) = Γ.d := by
   rw [← Γ.hreg.degree_eq u, ← SimpleGraph.card_neighborFinset_eq_degree,
     SimpleGraph.neighborFinset_eq_filter, cnt_eq_card]
 
-/-- The configuration of `proof.md`, line 436: six distinct vertices with
+/-- A configuration in the proof of Lemma 3.9: six distinct vertices with
 `uw, vz, ws, st ∈ E(G)` and `tz ∉ E(G)`.  (`u ≠ v` is not recorded; it holds when `u ~ v`.) -/
 structure Geo (u v w z s t : Γ.V) : Prop where
   uw : Γ.G.Adj u w
@@ -217,7 +217,7 @@ lemma card_walk_le (u v : Γ.V) :
     obtain ⟨h1, h2, h3, h4⟩ := h
     simp [h1, h2, h3, h4]
 
-/-- Step 1 (`proof.md`, lines 436–440): for an oriented bad edge `(u, v)` and `d ≥ 800` there
+/-- Step 1: for an oriented bad edge `(u, v)` and `d ≥ 800` there
 are at least `d⁴ / 80` configurations.  (Without distinctness there are `d⁴ - walk5 u v`; the ten
 possible coincidences remove at most `10 d³`.) -/
 theorem geo_count {u v : Γ.V} (h : BadO Γ (u, v)) (hd : 800 ≤ Γ.d) :

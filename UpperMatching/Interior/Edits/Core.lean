@@ -1,9 +1,9 @@
 import UpperMatching.Interior.Edits.Paired
 
 /-!
-# Lemma 4.9: the deterministic estimate for one instance
+# Lemma 3.12: the deterministic estimate for one instance
 
-`proof.md`, lines 477–521.  Let `H` be a copy of the benchmark labelled on the vertices of `G`,
+Let `H` be a copy of the benchmark labelled on the vertices of `G`,
 with `a₀ = |E(G) \ E(H)|` and `8 a₀ ≤ d`.  At an activity `x > 0`:
 
 * `split_paired`: `F_H - F_G = ∑_{e ∈ E(G) \ E(H)} L_e - R`, where `L_e` is the contribution of
@@ -11,7 +11,7 @@ with `a₀ = |E(G) \ E(H)|` and `8 a₀ ≤ d`.  At an activity `x > 0`:
   expansion with at least two changed edges (the numbers of added and removed edges are equal,
   `card_added_comm`);
 * `pair_cases`: each `L_e` is `L2 d r` or `L3 d r`;
-* `rem_bound`: equation (C.13), `|R(x e^{it})| ≤ (4 a₀ / d)² F_H(x)`;
+* `rem_bound`: equation (3.42), `|R(x e^{it})| ≤ (4 a₀ / d)² F_H(x)`;
 * `core`: with `η = ∑_e L_e(x) / F_H(x) ≥ a₀ min(η₂, η₃)`,
 
   `|δ(x) - η| ≤ (4 a₀/d)²` and
@@ -186,7 +186,7 @@ lemma pair_cases {e : Sym2 V} (he : e ∈ added G H) :
       simp only [kR, blockR]
       ring
 
-/-- **Equation (C.13)**: on the circle `|z| = x` the terms with at least two changed edges are
+/-- **Equation (3.42)**: on the circle `|z| = x` the terms with at least two changed edges are
 at most `(4 a₀ / d)² F_H(x)`. -/
 lemma rem_bound {a₀ : ℕ} (ha : (added G H).card = a₀) (hb : (added H G).card = a₀)
     (had : 8 * a₀ ≤ d) (hd : 0 < d) {x : ℝ} (hx : 0 < x) (t : ℝ) :
@@ -258,7 +258,7 @@ end Graphs
 
 /-! ### The estimate for one instance -/
 
-/-- **The deterministic part of Lemma 4.9** (`proof.md`, lines 477–521).  For a copy `H'` of the
+/-- **The deterministic part of Lemma 3.12**.  For a copy `H'` of the
 benchmark labelled on the vertices of `G` with `a₀` added edges, `8 a₀ ≤ d`, and an activity
 `x > 0`, there is `η ≥ a₀ min(η₂, η₃)` with `|δ(x) - η| ≤ (4 a₀/d)²` and
 `(1 - δ(x)) |φ_H(x, t) - φ_G(x, t)| ≤ η β(t) + 2 (4 a₀/d)²` for every `t`. -/

@@ -1,7 +1,7 @@
 import UpperMatching.Basic
 
 /-!
-# The one-block inequality: the polynomial side (Lemma 3.4)
+# The one-block inequality: the polynomial side (Lemma 2.5)
 
 `mu a b` is the matching polynomial of the complete bipartite graph `K_{a,b}`.  With
 `b = blockPoly d = mu d d`, `p = b' / d = d * mu (d-1) (d-1)` and `C = b - x p = mu d (d-1)`
@@ -257,7 +257,7 @@ lemma phi_rec (n δ : ℕ) :
     linear_combination ((n : ℚ[X]) + 1 + 1) * X * ih + (δ : ℚ[X]) * h1
       - ((n : ℚ[X]) + 1 + 1) * h2
 
-/-- **Lemma 3.4.**  The dual polynomials: they satisfy the recurrence, and they decrease
+/-- **Lemma 2.5.**  The dual polynomials: they satisfy the recurrence, and they decrease
 coefficientwise along `0, 1, …, d - 1`. -/
 theorem exists_dual (d : ℕ) :
     ∃ f : ℕ → ℚ[X],

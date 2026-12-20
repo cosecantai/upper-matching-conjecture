@@ -2,9 +2,9 @@ import UpperMatching.Interior.Statements
 import UpperMatching.Block
 
 /-!
-# The last assertion of Lemma 4.4: no local defect means `r · K_{d,d}`
+# Lemma 3.6(i): no local defect means `r · K_{d,d}`
 
-`proof.md`, line 351.  A `d`-regular graph on `2 d r` vertices with no triangle (`T = 0`) and no
+A `d`-regular graph on `2 d r` vertices with no triangle (`T = 0`) and no
 three-edge path on four distinct vertices with nonadjacent ends (`U = 0`) is a disjoint union of
 `r` copies of `K_{d,d}`; here in the form used later: its matching polynomial is `blockPoly d ^ r`.
 
@@ -181,7 +181,7 @@ end General
 end NoDefectAux
 
 open NoDefectAux in
-/-- The last assertion of Lemma 4.4 (`proof.md`, line 351): a `d`-regular graph on `2 d r`
+/-- Lemma 3.6(i): a `d`-regular graph on `2 d r`
 vertices with `T = 0` and `U = 0` has the matching polynomial of `r · K_{d,d}`. -/
 theorem noDefect : NoDefect := by
   intro Γ hT hU

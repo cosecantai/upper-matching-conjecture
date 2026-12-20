@@ -1,11 +1,11 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Lemma 6.5, first step: supported permutations versus pairs of perfect matchings
+# Proposition 2.2, first inequality of (2.1): supported permutations versus pairs of perfect matchings
 
 `permGePerfSq : PermGePerfSq`: for a finite graph `H`, the square of the number of perfect
 matchings is at most the number of permutations `σ` of the vertex set with `v ∼ σ v` for all `v`
-(`proof.md` 178 and 737).
+(the first inequality of (2.1)).
 
 Route.  A perfect matching `M` is recorded by the fixed-point-free involution `mate M`
 ("partner in `M`").  Given two such involutions `μ₁`, `μ₂` put `τ = μ₂ μ₁` and, for a linear order
@@ -378,7 +378,7 @@ end Mate
 end PermSq
 
 open PermSq in
-/-- **Lemma 6.5, first step** (`proof.md` 178, 737): the supported permutations are at least as
+/-- **Proposition 2.2, first inequality of (2.1)**: the supported permutations are at least as
 many as the ordered pairs of perfect matchings. -/
 theorem permGePerfSq : PermGePerfSq := by
   intro W _ _ H _

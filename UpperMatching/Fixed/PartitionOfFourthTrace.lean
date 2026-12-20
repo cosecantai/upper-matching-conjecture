@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Partition.Pairing
 
 /-!
-# Lemma 6.5, combinatorial half: `PartitionOfFourthTrace` (`proof.md` 745–753)
+# Lemma 5.5(ii): `PartitionOfFourthTrace`
 
 A `d`-regular graph on `2dr` vertices with `tr A⁴ ≥ 2 r d⁴ - C d³` has, for
 `d ≥ 1000 (K + 1) (r + 1)` and `K = ⌈C⌉`, a partition into `2r` classes of sizes `d ± 68 K`
@@ -25,15 +25,13 @@ Write `c(u,v) = |N(u) ∩ N(v)|` and `D_u = ∑_v c(u,v) (d - c(u,v))` (`defect`
    edges between two classes shows that `τ` is an involution; the incidences outside the pairing
    are at most `32 K d` (bad first end) `+ 32 K d` (bad second end) `+ 4 K d`.
 
-## Differences from the source's route
+## The route
 
-The source works with good edges (`d (P₀³)_{uv} ≥ 0.99`) and with the relation "sharing a good
-neighbour" on the vertices meeting few bad edges.  Here only the codegrees are used: the
+Only the codegrees are used: the
 vertices are classified by their defect `D_u`, the relation is "at least `d/2` common
 neighbours", and the pairing comes from the identity `D_u = ∑_{x,y ∈ N(u)} (d - c(x,y))`.
-The size bounds follow the source (`ℓ ≤ d + O(1)` from the sum of `c (d - c)` over a class); the
-lower bound `ℓ ≥ d - O(1)` is obtained from `∑_v c(u,v) = d²` for the members `u` of the class
-rather than from summing degrees over the partner class.
+The upper bound `ℓ ≤ d + O(1)` comes from the sum of `c (d - c)` over a class; the
+lower bound `ℓ ≥ d - O(1)` is obtained from `∑_v c(u,v) = d²` for the members `u` of the class.
 -/
 
 set_option linter.unusedSectionVars false
@@ -97,7 +95,7 @@ theorem exists_cellStructure (h : Reg G d) {K r : ℕ} (hr : 0 < r)
 
 end Partition
 
-/-- **Lemma 6.5, combinatorial half** (`proof.md` 745–753): `C' = 68 ⌈C⌉` and
+/-- **Lemma 5.5(ii)**: `C' = 68 ⌈C⌉` and
 `d₀ = 1000 (⌈C⌉ + 1) (r + 1)`. -/
 theorem partitionOfFourthTrace : PartitionOfFourthTrace := by
   intro r hr C

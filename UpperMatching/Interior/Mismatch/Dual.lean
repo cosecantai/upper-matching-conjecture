@@ -1,16 +1,16 @@
 import UpperMatching.Basic
 
 /-!
-# Lemma 4.5 (quantitative mismatch): the real dual and its lower bounds
+# Lemma 3.7 (quantitative mismatch): the real dual and its lower bounds
 
-This file is pure real analysis (`proof.md`, lines 367–371 and 388–400).  A real vector
-`F 0, …, F (d - 1)` solving the recurrence (C.7),
+This file is pure real analysis.  A real vector
+`F 0, …, F (d - 1)` solving the recurrence (3.28),
 `(d - i) F i - y i (i - 1) F (i - 1) = P - i C` for `0 ≤ i ≤ d`,
 is bounded below by a discrete maximum principle:
 
 * `dual_lower`: `ε / (i + 1) ≤ F i` when `4 d ε ≤ C`;
 * `diff_lower`: `κ / ((k + 1) (k + 2)) ≤ F k - F (k + 1)` when `3 d κ ≤ 2 y ε`;
-* `pointwise`: the summation of line 400, which turns these bounds into the weight
+* `pointwise`: the summation in the proof of Lemma 3.7, which turns these bounds into the weight
   `((a - b)² + t) / ((1 + a) (1 + b))` of one matched edge.
 -/
 
@@ -57,7 +57,7 @@ section Recurrence
 
 variable {d : ℕ} {y P Cc : ℝ} {F : ℕ → ℝ}
 
-/-- Row `0` minus row `1` of (C.7). -/
+/-- Row `0` minus row `1` of (3.28). -/
 lemma row_zero (h0 : (d : ℝ) * F 0 = P)
     (hS : ∀ i, i + 1 ≤ d →
       ((d : ℝ) - (i + 1)) * F (i + 1) - y * (i + 1) * i * F i = P - (i + 1) * Cc)
@@ -66,7 +66,7 @@ lemma row_zero (h0 : (d : ℝ) * F 0 = P)
   simp only [Nat.cast_zero, zero_add, mul_zero, zero_mul, sub_zero] at h1
   linear_combination h0 - h1
 
-/-- Row `k + 1` minus row `k + 2` of (C.7). -/
+/-- Row `k + 1` minus row `k + 2` of (3.28). -/
 lemma row_succ
     (hS : ∀ i, i + 1 ≤ d →
       ((d : ℝ) - (i + 1)) * F (i + 1) - y * (i + 1) * i * F i = P - (i + 1) * Cc)
@@ -78,7 +78,7 @@ lemma row_succ
   push_cast at h2
   linear_combination h1 - h2
 
-/-- The first lower bound (`proof.md`, line 392): `F i ≥ ε / (i + 1)`. -/
+/-- The first lower bound: `F i ≥ ε / (i + 1)`. -/
 lemma dual_lower (hd : 1 ≤ d) (hy : 0 < y) (hyd : y ≤ d)
     (h0 : (d : ℝ) * F 0 = P)
     (hS : ∀ i, i + 1 ≤ d →
@@ -146,7 +146,7 @@ lemma dual_lower (hd : 1 ≤ d) (hy : 0 < y) (hyd : y ≤ d)
         mul_nonneg hε (sub_nonneg.mpr hyd), mul_nonneg hε hk0,
         mul_nonneg (sub_nonneg.mpr l2) (sub_nonneg.mpr hk2), mul_nonneg hε (sub_nonneg.mpr hd1)]
 
-/-- Row `1`-difference of the difference equation (`proof.md`, line 394) at `i = 1`. -/
+/-- Row `1`-difference of the difference equation at `i = 1`. -/
 lemma zrow_zero (h0 : (d : ℝ) * F 0 = P)
     (hS : ∀ i, i + 1 ≤ d →
       ((d : ℝ) - (i + 1)) * F (i + 1) - y * (i + 1) * i * F i = P - (i + 1) * Cc)
@@ -157,7 +157,7 @@ lemma zrow_zero (h0 : (d : ℝ) * F 0 = P)
   simp only [Nat.cast_zero, zero_add, mul_zero, zero_mul, sub_zero] at h2
   linear_combination h1 - h2
 
-/-- The second lower bound (`proof.md`, lines 393–399): `F k - F (k + 1) ≥ κ / ((k+1)(k+2))`. -/
+/-- The second lower bound: `F k - F (k + 1) ≥ κ / ((k+1)(k+2))`. -/
 lemma diff_lower (hy : 0 < y) (hyd : y ≤ d)
     (h0 : (d : ℝ) * F 0 = P)
     (hS : ∀ i, i + 1 ≤ d →
@@ -273,7 +273,7 @@ lemma diff_lower (hy : 0 < y) (hyd : y ≤ d)
 
 end Recurrence
 
-/-! ### The summation (`proof.md`, line 400) -/
+/-! ### The summation -/
 
 section Pointwise
 

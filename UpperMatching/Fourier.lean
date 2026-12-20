@@ -1,7 +1,7 @@
 import UpperMatching.Basic
 
 /-!
-# Coefficient extraction on the circle and the Fourier criterion (article, §4.1)
+# Coefficient extraction on the circle and the Fourier criterion (§3.1)
 
 For a real polynomial `P` and `x > 0`, integrating `e^{-ikt} P(x e^{it})` over `[-π, π]`
 returns `2π · [z^k]P · x^k`.  The Fourier criterion compares one coefficient of two
@@ -110,7 +110,7 @@ lemma two_pi_mul_coeff_le (P : ℝ[X]) {x : ℝ} (hx : 0 ≤ x) (k : ℕ) :
   simp_rw [h2] at hn
   exact hn
 
-/-- **Fourier criterion** (article, §4.1).  Let `P`, `Q` be real polynomials with positive
+/-- **Fourier criterion** (§3.1).  Let `P`, `Q` be real polynomials with positive
 values at `x > 0`.  Write `1 - δ = P(x)/Q(x)`.  If
 `(1 - δ) ∫ |Q(x e^{it})/Q(x) - P(x e^{it})/P(x)| dt/(2π) ≤ δ · [z^k]Q x^k / Q(x)`,
 then `[z^k]P ≤ [z^k]Q`. -/

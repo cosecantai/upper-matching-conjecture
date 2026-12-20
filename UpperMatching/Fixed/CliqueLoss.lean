@@ -1,15 +1,15 @@
 import UpperMatching.Fixed.Residual.Clique
 
 /-!
-# Lemma 6.6, the clique case
+# Lemma 5.8, the clique case
 
-`cliqueLoss : CliqueLoss` (`proof.md` 769, proof 781–783): if the pairing involution `τ` of a
+`cliqueLoss : CliqueLoss`: if the pairing involution `τ` of a
 cell structure has a fixed point (a clique cell), then `m_{dr-L}(G) ≤ ε (d!)^r d^L` for
 `d ≥ d₀(r, L, C, ε)`.
 
 ## Proof
 
-* By the signed expansion (D.9) (`editExpansion`), `m_k(G) ≤ ∑_S m_{k-|S|}(K₀ - V(S))`, the sum
+* By the signed expansion (5.22) (`editExpansion`), `m_k(G) ≤ ∑_S m_{k-|S|}(K₀ - V(S))`, the sum
   over the matchings `S` of changed edges with `|S| ≤ k`.
 * `Residual.count_le_of_theta`: `m_{k-h}(K₀ - T) ≤ A (e/d)^h Z` for `|T| = 2h`, with
   `A = K^{2r}`; and `m_{k-h}(K₀ - T) ≤ (A/M) (e/d)^h Z` as soon as the clique cell keeps at least
@@ -22,8 +22,8 @@ cell structure has a fixed point (a clique cell), then `m_{dr-L}(G) ≤ ε (d!)^
 * `Residual.weighted_exp_sum_le`: this is at most `(A/M) e^x + (A/2^H) e^{2x}`; choose `H`, then
   `M`, so that both terms are at most `ε/2`.
 
-The source's argument is the same (truncate the series, a uniform factor `o(1)` at each fixed
-order); here the factor is explicit, `1/M` with `M^4 ≤ d - C - 2H`.
+The paper's argument is the same (truncate the series, a uniform factor `o(1)` at each fixed
+order); here the factor is `1/M` with `M^4 ≤ d - C - 2H`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -37,7 +37,7 @@ namespace UpperMatching
 namespace Fixed
 
 open Residual in
-/-- **Lemma 6.6, clique cells**. -/
+/-- **Lemma 5.8, clique cells**. -/
 theorem cliqueLoss : CliqueLoss := by
   intro r L hr hL C ε hε
   obtain ⟨A, hA⟩ : ∃ A : ℝ, A = KK C ^ (2 * r) := ⟨_, rfl⟩

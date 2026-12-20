@@ -1,9 +1,7 @@
 import UpperMatching.Fixed.Loss.Bound
 
 /-!
-# Lemma 6.7, the analytic half: strict loss of the edit series at positive edit density
-
-`proof.md`, lines 802–827 (Lemma 6.7 and its proof, (D.13)–(D.14)); article lines 862–899.
+# Lemma 5.10(ii): strict loss of the edit series at positive edit density
 
 Main result: `editSeriesStrictLoss : EditSeriesStrictLoss`.
 
@@ -24,7 +22,7 @@ Let `K` be the complete model of the paired labelling, `ℰ = E_+ ∪ E_-` the c
 3. (`Loss/Bound.lean`.)  The factor at `v` is `(1 - m_v) + (sum of a_v d terms of modulus 1/d)`
    with `1 - m_v ≥ 1/(8r)` by the partner degree hypothesis, so it is at most
    `exp (a_v - m_v)` on the whole torus and at most `exp (a_v - m_v - τ a_v / (32 r))` where
-   `Re z^q ≤ 1 - τ` for the charges `q` of added edges.  With (D.12),
+   `Re z^q ≤ 1 - τ` for the charges `q` of added edges.  With (5.26),
    `|W(z)| ≤ exp (r C²/d) + error` everywhere, and
    `|W(z)| ≤ exp (r C²/d - τ η / (32 r)) + error` on the box (`Loss.norm_W_le`).
 4. (This file.)  The box contains the fraction `(24 r)^{-r}` of the grid, and `T ≥ 1/(2L)!` on
@@ -63,7 +61,7 @@ lemma final_arith {es c0 U Ub lam t0 Q : ℝ} (hc0 : 0 < c0) (ht0 : 0 < t0) (hQ 
 end Loss
 
 open Loss in
-/-- **Lemma 6.7, the analytic half** (`proof.md` 812–827, (D.14)): for a paired cell structure
+/-- **Lemma 5.10(ii)**: for a paired cell structure
 in which every vertex has at least `d/(4r)` neighbours in its partner class and with at least
 `η d` added edges, the edit series is at most `c₀ - δ`, `δ = δ(r, L, η) > 0`, for
 `d ≥ d₀(r, L, C, η)`. -/

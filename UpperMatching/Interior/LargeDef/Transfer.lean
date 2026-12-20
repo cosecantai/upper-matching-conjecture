@@ -1,7 +1,7 @@
 import UpperMatching.Fourier
 
 /-!
-# Lemma 4.3, step 4: the polynomial transfer (`proof.md`, lines 315–321)
+# Lemma 3.4, step 3: the polynomial transfer
 
 Pure complex analysis.  The main result is `transfer`: a function `f` holomorphic on the disc
 `|s| < 1/4`, bounded by `M` on the circle `|s| = 1/4` and by `D` on the real segment
@@ -10,7 +10,7 @@ Pure complex analysis.  The main result is `transfer`: a function `f` holomorphi
 
 `|f(it) - f(0)| ≤ (D + M 2^{-ℓ}) (2ℓ + 1) ((1 + 2σ)^ℓ - 1) + 2 M 2^{-ℓ}`.
 
-The route is that of the source, with the Chebyshev expansion written in the Joukowski
+The route is that of the paper, with the Chebyshev expansion written in the Joukowski
 variable: the Taylor polynomial `P` of degree `ℓ` of `f` differs from `f` by at most `M 2^{-ℓ}`
 on `|s| ≤ 1/8` (Cauchy estimates); under `s = (α/4)(ζ + ζ⁻¹ - 2)`, `α = 1/8`, the function
 `ζ^ℓ P(s)` is a polynomial `Q` of degree at most `2ℓ` in `ζ`, bounded on the unit circle by the
@@ -328,7 +328,7 @@ theorem taylor_trunc {f : ℂ → ℂ} {R M : ℝ} (hR : 0 < R)
 
 /-! ### The transfer -/
 
-/-- The transfer estimate behind (C.4): see the header of this file. -/
+/-- The transfer estimate behind (3.17): see the header of this file. -/
 theorem transfer {f : ℂ → ℂ} {M D σ : ℝ}
     (hf : DiffContOnCl ℂ f (Metric.ball 0 (1 / 4)))
     (hM : ∀ z ∈ Metric.sphere (0 : ℂ) (1 / 4), ‖f z‖ ≤ M)

@@ -1,19 +1,17 @@
 import UpperMatching.Fixed.Column.Pointwise
 
 /-!
-# Lemma 6.3, parts (b)–(c): the expectations
+# Lemma 5.3(i), parts (b)–(c): the expectations
 
 Expectations over the random set `R` of retained rows of the quantities of
-`UpperMatching/Fixed/Column/Pointwise.lean`, for a fixed supported permutation `σ`
-(`proof.md` lines 672–686):
+`UpperMatching/Fixed/Column/Pointwise.lean`, for a fixed supported permutation `σ`:
 
-* `bernE_uR_pow`: the even moments of `s_i - p d` are `O(d^a)` (this replaces the good event of
-  the source);
+* `bernE_uR_pow`: the even moments of `s_i - p d` are `O(d^a)`;
 * `bernE_Qp_sq`: the second moment of the quadratic form is at most `2 d²`;
 * `bernE_Err_le`: `𝔼 Err_k ≤ A / d²` with `A = errConst C p₀` for `p ∈ [p₀, 1]`;
 * `column_bound`: for every supported `σ`,
   `𝔼 ∑_{j ∈ σR} (1 - T_j)²/(1 + T_j) ≥ ∑_k ((1 - p)/(16 d²) ∑_{h ≠ k} c_{kh}² - A/d²)`,
-  which is (D.5) before the sum over the diagonal coefficients and the linear algebra.
+  which is (5.12) before the sum over the diagonal coefficients and the linear algebra.
 -/
 
 set_option linter.unusedSectionVars false
@@ -87,7 +85,7 @@ lemma bernE_Zk_pow (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hd : 0 < d) (hdeg : ∀ v, H
   rw [sum_Bm_col]
   exact_mod_cast hdeg (σ k)
 
-/-- Even moments of `u_i = s_i - p d` (`proof.md` line 676, the moment bound). -/
+/-- Even moments of `u_i = s_i - p d` (the moment bound (5.7)). -/
 lemma bernE_uR_pow (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hd : 0 < d)
     (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d) (i : W) (a : ℕ) :
     bernE p (fun R => uR H σ p d R i ^ (2 * a)) ≤ Umom C a * (d : ℝ) ^ a := by
@@ -134,8 +132,8 @@ lemma aQ_le_one (k i h : W) : aQ H σ k i h ≤ 1 := by
         mul_le_mul (Bm_le_one H σ i k) (Bm_le_one H σ i h) (Bm_nonneg H σ i h) zero_le_one
     _ = 1 := one_mul 1
 
-/-- The second moment of the quadratic form `Q'_k` (`proof.md` line 678: "only `O(d²)` terms
-can survive in the squared expansion by the singleton rule"). -/
+/-- The second moment of the quadratic form `Q'_k` (at most `d²` nonzero
+coefficients, and (5.6)). -/
 lemma bernE_Qp_sq (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hdeg : ∀ v, H.degree v ≤ d) (k : W) :
     bernE p (fun R => Qp H σ p k R ^ 2) ≤ 2 * (d : ℝ) ^ 2 := by
   have h := bernE_quad_sq_le hp0 hp1 (aQ H σ k) (aQ_nonneg k) (fun i => by simp [aQ])
@@ -379,7 +377,7 @@ lemma bernE_Err_le {p₀ : ℝ} (hp₀ : 0 < p₀) (hp : p₀ ≤ p) (hp1 : p �
   rw [e2]
   linarith
 
-/-- **(D.5) for a fixed supported permutation**, before the linear algebra:
+/-- **(5.12) for a fixed supported permutation**, before the linear algebra:
 `𝔼 ∑_{j ∈ σR} (1 - T_j)²/(1 + T_j) ≥ ∑_k ((1 - p)/(16 d²) ∑_{h ≠ k} c_{kh}² - A/d²)`. -/
 theorem column_bound {p₀ : ℝ} (hp₀ : 0 < p₀) (hp : p₀ ≤ p) (hp1 : p ≤ 1) (hd : 0 < d)
     (hσ : ∀ v, H.Adj v (σ v)) (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d) :

@@ -1,7 +1,7 @@
 import UpperMatching.Basic
 
 /-!
-# Proposition 3.1: perfect matchings of a regular graph
+# Proposition 2.2: perfect matchings of a regular graph
 
 A `d`-regular graph on `2dr` vertices has at most `(d!)^r` perfect matchings.
 
@@ -13,7 +13,7 @@ induced on a finite set `S` has `p > 0` perfect matchings, then
 
 where `d_w` is the number of edges inside `S` at `w` (`two_log_card_perfFam_le`).
 
-This is not the route of the source proof, which squares the count, injects ordered pairs of
+This is not the route of the paper's proof, which squares the count, injects ordered pairs of
 perfect matchings into permutations `σ` with `σ v` adjacent to `v`, and bounds the number of those
 by an entropy argument.  Here no permutation and no permanent occurs.  With `p(S)` the number of
 perfect matchings inside `S` and `n = |S|`:
@@ -628,7 +628,7 @@ lemma card_edgesAt_univ [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (w 
   rw [mem_edgesAt, mem_edgesIn, SimpleGraph.mem_incidenceFinset, SimpleGraph.incidenceSet]
   simp
 
-/-- Proposition 3.1: perfect matchings. -/
+/-- Proposition 2.2: perfect matchings. -/
 theorem matchCount_perfect_le {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (d r : ℕ) (hreg : G.IsRegularOfDegree d) (hV : Fintype.card V = 2 * d * r) :
     matchCount G (d * r) ≤ d.factorial ^ r := by
@@ -655,7 +655,7 @@ theorem matchCount_perfect_le {V : Type} [Fintype V] (G : SimpleGraph V) [Decida
   have h4 := (Real.log_le_log_iff hp0 (by positivity)).mp h3
   exact_mod_cast h4
 
-/-- Proposition 3.1 in the form of `Statement.lean`. -/
+/-- Proposition 2.2 in the form of `Statement.lean`. -/
 theorem matchCountPerfectLe : MatchCountPerfectLe :=
   fun _ _ G _ d r hreg hV => matchCount_perfect_le G d r hreg hV
 

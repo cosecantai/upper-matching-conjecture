@@ -1,42 +1,36 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Section 6: the assembly
+# Section 5: the assembly
 
-`fixedParameters_of` derives `FixedParameters` (Theorem 6.1 of the article, `proof.md` lines
-612–841) from the propositions of `UpperMatching/Fixed/Statements.lean`.  Nothing here is
+`fixedParameters_of` derives `FixedParameters` (Theorem 5.1 of the paper) from the propositions
+of `UpperMatching/Fixed/Statements.lean`.  Nothing here is
 assumed: every theorem below is an implication between those propositions.
 
 ## The deduction
 
-* `fixedParameters_of_lemmas` (`proof.md` 839, "Proof of S341"): from Lemma 6.5
-  (`PartitionOfManyMatchings`), the clique case and the balanced count of Lemma 6.6
-  (`CliqueLoss`, `BalancedCount`), the reassignment of Section 6.6 (`PartnerDegreeReassign`),
-  Lemma 6.7 (`StrictLossAtPositiveDensity`) and Lemma 6.8 (`FirstEditScale`).
+* `fixedParameters_of_lemmas` (the proof of Theorem 5.1, Section 5.9): from Lemma 5.5
+  (`PartitionOfManyMatchings`), the clique case of Lemma 5.8 and the balanced count of
+  Lemma 5.7(iii) (`CliqueLoss`, `BalancedCount`), the reassignment of Lemma 5.9(ii)
+  (`PartnerDegreeReassign`), Lemma 5.10 (`StrictLossAtPositiveDensity`) and Lemma 5.11
+  (`FirstEditScale`).
   A graph with `m_k(G) > m_k(H)` has `m_k(G) ≥ (c₀/2) Z`, hence a cell structure; a clique cell
   is excluded; without clique cells the classes are relabelled by `Fin r × Bool`
   (`exists_pairing`, `isCellStructure_comp`) and vertices are reassigned; then either
-  `|E_+| ≤ η d` (Lemma 6.8) or `|E_+| ≥ η d` (Lemma 6.7 and the balanced count).
-* `partition_of`: Lemma 6.5 from its spectral half and its combinatorial half.
-* `fourthTrace_of` (`proof.md` 737–743): the spectral half of Lemma 6.5 from Lemmas 6.3, 6.4
+  `|E_+| ≤ η d` (Lemma 5.11) or `|E_+| ≥ η d` (Lemma 5.10 and the balanced count).
+* `partition_of`: Lemma 5.5 from its spectral half and its combinatorial half.
+* `fourthTrace_of`: the spectral half of Lemma 5.5 from Lemmas 5.3, 5.4
   and `PermGePerfSq`.  Averaging over the vacancy sets (`matchCount_eq_sum_vacancy`) gives a
   residual graph `G - U` with many perfect matchings; its permanent gap is bounded
   (`gapB0_le`); the eigenvalues of its adjacency matrix are counted (`sum_pow_four_ge`,
   `trace_pow_eq_sum_eigenvalues`); closed walks of length four of `G - U` are closed walks of `G`
   (`trace_resGraph_pow_le`).
-* `strictLoss_of`: Lemma 6.7 from (D.13) and its analytic half.
-* `coarseSpectralTest_of`, `fineSpectralTest_of`: Lemmas 6.3 and 6.4 from `RevealWindow` and
+* `strictLoss_of`: Lemma 5.10 from Lemma 5.10(i) and its analytic half.
+* `coarseSpectralTest_of`, `fineSpectralTest_of`: Lemmas 5.3 and 5.4 from `RevealWindow` and
   their probabilistic cores.
-* `balancedCount_of`: the balanced count from (D.11) and `ModelCountBalanced`.
-* `fixedParameters_of` (ten hypotheses, the lemmas of the article) and
+* `balancedCount_of`: the balanced count from Lemma 5.7(ii) and `ModelCountBalanced`.
+* `fixedParameters_of` (ten hypotheses, the lemmas of the paper) and
   `fixedParameters_of_cores` (twelve hypotheses, the finest split).
-
-## Differences from the source's route
-
-* The source argues along sequences `d → ∞`; here all constants are chosen explicitly.
-* In the proof of Lemma 6.5 the source shows that exactly `2r` eigenvalues of `A/d` are near
-  one in absolute value.  Only "at least `2r`" is needed and proved (`sum_pow_four_ge`).
-* (D.3) is used in the trace form `∑ λ² (1 - λ²)² ≤ ε` (`coarseDefect`).
 -/
 
 set_option linter.unusedSectionVars false
@@ -131,9 +125,9 @@ lemma isCellStructure_comp {V : Type*} [Fintype V] (G : SimpleGraph V) {r d C : 
   · rw [hgraph]
     exact h.2
 
-/-! ### Lemma 6.7 from (D.13) and its analytic half -/
+/-! ### Lemma 5.10 from Lemma 5.10(i) and its analytic half -/
 
-/-- Lemma 6.7 from `EditSeriesApprox` and `EditSeriesStrictLoss`. -/
+/-- Lemma 5.10 from `EditSeriesApprox` and `EditSeriesStrictLoss`. -/
 theorem strictLoss_of (hA : EditSeriesApprox) (hS : EditSeriesStrictLoss) :
     StrictLossAtPositiveDensity := by
   intro r L hr hL C η hη
@@ -152,9 +146,9 @@ theorem strictLoss_of (hA : EditSeriesApprox) (hS : EditSeriesStrictLoss) :
     linarith [e2.2]
   rwa [div_le_iff₀ hZ] at h3
 
-/-! ### Lemmas 6.3 and 6.4 from their probabilistic cores -/
+/-! ### Lemmas 5.3 and 5.4 from their probabilistic cores -/
 
-/-- Lemma 6.3 from `RevealWindow` and `RevealColumnBound`: if the defect exceeded `ε`, then
+/-- Lemma 5.3 from `RevealWindow` and `RevealColumnBound`: if the defect exceeded `ε`, then
 `J ≥ c ε / 4` on a window `[p₀, 1/2]` so long that the gap would exceed `B`. -/
 theorem coarseSpectralTest_of (hWin : RevealWindow) (hCol : RevealColumnBound) :
     CoarseSpectralTest := by
@@ -196,7 +190,7 @@ theorem coarseSpectralTest_of (hWin : RevealWindow) (hCol : RevealColumnBound) :
   rw [h6] at h4
   linarith [le_abs_self B]
 
-/-- Lemma 6.4 from `RevealWindow` and `RevealLabelBound`. -/
+/-- Lemma 5.4 from `RevealWindow` and `RevealLabelBound`. -/
 theorem fineSpectralTest_of (hWin : RevealWindow) (hLab : RevealLabelBound) :
     FineSpectralTest := by
   intro C κ B
@@ -542,9 +536,9 @@ lemma gapB0_le {W : Type*} [Fintype W] [DecidableEq W] (H : SimpleGraph W) [Deci
   push_cast at h3
   nlinarith
 
-/-! ### Lemma 6.5, spectral half, from the two spectral tests -/
+/-! ### Lemma 5.5, spectral half, from the two spectral tests -/
 
-/-- The spectral half of Lemma 6.5 from `CoarseSpectralTest`, `FineSpectralTest` and
+/-- The spectral half of Lemma 5.5 from `CoarseSpectralTest`, `FineSpectralTest` and
 `PermGePerfSq`: average over the vacancy sets, bound the permanent gap of the residual graph,
 count the eigenvalues near one, compare closed walks of length four. -/
 theorem fourthTrace_of (hC : CoarseSpectralTest) (hF : FineSpectralTest) (hP : PermGePerfSq) :
@@ -725,9 +719,9 @@ theorem fourthTrace_of (hC : CoarseSpectralTest) (hF : FineSpectralTest) (hP : P
     field_simp
   linarith
 
-/-! ### Lemma 6.5 from its two halves -/
+/-! ### Lemma 5.5 from its two halves -/
 
-/-- Lemma 6.5 from `FourthTraceOfManyMatchings` and `PartitionOfFourthTrace`. -/
+/-- Lemma 5.5 from `FourthTraceOfManyMatchings` and `PartitionOfFourthTrace`. -/
 theorem partition_of (h4 : FourthTraceOfManyMatchings) (hR : PartitionOfFourthTrace) :
     PartitionOfManyMatchings := by
   intro r L hr hL c hc
@@ -738,10 +732,10 @@ theorem partition_of (h4 : FourthTraceOfManyMatchings) (hR : PartitionOfFourthTr
   exact h2 V G d (le_of_max_le_right hd) hreg hV
     (h1 V G d (le_of_max_le_left hd) hreg hV hmany)
 
-/-! ### The final deduction (proof of Theorem 6.1) -/
+/-! ### The final deduction (proof of Theorem 5.1) -/
 
-/-- Theorem 6.1 from Lemma 6.5, the clique case and the balanced count of Lemma 6.6, the
-reassignment of Section 6.6, Lemma 6.7 and Lemma 6.8. -/
+/-- Theorem 5.1 from Lemma 5.5, the clique case of Lemma 5.8, the balanced count of
+Lemma 5.7(iii), the reassignment of Lemma 5.9(ii), Lemma 5.10 and Lemma 5.11. -/
 theorem fixedParameters_of_lemmas
     (hPart : PartitionOfManyMatchings) (hClique : CliqueLoss) (hRe : PartnerDegreeReassign)
     (hLoss : StrictLossAtPositiveDensity) (hFirst : FirstEditScale) (hBal : BalancedCount) :
@@ -789,10 +783,10 @@ theorem fixedParameters_of_lemmas
     · have h7 := h5 V G d hd5 hreg hV cls' hstr'' hdeg (le_of_lt (not_le.mp hA))
       nlinarith [hb.1]
 
-/-! ### The balanced count from (D.11) -/
+/-! ### The balanced count from Lemma 5.7(ii) -/
 
-/-- The balanced count of Lemma 6.6 from `ResidualAsymptotic` (with `h = 0`, `T = ∅`, on the
-vertex set of the benchmark) and `ModelCountBalanced`. -/
+/-- The balanced count of Lemma 5.7(iii) from `ResidualAsymptotic` (with `h = 0`, `T = ∅`, on
+the vertex set of the benchmark) and `ModelCountBalanced`. -/
 theorem balancedCount_of (hRes : ResidualAsymptotic) (hMod : ModelCountBalanced) :
     BalancedCount := by
   intro r L hr hL ε hε
@@ -846,14 +840,14 @@ theorem balancedCount_of (hRes : ResidualAsymptotic) (hMod : ModelCountBalanced)
   rw [h3, abs_mul, abs_of_pos hZ]
   exact mul_le_mul_of_nonneg_right (h.trans hCd) hZ.le
 
-/-! ### Theorem 6.1 -/
+/-! ### Theorem 5.1 -/
 
-/-- **Theorem 6.1 (fixed parameters) from the lemmas of Section 6.**
+/-- **Theorem 5.1 (fixed parameters) from the lemmas of Section 5.**
 
-`CoarseSpectralTest` (Lemma 6.3), `FineSpectralTest` (Lemma 6.4), `PermGePerfSq` and
-`PartitionOfFourthTrace` (the two unproved halves of Lemma 6.5), `CliqueLoss` and
-`BalancedCount` (Lemma 6.6), `PartnerDegreeReassign` (Section 6.6), `EditSeriesApprox` and
-`EditSeriesStrictLoss` (the two halves of Lemma 6.7) and `FirstEditScale` (Lemma 6.8). -/
+`CoarseSpectralTest` (Lemma 5.3), `FineSpectralTest` (Lemma 5.4), `PermGePerfSq` and
+`PartitionOfFourthTrace` (the two unproved halves of Lemma 5.5), `CliqueLoss` (Lemma 5.8),
+`BalancedCount` (Lemma 5.7(iii)), `PartnerDegreeReassign` (Lemma 5.9(ii)), `EditSeriesApprox`
+and `EditSeriesStrictLoss` (the two halves of Lemma 5.10) and `FirstEditScale` (Lemma 5.11). -/
 theorem fixedParameters_of
     (hCoarse : CoarseSpectralTest) (hFine : FineSpectralTest) (hPerm : PermGePerfSq)
     (hRound : PartitionOfFourthTrace) (hClique : CliqueLoss) (hBal : BalancedCount)
@@ -862,8 +856,9 @@ theorem fixedParameters_of
   fixedParameters_of_lemmas (partition_of (fourthTrace_of hCoarse hFine hPerm) hRound) hClique
     hRe (strictLoss_of hApprox hLoss) hFirst hBal
 
-/-- **Theorem 6.1 from the finest set of propositions**: Lemmas 6.3 and 6.4 are replaced by
-their probabilistic cores and `RevealWindow`, and the balanced count is obtained from (D.11). -/
+/-- **Theorem 5.1 from the finest set of propositions**: Lemmas 5.3 and 5.4 are replaced by
+their probabilistic cores and `RevealWindow`, and the balanced count is obtained from
+Lemma 5.7(ii). -/
 theorem fixedParameters_of_cores
     (hWin : RevealWindow) (hCol : RevealColumnBound) (hLab : RevealLabelBound)
     (hPerm : PermGePerfSq) (hRound : PartitionOfFourthTrace) (hClique : CliqueLoss)

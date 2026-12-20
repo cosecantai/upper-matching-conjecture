@@ -1,15 +1,15 @@
 import UpperMatching.Interior.Statements
 
 /-!
-# Lemma 4.9, step 1: the signed expansion over matchings of changed edges
+# Lemma 3.12, step 1: the signed expansion over matchings of changed edges
 
-`proof.md`, lines 477–481.  For two graphs `G`, `H` on the same finite vertex set, with
+For two graphs `G`, `H` on the same finite vertex set, with
 `ε_e = +1` on `E(G) \ E(H)` and `ε_e = -1` on `E(H) \ E(G)`,
 
 `F_G(z) = ∑_T (∏_{e ∈ T} ε_e) z^{|T|} F_{H - V(T)}(z)`,
 
 the sum over the matchings `T` of changed edges (`Edits.expansion`).  The proof is the one of the
-source: the weight of a potential edge in `G` is its weight in `H` plus the signed change; expand
+paper: the weight of a potential edge in `G` is its weight in `H` plus the signed change; expand
 the product over a matching of the complete graph (`Finset.prod_add`), exchange the two sums, and
 recognise the matchings containing `T` as the matchings avoiding the ends of `T`.
 
@@ -19,7 +19,7 @@ recognise the matchings containing `T` as the matchings avoiding the ends of `T`
 
 with `R` the sum of the terms with at least two changed edges.
 
-(Section 6 of the article has the same expansion in coefficient form, `Fixed.EditExpansion`; this
+(Lemma 5.6 of the paper has the same expansion in coefficient form, `Fixed.EditExpansion`; this
 file does not depend on it.)
 -/
 
@@ -212,7 +212,7 @@ lemma editFam_subset_top (G H : SimpleGraph V) :
   · exact SimpleGraph.edgeSet_subset_edgeSet.mpr le_top h.1
   · exact SimpleGraph.edgeSet_subset_edgeSet.mpr le_top h.1
 
-/-- **The signed expansion** (`proof.md`, lines 477–481). -/
+/-- **The signed expansion**. -/
 theorem expansion (G H : SimpleGraph V) :
     matchPoly G Finset.univ = ∑ T ∈ editFam G H,
       (∏ e ∈ T, (C (eps G H e) * X)) * matchPoly H (Finset.univ \ cover T) := by

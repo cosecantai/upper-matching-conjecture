@@ -1,11 +1,11 @@
 import UpperMatching.Interior.Statements
 
 /-!
-# Lemma 4.2, the block part: equation (C.2)
+# Lemma 3.3(i): equation (3.5)
 
 For one block `K_{d,d}` at an activity `x > 0`, with `q` the mean size, `g = d - q` and `V` the
 variance of the size law,
-`x (g² + V) = q` and `min(g, q)/5 ≤ V ≤ min(g, q)` (`proof.md`, lines 290–299).
+`x (g² + V) = q` and `min(g, q)/5 ≤ V ≤ min(g, q)`.
 
 The proof has three parts.
 
@@ -225,7 +225,7 @@ lemma abs_k3_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
 
 /-! ### The elementary inequality -/
 
-/-- The last step of the proof of (C.2): from the two identities and the bounds given by the
+/-- The last step of the proof of (3.5): from the two identities and the bounds given by the
 Bernoulli representation, `min(g, q)/5 ≤ V`. -/
 lemma scale_of_identities {x g q V κ : ℝ} (hx : 0 < x) (h1 : x * (g ^ 2 + V) = q)
     (h2 : q - V = x * (2 * g * V - κ)) (hκ : |κ| ≤ V) (hg0 : 0 ≤ g)
@@ -264,7 +264,7 @@ lemma scale_of_identities {x g q V κ : ℝ} (hx : 0 < x) (h1 : x * (g ^ 2 + V) 
 end BlockLaw
 
 open BlockLaw in
-/-- Lemma 4.2, the block part, equation (C.2). -/
+/-- Lemma 3.3(i), equation (3.5). -/
 theorem blockScale : BlockScale := by
   intro d x hx
   obtain ⟨l, hl, hfac⟩ := matchPoly_factor (blockGraph d 1) d 1 (blockGraph_isRegular d 1)

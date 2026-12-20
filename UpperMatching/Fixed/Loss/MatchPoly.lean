@@ -1,16 +1,16 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Lemma 6.7, part (b): the matching polynomial of a weighted set of pairs
+# Lemma 5.10(ii), part (b): the matching polynomial of a weighted set of pairs
 
-`proof.md`, lines 814–819 (the relaxation behind (D.14)), in a self-contained form.
+The comparison behind Lemma 5.10(ii), in a self-contained form.
 
 For a finite set `E` of pairs (`Sym2 V`) and complex weights `w`, `mpoly w E` is the weighted
 matching polynomial `∑_S ∏_{e ∈ S} w e` over the sets `S ⊆ E` of pairwise disjoint pairs.  With
 `E` the set of changed edges and `w_e = ε_e z^{q(e)} / d` this is the function `W(z)` of the
-source.
+paper.
 
-The source compares `W` with a product by expanding the product over "relaxed" edge sets.  Here
+The paper compares `W` with a product by expanding the product.  Here
 the same comparison is made by recurrences, which is shorter to check.  Notation: `star E v`
 (the members of `E` containing `v`), `del E v` (those not containing `v`), `touch E U` (those
 with an end in `U`), `away E U` (those with no end in `U`), `Disj e f` (no common end).
@@ -30,11 +30,11 @@ with an end in `U`), `away E U` (those with no end in `U`), `Disj e f` (no commo
 
   `|W(E)| ≤ exp (∑_{e ∈ E} g e) + t² ((1 + t) e^t)^{|E|} (4 D |E| + 4 |E|² / (D + 1))`.
 
-  The vertices of degree more than `D` (the set `J` of the source) are removed first; each costs
+  The vertices of degree more than `D` (the set `J` of the paper) are removed first; each costs
   at most `2 |E|` colliding pairs (`collide_le`), and there are at most `2 |E| / (D + 1)` of them
   (`card_high_mul_le`).  Then all remaining vertices are removed; the colliding pairs are now at
-  most `4 D |E|` (`sum_collide_le`, `card_filter_not_disj_le`): this is the source's
-  `∑_{u ∉ J} deg(u)²`.
+  most `4 D |E|` (`sum_collide_le`, `card_filter_not_disj_le`): this is the paper's
+  count of pairs of changed edges with a common end outside `J`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -537,7 +537,7 @@ lemma sum_deg_le (E : Finset (Sym2 V)) : ∑ v : V, (star E v).card ≤ 2 * E.ca
           exact card_filter_mem_sym2_le e
     _ = 2 * E.card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
 
-/-- The vertices in more than `D` pairs: the set `J` of the source. -/
+/-- The vertices in more than `D` pairs: the set `J` of the paper. -/
 noncomputable def high (E : Finset (Sym2 V)) (D : ℕ) : Finset V :=
   Finset.univ.filter fun v : V => D < (star E v).card
 

@@ -1,12 +1,12 @@
 import UpperMatching.Fixed.Column.Moments
 
 /-!
-# Lemma 6.3, the probabilistic core: `RevealColumnBound`
+# Lemma 5.3(i), the probabilistic core: `RevealColumnBound`
 
-`revealColumnBound_of`: from the pointwise inequalities `RevealDivergenceBounds` of (D.1), for a
+`revealColumnBound_of`: from the pointwise inequalities `RevealDivergenceBounds` of Lemma 5.2(ii), for a
 graph `H` with at most `κ d` vertices, all degrees in `[d - C, d]`, and for every retention
 probability `p ∈ [p₀, 1/2]`,
-`J(p) ≥ (1/128) (1 - p) ∑_l λ_l² (1 - λ_l²)² - C'/d` (`proof.md` lines 667–688, (D.4)–(D.5)).
+`J(p) ≥ (1/128) (1 - p) ∑_l λ_l² (1 - λ_l²)² - C'/d` ((5.10)–(5.12)).
 The constant `c = 1/128` is absolute, `C' = (errConst C p₀ · κ + κ)/2` and `d₀ = 1`.
 
 ## The route (files `UpperMatching/Fixed/Column/*.lean`)
@@ -17,14 +17,13 @@ The constant `c = 1/128` is absolute, `C' = (errConst C p₀ · κ + κ)/2` and 
 * `Moments.lean`: `𝔼 [η_k L'_k²] = p · p(1-p) ∑_{h ≠ k} c_{kh}²`, `𝔼 Err_k ≤ A/d²`; `column_bound`.
 * `Matrix.lean`: `∑_{k,h} c_{kh}² = ‖B - BᵗB/d‖_F² ≥ (d²/4) coarseDefect`.
 
-## Differences from the source
+## Remarks
 
 * No good event: the remainder of `1/s_i` is bounded for all `s_i ≥ 1` by
-  `2 (s_i - m)²/m³ + 4 (s_i - m)⁴/m⁴`, and `(1 - T)²/(1 + T) ≥ (T-1)²/4 - (T-1)⁴/16` replaces
-  `T ≤ 3`.  Moments of order up to `12` of `s_i - pd` are used (the source: order `14`, Markov
-  and a union bound).
-* The moment bounds come from the exponential moment, not from the expansion with the singleton
-  rule (which is used only for the second moment of the quadratic form).
+  `2 (s_i - m)²/m³ + 4 (s_i - m)⁴/m⁴`, and `(1 - T)²/(1 + T) ≥ (T-1)²/4 - (T-1)⁴/16` is used.
+  Moments of order up to `12` of `s_i - pd` are used.
+* The moment bounds come from the exponential moment; the singleton rule is used only for the
+  second moment of the quadratic form.
 * No conditioning on `η_k = 1`: error terms are bounded by their unconditional moments
   (`η_k ≤ 1`), and the main term is `𝔼 [η_k L'_k²]` with `L'_k` not involving `ξ_k`.
 * The matrix inequality is proved without eigenvalues and directly in the trace form.
@@ -42,8 +41,8 @@ namespace Fixed
 
 open Column
 
-/-- **The probabilistic core of Lemma 6.3** ((D.5) with the linear algebra of line 688), from
-the pointwise divergence bounds of Lemma 6.2. -/
+/-- **The probabilistic core of Lemma 5.3(i)** ((5.12) with the linear algebra), from
+the pointwise divergence bounds of Lemma 5.2(ii). -/
 theorem revealColumnBound_of (hdiv : RevealDivergenceBounds) : RevealColumnBound := by
   intro C κ
   refine ⟨1 / 128, by norm_num, ?_⟩

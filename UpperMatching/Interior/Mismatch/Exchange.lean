@@ -1,9 +1,9 @@
 import UpperMatching.OneBlock
 
 /-!
-# Lemma 4.5 (quantitative mismatch): the exchange identity with all terms kept
+# Lemma 3.7 (quantitative mismatch): the exchange identity with all terms kept
 
-`proof.md`, lines 373–386.  The dual sum of `OneBlock/Exchange.lean`,
+The dual sum of `OneBlock/Exchange.lean`,
 `∑_{M, w free} x^{|M|} ((d - c) f c - x c (c - 1) f (c - 1))` with `c = fdeg G M w`,
 is rewritten *exactly* (no term is dropped) as a sum over matchings `M` and ordered matched
 edges `(u, v)` of `M`:
@@ -192,7 +192,7 @@ lemma dual_sum_split (f : ℕ → ℚ[X]) :
   refine Finset.sum_congr rfl fun w _ => ?_
   ring
 
-/-- **The exact exchange identity** (`proof.md`, lines 379–386): the dual sum is a sum over
+/-- **The exact exchange identity**: the dual sum is a sum over
 matchings and ordered matched edges. -/
 theorem dual_sum_eq_matched (f : ℕ → ℚ[X]) :
     ∑ M ∈ matchFam G Finset.univ, ∑ w ∈ freeSet M,
@@ -238,7 +238,7 @@ end Exchange
 /-! ### The one-block identity -/
 
 /-- `2 (r b' F - b F')` as the dual sum, for any family `f` solving the recurrence of
-Lemma 3.4 (compare `oneBlock_coeff_nonneg`). -/
+Lemma 2.5 (compare `oneBlock_coeff_nonneg`). -/
 theorem oneBlock_identity [DecidableRel G.Adj] {d r : ℕ} (hreg : G.IsRegularOfDegree d)
     (hV : Fintype.card V = 2 * d * r) (f : ℕ → ℚ[X])
     (hrec : ∀ i, i ≤ d →

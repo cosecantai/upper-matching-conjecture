@@ -1,11 +1,11 @@
 import UpperMatching.Interior.BadEdges.Expect
 
 /-!
-# Lemma 4.7, step 3: replacing `uw, vz` by `uv`
+# Lemma 3.9, step 3: replacing `uw, vz` by `uv`
 
 For a matching `M` containing `uw` and `vz`, with `u ~ v` and `u, v, w, z` distinct,
-`swap M u v w z` is the matching obtained by replacing `uw, vz` by `uv`
-(`proof.md`, lines 444–446).  The free set gains exactly `w` and `z`.
+`swap M u v w z` is the matching obtained by replacing `uw, vz` by `uv`.
+The free set gains exactly `w` and `z`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -202,7 +202,7 @@ lemma one_le_commonFree {x x' : Γ.V} (hxw : Γ.G.Adj x w) (hxw' : Γ.G.Adj x' w
     ⟨hxw, hxw', h.w_notMem_cover⟩ (fun _ hf => hf.elim)
   omega
 
-/-- The key estimate of step 3 (`proof.md`, line 444): if `s ~ w`, `t ≁ z`, the free degrees of
+/-- The key estimate of step 3: if `s ~ w`, `t ≁ z`, the free degrees of
 `s` and `t` agree in `M` and are at most `L`, then in the new matching `W'_{st}` is at least
 `1 / (L + 3)²`. -/
 lemma wedge_swap {s t : Γ.V} {L : ℕ} (hsw : Γ.G.Adj s w) (htz : ¬ Γ.G.Adj t z)

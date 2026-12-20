@@ -1,21 +1,21 @@
 import UpperMatching.Fixed.Residual.Model
 
 /-!
-# Lemma 6.6, (D.10): the uniform bound for the residual counts
+# Lemma 5.7(i): the uniform bound for the residual counts
 
-`residualBound : ResidualBound` (`proof.md` 765–769, proof 781–783; article (27)): for the
+`residualBound : ResidualBound`: for the
 complete model `K₀` on `2r` classes of sizes `d ± C` paired by an involution (clique cells
 allowed) and a set `T` of `2h` vertices,
 `m_{k-h}(K₀ - T) ≤ C₂^{h+1} d^{-h} (d!)^r d^L`, `k = dr - L`, uniformly in `h ≤ k`.
 
-## Route (different from the source)
+## Route (different from the paper)
 
-The source chooses the `2L` uncovered vertices and bounds the number of perfect matchings of the
+The paper chooses the `2L` uncovered vertices and bounds the number of perfect matchings of the
 rest by `∏ √(w!)` over the surviving class sizes `w`.  Here the count is bounded by the value at
 `x = d` of the matching polynomial: `m_n(K₀ - T) d^n ≤ P(d)` (`matchCountIn_mul_pow_le`), and
 `P` is the product of the matching polynomials of the pieces (`K_{a,b}` for two exchanged classes,
 `K_a` for a fixed class), each of which is bounded at `x = d` in `Residual/Pieces.lean` with the
-same factorial estimate `w!/d! ≤ (e/d)^{d-w}` as the source.  No sum over the distributions of the
+same factorial estimate `w!/d! ≤ (e/d)^{d-w}` as the paper.  No sum over the distributions of the
 vacancies is needed.  The constant is `C₂ = e · K^{2r}`, `K = K₁(C)² + K₂(C)`, and `d₀ = max
 (C, 1, L)`.
 -/
@@ -31,7 +31,7 @@ namespace UpperMatching
 namespace Fixed
 
 open Residual in
-/-- **Lemma 6.6, (D.10)**. -/
+/-- **Lemma 5.7(i)**. -/
 theorem residualBound : ResidualBound := by
   intro r L hr hL C
   refine ⟨KK C ^ (2 * r) * Real.exp 1, max (max C 1) L, ?_⟩

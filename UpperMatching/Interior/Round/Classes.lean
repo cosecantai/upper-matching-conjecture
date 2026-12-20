@@ -3,7 +3,7 @@ import UpperMatching.Interior.Round.Linear
 /-!
 # Rounding the good edges: the classes
 
-`proof.md`, lines 465–469.  Good edges, the relation "having a common good neighbour", the proof
+Step 2 of the proof of Lemma 3.10.  Good edges, the relation "having a common good neighbour", the proof
 that it is an equivalence relation when `b₀` is small against `d`, the pairing of the classes and
 the lower bound `d` for the size of every class.
 
@@ -238,7 +238,7 @@ lemma card_cls_add (h : Hyp Γ) (u : Γ.V) : Γ.d ≤ (cls Γ u).card + 2 * Γ.b
   unfold goodDeg at h2
   omega
 
-/-- Every class has at least `d` members (`proof.md`, line 469: "Thus `l ≥ d`"). -/
+/-- Every class has at least `d` members. -/
 lemma card_cls_ge (h : Hyp Γ) (b : Γ.V) : Γ.d ≤ (cls Γ b).card := by
   by_contra hlt
   rw [not_le] at hlt

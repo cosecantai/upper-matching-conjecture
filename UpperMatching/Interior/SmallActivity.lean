@@ -3,28 +3,28 @@ import UpperMatching.Interior.BlockScale
 import UpperMatching.Interior.Saddle
 
 /-!
-# The small-activity application of Lemma 4.4 (`proof.md`, line 353)
+# Lemma 3.6(iii): the small-activity application
 
-`smallActivity_of : CentralMass → SmallActivity`: for any constants `ρ, c, C` for which (C.5)
-holds, on any sequence of saddles with `m = min(k, N - k) → ∞`, `d x ≤ ρ` and `D(x) → 0`, the
-inequality (C.1) holds.
+`smallActivity_of : CentralMass → SmallActivity`: for any constants `ρ, c, C` for which
+(3.22)–(3.23) hold, on any sequence of saddles with `m = min(k, N - k) → ∞`, `d x ≤ ρ` and
+`D(x) → 0`, the inequality (3.4) holds.
 
-The proof follows the source.  At a saddle `x` with `d x ≤ ρ`, write `D = D(x)` and
+At a saddle `x` with `d x ≤ ρ`, write `D = D(x)` and
 `V = V_H(x)`.
 
-* (C.5) gives, for `|t| ≤ π`, a number `w` with `F_H(x e^{it}) = F_G(x e^{it}) e^{w}` and
+* (3.23) gives, for `|t| ≤ π`, a number `w` with `F_H(x e^{it}) = F_G(x e^{it}) e^{w}` and
   `|w - D| ≤ C |t| D`.  Since `F_H(x) = F_G(x) e^{D}`, `φ_G = φ_H e^{D - w}`, and when
   `C π D ≤ 1`, `|φ_H - φ_G| = |φ_H| |e^{D - w} - 1| ≤ 2 C D |t| |φ_H|`
   (`norm_pchar_sub_le`).
-* By (C.3), `|φ_H(t)| ≤ exp(-2 V t²/π²)` for `|t| ≤ π`, and
+* By (3.6), `|φ_H(t)| ≤ exp(-2 V t²/π²)` for `|t| ≤ π`, and
   `∫_{-π}^{π} |t| exp(-a t²) dt ≤ 1/a` (`integral_abs_mul_gauss_le`), so
   `∫_{-π}^{π} |φ_H - φ_G| dt ≤ 2 C D · π²/(2V)` (`fourierJ_le`).
 * With `V ≥ m/5` (`SaddleVariance`), `p_H(x, k) ≥ c₀/√m` (`CentralMass`) and
-  `1 - e^{-D} ≥ D/2` for `0 ≤ D ≤ 1`, the inequality (C.1) with factor `ε` holds as soon as
+  `1 - e^{-D} ≥ D/2` for `0 ≤ D ≤ 1`, the inequality (3.4) with factor `ε` holds as soon as
   `√m ≥ 5 C π/(ε c₀)`.  The case `D = 0` needs no separate treatment: both sides carry the
   factor `D`.
 
-The nonnegativity of `D(x)` is read off the first part of (C.5), so the one-block inequality is
+The nonnegativity of `D(x)` is read off (3.22), so the one-block inequality is
 not used here.
 -/
 
@@ -91,7 +91,7 @@ lemma integral_abs_mul_gauss_le {a : ℝ} (ha : 0 < a) :
   rw [h3]
   exact div_le_div_of_nonneg_right (by linarith) ha.le
 
-/-- The pointwise bound of `proof.md`, line 353: under (C.5), at an activity with `d x ≤ ρ` and
+/-- The pointwise bound: under (3.22)–(3.23), at an activity with `d x ≤ ρ` and
 `C π D(x) ≤ 1`, for `|t| ≤ π`,
 `|φ_H(x, t) - φ_G(x, t)| ≤ 2 C D(x) |t| exp(-2 V_H(x) t²/π²)`. -/
 lemma norm_pchar_sub_le {ρ c C : ℝ} (hC : 0 < C) (h5 : C5 ρ c C) (Γ : Inst) {x : ℝ}
@@ -168,7 +168,7 @@ lemma half_le_one_sub_exp_neg {D : ℝ} (h0 : 0 ≤ D) (h1 : D ≤ 1) :
 end SmallAct
 
 open SmallAct in
-/-- The small-activity application of Lemma 4.4 (`proof.md`, line 353). -/
+/-- Lemma 3.6(iii), the small-activity application. -/
 theorem smallActivity_of (hcm : CentralMass) : SmallActivity := by
   intro ρ c C hρ hc hC h5 S k x hs hm hdx hD ε hε
   obtain ⟨c0, hc0, K, hK⟩ := hcm

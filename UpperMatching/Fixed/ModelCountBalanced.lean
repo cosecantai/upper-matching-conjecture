@@ -4,11 +4,11 @@ import UpperMatching.Interior.NoDefect
 /-!
 # The complete model on a balanced paired labelling has the matching counts of `r · K_{d,d}`
 
-Used in `proof.md`, lines 779 and 833 ("`K_0 ≅ H`").  If every one of the `2r` classes of a
+Used in the proofs of Lemma 5.7(iii) and Lemma 5.11.  If every one of the `2r` classes of a
 paired labelling `cls : V → Fin r × Bool` has exactly `d` vertices, the complete model
 `modelGraph cls partner` has the matching counts of `blockGraph d r`.
 
-The source says that the two graphs are isomorphic.  Here no isomorphism is built: the matching
+No isomorphism is built: the matching
 polynomial of the model is computed directly.  The pair `j` spans a complete bipartite graph with
 independent sides of `d` vertices each, whose matching polynomial is `kPoly d d = blockPoly d`
 (`NoDefectAux.matchPoly_completeBipartite`); different pairs are not joined, so the matching
@@ -105,8 +105,7 @@ end
 
 end Edit
 
-/-- **The complete model on a balanced paired labelling is the benchmark**
-(`proof.md` 779, 833). -/
+/-- **The complete model on a balanced paired labelling is the benchmark**. -/
 theorem modelCountBalanced : ModelCountBalanced := by
   intro r d V _ cls hcls k
   have h : (matchCount (modelGraph cls partner) k : ℚ) = (matchCount (blockGraph d r) k : ℚ) := by

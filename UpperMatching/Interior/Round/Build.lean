@@ -3,7 +3,7 @@ import UpperMatching.Interior.Defs
 /-!
 # Rounding the good edges: completing paired classes to a labelled benchmark
 
-`proof.md`, line 471 ("Complete these pairs to obtain a labeled `H`").  Given a colouring
+Step 5 of the proof of Lemma 3.10.  Given a colouring
 `c : V → Q` of the vertices with all colour classes of size `d`, and a fixed-point-free involution
 `σ` of the colours, there is a labelled copy of `blockGraph d r` on `V` in which `u` and `v` are
 adjacent whenever `σ (c u) = c v`.

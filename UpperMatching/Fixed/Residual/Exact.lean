@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Residual.Model
 
 /-!
-# Residual counts (Lemma 6.6): the exact formulas for a paired labelling
+# Residual counts (Lemma 5.7): the exact formulas for a paired labelling
 
 For a paired labelling `cls : V → Fin r × Bool` and a set `T` of deleted vertices, with
 `a p = |X_{(p,true)} \ T|` and `b p = |X_{(p,false)} \ T|`:

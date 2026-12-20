@@ -3,12 +3,12 @@ import UpperMatching.Fixed.EditExpansion
 import UpperMatching.Fixed.FirstScale.Walks
 
 /-!
-# Lemma 6.8: the structure forced by few added edges
+# Lemma 5.11: the structure forced by few added edges
 
-`proof.md`, line 833.  For a `d`-regular graph on `2dr` vertices with a paired labelling of
+For a `d`-regular graph on `2dr` vertices with a paired labelling of
 class sizes `d ± C` and fewer than `(d - C)/2` added edges:
 
-* every class has a vertex incident to no added edge, so by the vertex identity of (D.12) its
+* every class has a vertex incident to no added edge, so by the vertex identity of Lemma 5.9(i) its
   partner class has at least `d` vertices; as the sizes add up to `2dr`, every class has exactly
   `d` vertices (`classes_card_eq`);
 * hence `|E_-| = |E_+|` (`card_missing_eq`) and the total charge is zero

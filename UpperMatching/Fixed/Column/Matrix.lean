@@ -1,15 +1,13 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Lemma 6.3, part (d): the matrix inequality
+# Lemma 5.3(i), part (d): the matrix inequality
 
 For the zero-one matrix `B_{ih} = A_{i,σ(h)}` (the adjacency matrix with its columns permuted by
 a permutation `σ`), with all row and column sums at most `d`,
-`d⁻² ‖B - BᵗB/d‖_F² ≥ ¼ (tr (A/d)² - 2 tr (A/d)⁴ + tr (A/d)⁶)` (`coarseDefect_le`;
-`proof.md` line 688).
+`d⁻² ‖B - BᵗB/d‖_F² ≥ ¼ (tr (A/d)² - 2 tr (A/d)⁴ + tr (A/d)⁶)` (`coarseDefect_le`).
 
-The source diagonalises `BᵗB/d²` and uses the reverse triangle inequality on each eigenvector,
-which gives `∑_l s_l² (1 - s_l)²`.  Here the inequality is proved without eigenvalues: with
+The inequality is proved without eigenvalues: with
 `M = B/d`, `S = MᵗM`, `Δ = M - S` one has `S - S² = SΔ + ΔᵗS + ΔᵗΔ`, hence
 `tr S(1-S)² = 2 ⟨MΔᵗ, M(1-S)⟩ + ‖Δ‖² - ‖MΔᵗ‖²`, and `‖M(1-S)‖² = tr S(1-S)²`,
 `‖MΔᵗ‖ ≤ ‖Δ‖` (`M` is a contraction because of the row and column sums).
@@ -276,7 +274,7 @@ lemma trace_submatrix_perm (N : Matrix W W ℝ) : Matrix.trace (N.submatrix σ �
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.submatrix_apply]
   exact Equiv.sum_comp σ fun i => N i i
 
-/-- **The matrix inequality of Lemma 6.3** (`proof.md` line 688):
+/-- **The matrix inequality of Lemma 5.3(i)**:
 `∑_l λ_l² (1 - λ_l²)² ≤ 4 d⁻² ‖B - BᵗB/d‖_F²`. -/
 theorem coarseDefect_le {d : ℕ} (hd : 0 < d) (hdeg : ∀ v, H.degree v ≤ d) :
     coarseDefect H d ≤ 4 * ((∑ k, ∑ h, (Bm H σ h k - (∑ i, Bm H σ i h * Bm H σ i k) / (d : ℝ)) ^ 2)

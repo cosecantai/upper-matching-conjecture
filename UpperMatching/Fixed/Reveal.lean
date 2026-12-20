@@ -1,12 +1,13 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Section 6.1: the random reveal (Lemma 6.2, (D.1))
+# Section 5.1: the random reveal (Lemma 5.2(i), (ii))
 
 This file proves the three propositions of `UpperMatching/Fixed/Statements.lean` about the
-random reveal (`proof.md` lines 612–665, article Section 6.1):
+random reveal (Section 5.1 of the paper):
 
-* `revealDivergenceBounds : RevealDivergenceBounds`, the two pointwise inequalities of (D.1);
+* `revealDivergenceBounds : RevealDivergenceBounds`, the two pointwise inequalities of
+  Lemma 5.2(ii);
 * `revealIdentity : RevealIdentity`, the identity `B₀(Ω) = ∫₀¹ J(p) dp / p`;
 * `revealWindow : RevealWindow`, the lower bound `m log (b / a) ≤ B₀(Ω)` when `J ≥ m` on
   `[a, b] ⊆ (0, 1]`.
@@ -16,7 +17,7 @@ random reveal (`proof.md` lines 612–665, article Section 6.1):
 * The scalar inequality `x log (x / y) - x + y ≥ (x - y)² / (2 (x + y))` (`kl_term`) comes from
   `log t ≥ 2 (t - 1) / (t + 1)` for `t ≥ 1` and `log u ≤ (u - u⁻¹) / 2` for `u ≥ 1`.
 * `Q` has unit row sums on `R` and unit column sums on `σ R`; `U` has row sums at most one.
-  The second inequality of (D.1) is Sedrakyan's form of the Cauchy–Schwarz inequality.
+  The second inequality of Lemma 5.2(ii) is Sedrakyan's form of the Cauchy–Schwarz inequality.
 * The identity.  For a fixed set `R` of retained rows the average of `K` over `σ ∈ Ω` is
   `∑_{i ∈ R}` of the average of `log |Ω(σ, R \ i)| - log |Ω(σ, R)| + log s_i(σ, R)`
   (`sum_revealK`), where `Ω(σ, R) = condFam Ω σ R`.  For a function `c` of the retained set,
@@ -24,7 +25,7 @@ random reveal (`proof.md` lines 612–665, article Section 6.1):
   derivative of the polynomial `revealPrim`, and the integral is the difference of its values at
   `1` and `0`: there `𝔼_p c` is `c univ` and `c ∅`.
 
-The source instead gives the rows independent uniform times and conditions on the time of one
+The paper instead gives the rows independent uniform times and conditions on the time of one
 row; the derivative formula above is the same computation, without random orders.
 -/
 
@@ -790,7 +791,7 @@ end Identity
 end Reveal
 
 open Reveal in
-/-- **Lemma 6.2, the two inequalities of (D.1).** -/
+/-- **Lemma 5.2(ii), the two inequalities.** -/
 theorem revealDivergenceBounds : RevealDivergenceBounds := by
   intro W _ _ H _ Ω hΩ σ hσ R
   refine ⟨?_, half_sum_le_revealK H hΩ hσ R⟩
@@ -799,7 +800,7 @@ theorem revealDivergenceBounds : RevealDivergenceBounds := by
     (Finset.sum_le_sum fun j hj => col_le_sum H hσ R hj) (by norm_num)
 
 open Reveal in
-/-- **Lemma 6.2, the first identity of (D.1)**: `B₀(Ω) = ∫₀¹ J(p) dp / p`. -/
+/-- **Lemma 5.2(i), the identity**: `B₀(Ω) = ∫₀¹ J(p) dp / p`. -/
 theorem revealIdentity : RevealIdentity := by
   intro W _ _ H _ Ω hne hΩ
   rw [gapB0_eq_integral H hne, intervalIntegral.integral_of_le zero_le_one,
@@ -810,7 +811,7 @@ theorem revealIdentity : RevealIdentity := by
   rw [mul_div_cancel_left₀ _ hp0]
 
 open Reveal in
-/-- **Lemma 6.2, the window form of (D.1)**: if `J ≥ m` on `[a, b] ⊆ (0, 1]` then
+/-- **Lemma 5.2(i), the window form**: if `J ≥ m` on `[a, b] ⊆ (0, 1]` then
 `m log (b / a) ≤ B₀(Ω)`. -/
 theorem revealWindow : RevealWindow := by
   intro W _ _ H _ Ω hne hΩ a b m ha hab hb hJ

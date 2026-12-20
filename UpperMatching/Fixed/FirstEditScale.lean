@@ -2,20 +2,20 @@ import UpperMatching.Fixed.ModelCountBalanced
 import UpperMatching.Fixed.FirstScale.Structure
 
 /-!
-# Lemma 6.8: the first edit scale
+# Lemma 5.11: the first edit scale
 
-`proof.md`, lines 829–837.  There is `η = η(r, L, C) > 0` such that, for `d ≥ d₀`, a `d`-regular
+There is `η = η(r, L, C) > 0` such that, for `d ≥ d₀`, a `d`-regular
 graph `G` on `2dr` vertices with a paired labelling of class sizes `d ± C` and at most `η d`
 added edges has `m_k(G) ≤ m_k(r K_{d,d})`, `k = dr - L`.
 
 * `FirstScale.classes_card_eq`: all classes have exactly `d` vertices, so the complete model
   `K_0` has the matching counts of `r K_{d,d}` (`modelCountBalanced`), the total charge is zero
   and `|E_-| = |E_+| = a`.
-* `FirstScale.core`: in the exact signed expansion (D.9) the term of the empty edit is
+* `FirstScale.core`: in the exact signed expansion (5.22) the term of the empty edit is
   `m_k(K_0)`; the `a` added edges contribute at most `(c_0 - δ + C'/d) Z/d` each and the `a`
-  missing edges at most `-(c_0 - C'/d) Z/d` each, by (D.11) for one edge and
+  missing edges at most `-(c_0 - C'/d) Z/d` each, by Lemma 5.7(ii) for one edge and
   `FirstScale.tcoef_add_le` (`δ = 1/(2L)!`); the edits with at least two edges contribute at
-  most `B Z ((1 + B/d)^{2a} - 1 - 2aB/d) ≤ B Z (2aB/d)²` by (D.10).  The total is
+  most `B Z ((1 + B/d)^{2a} - 1 - 2aB/d) ≤ B Z (2aB/d)²` by Lemma 5.7(i).  The total is
   `(a Z/d) (-δ + 2C'/d + 4B³ a/d) ≤ 0`.
 
 Main result: `firstEditScale_of : ResidualBound → ResidualAsymptotic → FirstEditScale`.
@@ -37,11 +37,11 @@ section Core
 
 variable {V : Type} [Fintype V]
 
-/-- The term of the edit `S` in the signed expansion (D.9), as a real number. -/
+/-- The term of the edit `S` in the signed expansion (5.22), as a real number. -/
 noncomputable def term (K : SimpleGraph V) (k : ℕ) (S : Finset (Sym2 V)) : ℝ :=
   ((editSign K S : ℤ) : ℝ) * (matchCountIn K (Finset.univ \ cover S) (k - S.card) : ℝ)
 
-/-- (D.9) in real numbers. -/
+/-- (5.22) in real numbers. -/
 lemma expansion_real (G K : SimpleGraph V) (k : ℕ) :
     (matchCount G k : ℝ)
       = ∑ S ∈ (editFam G K).filter (fun S => S.card ≤ k), term K k S := by
@@ -65,7 +65,7 @@ lemma sum_split_card {α : Type*} (F : Finset (Finset α)) (f : Finset α → �
     have h1 : S.card ≠ 1 := by omega
     simp [h, h0, h1]
 
-/-- (D.11) for one edge, as a two-sided bound for the residual count. -/
+/-- Lemma 5.7(ii) for one edge, as a two-sided bound for the residual count. -/
 lemma residual_one_bounds {d r L : ℕ} (hd : 0 < d) {m t C' : ℝ}
     (h : |(d : ℝ) ^ 1 * m / normZ d r L - t| ≤ C' / (d : ℝ)) :
     (t - C' / d) * (normZ d r L / d) ≤ m ∧ m ≤ (t + C' / d) * (normZ d r L / d) := by
@@ -84,7 +84,7 @@ lemma residual_one_bounds {d r L : ℕ} (hd : 0 < d) {m t C' : ℝ}
       _ ≤ (t + C' / d) * (normZ d r L / d) := mul_le_mul_of_nonneg_right (by linarith) hpos
 
 /-- **The first edit scale, the estimate.**  `K` is any graph with as many missing as added
-edges; the residual counts are bounded as in (D.10) at every order, and at order one each added
+edges; the residual counts are bounded as in Lemma 5.7(i) at every order, and at order one each added
 edge loses `δ` against each missing edge up to `ε`. -/
 lemma core (G K : SimpleGraph V) {d k : ℕ} {Z B c₀ δ ε : ℝ} (hd : 0 < d) (hk : 1 ≤ k)
     (hZ : 0 ≤ Z) (hB : 0 ≤ B)
@@ -199,8 +199,8 @@ end Core
 end FirstScale
 
 open FirstScale in
-/-- **Lemma 6.8** (`proof.md` 831–837): the first edit scale, from the residual bound (D.10)
-and the residual asymptotics (D.11) for one edge. -/
+/-- **Lemma 5.11**: the first edit scale, from the residual bound (Lemma 5.7(i))
+and the residual asymptotics (Lemma 5.7(ii)) for one edge. -/
 theorem firstEditScale_of (hres : ResidualBound) (hasym : ResidualAsymptotic) :
     FirstEditScale := by
   intro r L hr hL C
@@ -244,7 +244,7 @@ theorem firstEditScale_of (hres : ResidualBound) (hasym : ResidualAsymptotic) :
   have hcore : (matchCount G (d * r - L) : ℝ) ≤ matchCount K (d * r - L) := by
     refine core G K (Z := normZ d r L) (B := B) (c₀ := tcoef r L 0) (δ := δ) (ε := C' / d)
       hdpos hk hZ.le hB0.le hEq ?_ ?_ ?_ ?_ ?_
-    · -- (D.10)
+    · -- Lemma 5.7(i)
       intro S hS hle
       have h := h₁ V (Fin r × Bool) d hd1 hV (by simp [Fintype.card_prod, mul_comm]) partner
         cls partner_involutive hsz S.card (cover S) (card_cover hS) hle

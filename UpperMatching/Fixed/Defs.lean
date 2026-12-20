@@ -4,10 +4,10 @@ import UpperMatching.Perfect
 import UpperMatching.RealRoots
 
 /-!
-# Section 6 (fixed block count `r`, fixed vacancy count `L`, degree `d → ∞`): definitions
+# Section 5 (fixed block count `r`, fixed vacancy count `L`, degree `d → ∞`): definitions
 
 Shared definitions for the statements of `UpperMatching/Fixed/Statements.lean` and the assembly
-`UpperMatching/Fixed/Assembly.lean` (Part D of `proof.md`, lines 612–841; article Section 6).
+`UpperMatching/Fixed/Assembly.lean` (Section 5 of the paper).
 Everything is a finite object: finite sets, finite sums, matrices.
 
 * `normZ d r L = (d!)^r d^L`, the normalization `Z`.
@@ -19,7 +19,7 @@ Everything is a finite object: finite sets, finite sums, matrices.
 * charges and the vacancy coefficients: `charge`, `chargeSum`, `tcoef r L w = ⟨T z^{-w}⟩`.
 * signed edits: `editFam`, `editSign`, `editSeries`.
 * supported permutations and spectral quantities: `suppPerms`, `gapB0`, `coarseDefect`.
-* the random reveal of Section 6.1: `condFam`, `revealQ`, `revealS`, `revealU`, `revealK`,
+* the random reveal of Section 5.1: `condFam`, `revealQ`, `revealS`, `revealU`, `revealK`,
   `revealT`, `bernE`, `revealE`, `revealJ`, `margM`, `margP`, `labelG`, `labelD`, `labelV`.
 -/
 
@@ -35,7 +35,7 @@ namespace Fixed
 
 /-! ### Normalization -/
 
-/-- The normalization `Z = (d!)^r d^L` of Section 6.5. -/
+/-- The normalization `Z = (d!)^r d^L` of Section 5. -/
 noncomputable def normZ (d r L : ℕ) : ℝ := (d.factorial : ℝ) ^ r * (d : ℝ) ^ L
 
 lemma normZ_pos {d : ℕ} (hd : 0 < d) (r L : ℕ) : 0 < normZ d r L := by
@@ -167,7 +167,7 @@ lemma mem_missingEdges [Fintype V] {G K : SimpleGraph V} {e : Sym2 V} :
 def CellSizes [Fintype V] (cls : V → ι) (d C : ℕ) : Prop :=
   ∀ i, d ≤ (classOf cls i).card + C ∧ (classOf cls i).card ≤ d + C
 
-/-- The conclusion of Lemma 6.5 with the constant `C`: all classes have between `d - C` and
+/-- The conclusion of Lemma 5.5 with the constant `C`: all classes have between `d - C` and
 `d + C` vertices, and at most `C d` edges of `G` are not edges of the complete model. -/
 def IsCellStructure [Fintype V] (G : SimpleGraph V) (d C : ℕ) (cls : V → ι) (τ : ι → ι) : Prop :=
   CellSizes cls d C ∧ (addedEdges G (modelGraph cls τ)).card ≤ C * d
@@ -237,7 +237,8 @@ noncomputable def editFam [Fintype V] (G K : SimpleGraph V) : Finset (Finset (Sy
 noncomputable def editSign (K : SimpleGraph V) (S : Finset (Sym2 V)) : ℤ :=
   (-1) ^ (S.filter fun e => e ∈ K.edgeSet).card
 
-/-- The main term of (D.13): `⟨T(z) z^{-b} W(z)⟩ = ∑_S (∏_{e ∈ S} ε_e) d^{-|S|} ⟨T z^{q(S)-b}⟩`,
+/-- The main term of Lemma 5.10(i), (5.27):
+`⟨T(z) z^{-b} W(z)⟩ = ∑_S (∏_{e ∈ S} ε_e) d^{-|S|} ⟨T z^{q(S)-b}⟩`,
 the sum over all matchings `S` in the set of changed edges. -/
 noncomputable def editSeries [Fintype V] {r : ℕ} (G : SimpleGraph V) (cls : V → Fin r × Bool)
     (d L : ℕ) : ℝ :=
@@ -270,12 +271,12 @@ noncomputable def gapB0 (H : SimpleGraph W) [DecidableRel H.Adj] (Ω : Finset (E
 
 /-- `∑_l λ_l² (1 - λ_l²)²` over the eigenvalues `λ_l` of `A/d`, written with traces:
 `tr (A/d)² - 2 tr (A/d)⁴ + tr (A/d)⁶`.  With `s_l = |λ_l| ≤ 1` it lies between
-`∑ s_l² (1 - s_l)²` (the left side of (D.3)) and four times that sum. -/
+`∑ s_l² (1 - s_l)²` and four times that sum. -/
 noncomputable def coarseDefect (H : SimpleGraph W) [DecidableRel H.Adj] (d : ℕ) : ℝ :=
   Matrix.trace (H.adjMatrix ℝ ^ 2) / (d : ℝ) ^ 2 - 2 * (Matrix.trace (H.adjMatrix ℝ ^ 4) / (d : ℝ) ^ 4)
     + Matrix.trace (H.adjMatrix ℝ ^ 6) / (d : ℝ) ^ 6
 
-/-! ### The random reveal (Section 6.1) -/
+/-! ### The random reveal (Section 5.1) -/
 
 /-- The members of `Ω` that agree with `σ` on the rows outside `R`: the conditional law of a
 uniform member of `Ω` given the images of the rows that are not retained. -/

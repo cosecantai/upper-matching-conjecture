@@ -1,10 +1,10 @@
 import UpperMatching.Interior.BadEdges.Lower
 
 /-!
-# Lemma 4.7, step 4: the second moment and the inequality for one instance
+# Lemma 3.9, step 4: the second moment and the inequality for one instance
 
-`E J₀² ≤ 2 N P / d + N² P / d²` (one- and two-edge bounds of Lemma 4.6; two different edges
-with a common end are not both in a matching), and then, by (C.11) and the inequality
+`E J₀² ≤ 2 N P / d + N² P / d²` (one- and two-edge bounds of Lemma 3.8; two different edges
+with a common end are not both in a matching), and then, by (3.39) and the inequality
 `J m ≤ J²/(2μ) + μ m²/2` (in place of Cauchy–Schwarz),
 `β ≤ 2 K² P (1 + β) · E W / d` with `β = N / d` and `K = 640 P (L+2)² (L+3)²`.
 -/
@@ -122,7 +122,7 @@ lemma expect_two_le {y P : ℝ} (h46 : Lemma46 Γ y P) (q : (Γ.V × Γ.V) × (�
       have : (0 : ℝ) ≤ P / (Γ.d : ℝ) ^ 2 := by positivity
       linarith
 
-/-- Step 4 (`proof.md`, line 450): `E J₀² ≤ 2 N P / d + N² P / d²`. -/
+/-- Step 4: `E J₀² ≤ 2 N P / d + N² P / d²`. -/
 theorem second_moment {y P : ℝ} (h46 : Lemma46 Γ y P) :
     Γ.expect y (fun M => (J0 Γ M : ℝ) ^ 2)
       ≤ 2 * (NO Γ : ℝ) * (P / Γ.d) + (NO Γ : ℝ) ^ 2 * (P / (Γ.d : ℝ) ^ 2) := by

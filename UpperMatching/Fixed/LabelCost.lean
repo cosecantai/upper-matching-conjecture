@@ -1,12 +1,12 @@
 import UpperMatching.Fixed.MarginalBound
 
 /-!
-# Section 6.1: the label cost (Lemma 6.2, last assertion)
+# Section 5.1: the label cost (Lemma 5.2(iv))
 
-This file proves `labelCost : LabelCost` (`proof.md` lines 649–653, proof 665):
+This file proves `labelCost : LabelCost`:
 `𝔼 |D| ≤ C₁ (√(J(p) 𝔼 V) + J(p))` with `C₁ = 4`, for real column labels `|f_j| ≤ 1`.
 
-## The route (that of the source)
+## The route
 
 For every `σ ∈ Ω` and every set `R` of retained rows, with `a_ij = f_j - g_i`:
 
@@ -14,7 +14,7 @@ For every `σ ∈ Ω` and every set `R` of retained rows, with `a_ij = f_j - g_i
   average: `∑_{i ∈ R} f_{σ i} = ∑_{j ∈ σR} f_j`, `Q` has unit column sums on `σR`, and `Q` and `U`
   both have unit row sums on `R`.
 * With `W = ∑ (Q + U) a²` and `A = ∑ |Q - U| |a|`: `|D| ≤ A`, `A² ≤ 2 K W` (Cauchy–Schwarz and
-  the first inequality of (D.1)), `W ≤ 2 V + 2 A` (as `|a| ≤ 2`), hence `W ≤ 4 V + 8 K` and
+  the first inequality of Lemma 5.2(ii)), `W ≤ 2 V + 2 A` (as `|a| ≤ 2`), hence `W ≤ 4 V + 8 K` and
   `|D| ≤ √(8 K V) + 4 K` (`abs_sum_le`).
 * The Cauchy–Schwarz inequality for the expectation (`Marginal.revealE_cs`) gives
   `𝔼 √(8 K V) ≤ 4 √(J(p) 𝔼 V)`.
@@ -195,7 +195,7 @@ end Pointwise
 end Label0
 
 open Reveal Marginal Label0 in
-/-- **Lemma 6.2, the label cost**: `𝔼 |D| ≤ 4 (√(J(p) 𝔼 V) + J(p))`. -/
+/-- **Lemma 5.2(iv), the label cost**: `𝔼 |D| ≤ 4 (√(J(p) 𝔼 V) + J(p))`. -/
 theorem labelCost : LabelCost := by
   refine ⟨4, ?_⟩
   intro W _ _ H _ Ω hne hΩ f hf p hp hp1

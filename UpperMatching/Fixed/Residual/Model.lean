@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Residual.Pieces
 
 /-!
-# Residual counts (Lemma 6.6): the complete model at the weight `x = d`
+# Residual counts (Lemma 5.7): the complete model at the weight `x = d`
 
 For a labelled partition `cls : V → ι` with an involution `τ` of the labels and a set `T` of
 deleted vertices, the complete model minus `T` is a disjoint union of complete bipartite pieces

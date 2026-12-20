@@ -1,7 +1,7 @@
 import UpperMatching.Interior.Defs
 
 /-!
-# The size law of a polynomial with real factors (`proof.md`, lines 271, 299–304)
+# The size law of a polynomial with real factors
 
 For a real polynomial `P = ∏ i, (1 + λ_i X)` with `λ_i ≥ 0` and an activity `x ≥ 0`, the law
 with weights `[z^j]P · x^j` is the law of a sum of independent Bernoulli trials with success
@@ -22,7 +22,7 @@ probabilities `p_i = λ_i x / (1 + λ_i x)`.  This file gives the consequences f
 * `prob l x = l x / (1 + l x)`.
 * `pmean_prod_linear`, `pvar_prod_linear`, `pthird_prod_linear`, `pchar_prod_linear`.
 * `pvar_nonneg`, `pvar_le_pmean`, `pvar_le_card_sub_pmean`, `abs_pthird_le_pvar`.
-* `norm_pchar_prod_linear_le`: `|φ(x, t)| ≤ exp(-2 V sin²(t/2))`, equation (C.3);
+* `norm_pchar_prod_linear_le`: `|φ(x, t)| ≤ exp(-2 V sin²(t/2))`, equation (3.6);
   `Factored.norm_pchar_le_gauss`: `|φ(x, t)| ≤ exp(-2 V t²/π²)` for `|t| ≤ π`.
 * `strictMonoOn_pmean`, `tendsto_pmean_zero`, `tendsto_pmean_atTop`.
 
@@ -457,7 +457,7 @@ lemma norm_trial_le (p t : ℝ) :
   rw [h2]
   linarith
 
-/-- Jordan's inequality in the form used in (C.3): `t²/π² ≤ sin²(t/2)` for `|t| ≤ π`. -/
+/-- Jordan's inequality in the form used in (3.6): `t²/π² ≤ sin²(t/2)` for `|t| ≤ π`. -/
 lemma sq_div_pi_sq_le_sin_sq {t : ℝ} (ht : |t| ≤ π) :
     t ^ 2 / π ^ 2 ≤ Real.sin (t / 2) ^ 2 := by
   have h1 : 2 / π * (|t| / 2) ≤ Real.sin (|t| / 2) :=
@@ -573,8 +573,7 @@ lemma pvar_pos (hl : ∀ i ∈ s, 0 ≤ l i) (h : ∃ i ∈ s, 0 < l i) (hx : 0 
     mul_nonneg (prob_nonneg (hl j hj) hx.le) (sub_nonneg.mpr (prob_le_one (hl j hj) hx.le)))
     ⟨i, hi, mul_pos (prob_pos hli hx) (sub_pos.mpr (prob_lt_one hli.le hx.le))⟩
 
-/-- The third central moment is at most the variance in absolute value
-(`proof.md`, line 299). -/
+/-- The third central moment is at most the variance in absolute value. -/
 lemma abs_pthird_le_pvar (hl : ∀ i ∈ s, 0 ≤ l i) (hx : 0 ≤ x) :
     |pthird (∏ i ∈ s, (1 + C (l i) * X)) x| ≤ pvar (∏ i ∈ s, (1 + C (l i) * X)) x := by
   rw [pthird_prod_linear hl hx, pvar_prod_linear hl hx]
@@ -586,7 +585,7 @@ lemma abs_pthird_le_pvar (hl : ∀ i ∈ s, 0 ≤ l i) (hx : 0 ≤ x) :
   have h2 : |1 - 2 * prob (l i) x| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
   exact mul_le_of_le_one_right hv h2
 
-/-- Equation (C.3) (`proof.md`, lines 301–304): `|φ(x, t)| ≤ exp(-2 V sin²(t/2))`. -/
+/-- Equation (3.6): `|φ(x, t)| ≤ exp(-2 V sin²(t/2))`. -/
 lemma norm_pchar_prod_linear_le (hl : ∀ i ∈ s, 0 ≤ l i) (hx : 0 ≤ x) (t : ℝ) :
     ‖pchar (∏ i ∈ s, (1 + C (l i) * X)) x t‖
       ≤ Real.exp (-2 * pvar (∏ i ∈ s, (1 + C (l i) * X)) x * Real.sin (t / 2) ^ 2) := by
@@ -735,13 +734,13 @@ lemma abs_pthird_le_pvar (h : Factored P n) (hx : 0 ≤ x) : |pthird P x| ≤ pv
   obtain ⟨l, hl, rfl⟩ := h
   exact Bernoulli.abs_pthird_le_pvar (fun i _ => hl i) hx
 
-/-- Equation (C.3): `|φ(x, t)| ≤ exp(-2 V sin²(t/2))`. -/
+/-- Equation (3.6): `|φ(x, t)| ≤ exp(-2 V sin²(t/2))`. -/
 lemma norm_pchar_le (h : Factored P n) (hx : 0 ≤ x) (t : ℝ) :
     ‖pchar P x t‖ ≤ Real.exp (-2 * pvar P x * Real.sin (t / 2) ^ 2) := by
   obtain ⟨l, hl, rfl⟩ := h
   exact norm_pchar_prod_linear_le (fun i _ => hl i) hx t
 
-/-- Equation (C.3), second form: `|φ(x, t)| ≤ exp(-2 V t²/π²)` for `|t| ≤ π`. -/
+/-- Equation (3.6), second form: `|φ(x, t)| ≤ exp(-2 V t²/π²)` for `|t| ≤ π`. -/
 lemma norm_pchar_le_gauss (h : Factored P n) (hx : 0 ≤ x) {t : ℝ} (ht : |t| ≤ π) :
     ‖pchar P x t‖ ≤ Real.exp (-2 * pvar P x * t ^ 2 / π ^ 2) := by
   refine (h.norm_pchar_le hx t).trans (Real.exp_le_exp.mpr ?_)
@@ -820,7 +819,7 @@ end Bernoulli
 
 open _root_.UpperMatching.Bernoulli
 
-/-- The factorization of `F_G` (Lemma 3.2): `F_G = ∏_{i < N} (1 + λ_i X)` with
+/-- The factorization of `F_G` (Lemma 2.3): `F_G = ∏_{i < N} (1 + λ_i X)` with
 `0 ≤ λ_i ≤ d²`. -/
 theorem Inst.exists_factor_FG (Γ : Inst) :
     ∃ l : Fin Γ.N → ℝ, (∀ i, 0 ≤ l i ∧ l i ≤ (Γ.d : ℝ) ^ 2) ∧

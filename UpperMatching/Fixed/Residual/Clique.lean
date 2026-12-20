@@ -3,14 +3,14 @@ import UpperMatching.Fixed.EditExpansion
 import UpperMatching.Fixed.EditBalance
 
 /-!
-# Residual counts (Lemma 6.6): the tools for the clique case
+# Residual counts (Lemma 5.7): the tools for the clique case
 
 * `count_le_of_theta`: the count bound of `Residual/Model.lean` in linear form, with a gain `M`
   when the clique factors satisfy `∏_X θ_X ≥ M^4`;
 * `card_edits_le`: for a graph on `2dr` vertices with all degrees `d` and a cell structure, the number
-  of changed edges `|E(G) Δ E(K₀)|` is at most `(2C + Cr) d` (`proof.md` 757: "the missing edges
-  also number `O(d)`, by counting edges in `K₀`"), for an arbitrary pairing involution;
-* `weighted_exp_sum_le`: the truncation of the exponential series (`proof.md` 783, last lines).
+  of changed edges `|E(G) Δ E(K₀)|` is at most `(2C + Cr) d` ((5.24): the missing edges
+  also number `O(d)`, by counting edges in `K₀`), for an arbitrary pairing involution;
+* `weighted_exp_sum_le`: the truncation of the exponential series (as in the proof of Lemma 5.8).
 -/
 
 set_option linter.unusedSectionVars false

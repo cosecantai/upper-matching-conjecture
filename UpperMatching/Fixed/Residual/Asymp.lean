@@ -1,12 +1,12 @@
 import UpperMatching.Fixed.Residual.Exact
 
 /-!
-# Residual counts (Lemma 6.6): the asymptotic estimate (D.11), arithmetic part
+# Residual counts (Lemma 5.7): the asymptotic estimate of Lemma 5.7(ii), arithmetic part
 
 For pair sizes `a p, b p = d + O(1)` and `n = dr - L - h` with `∑_p (a p + b p) = 2n + 2L`:
 
 * `lf_sub_lf`: `log m! - log n! = (m - n) log d + O(B²/d)` for `m, n ∈ [d - B, d + B]`
-  (the "finite factorial ratios" of `proof.md` 789);
+  (the factorial ratios `w!/d!` of the proof of Lemma 5.7(ii));
 * `term_bound`: one term `∏_p C(a_p, j_p) C(b_p, j_p) j_p!` of the exact count, times
   `d^h / Z`, is the vacancy weight `∏_X 1 / k_X!` up to a factor `1 + O(1/d)`;
 * `tcoef_eq_sum_vw`: `tcoef` is the sum of the vacancy weights;
@@ -304,7 +304,7 @@ lemma tcoef_le (L : ℕ) (w : Fin r → ℤ) : tcoef r L w ≤ ((2 * r : ℕ) : 
         ∑ i, charge (f i) = w).card : ℝ) := div_le_self (Nat.cast_nonneg _) h3
     _ ≤ _ := h1
 
-/-- **(D.11), arithmetic core.** -/
+/-- **Lemma 5.7(ii), arithmetic core.** -/
 theorem asymp_core (L h d n B : ℕ) (a b : Fin r → ℕ) (hd : 1 ≤ d) (hB : 2 * B ≤ d)
     (hBd : 8 * r * B ^ 2 ≤ d) (hdr : d * r = n + L + h)
     (hs : ∑ p, a p + ∑ p, b p = 2 * n + 2 * L)

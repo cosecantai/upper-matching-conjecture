@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Lemma 6.5, combinatorial half: common-neighbour counts (`proof.md` 745–753)
+# Lemma 5.5(ii): common-neighbour counts
 
 For a graph `G` on a finite vertex set, all of whose vertices have `d` neighbours (`Reg G d`),
 `codeg G u v` is the number of common neighbours of `u` and `v`.

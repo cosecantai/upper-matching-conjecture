@@ -1,14 +1,14 @@
 import UpperMatching.Fixed.Label.Setup
 
 /-!
-# Section 6.3 (Lemma 6.4): the linearization of `D`, second estimate of (D.7)
+# Lemma 5.4: the linearization of `D`, second estimate of (5.15)
 
 For a supported permutation `σ`, labels `|f_j| ≤ 1`, row averages `a_i = ∑_j P_{ij} f_j` and any
 `b` with `∑_{i ∼ j} a_i = d b_j + O(1)`:
 
 `D = ∑_h ξ_h (a_h - b_{σ h}) + E`, `𝔼 |E| = O_p(1)`   (`bernE_labelD_sub_le`),
 
-uniformly in `σ` (`proof.md` 713, 719–725).  With `Z_i = ∑_{h ∈ N_i} (f_{σ h} - a_i) ξ_h`:
+uniformly in `σ`.  With `Z_i = ∑_{h ∈ N_i} (f_{σ h} - a_i) ξ_h`:
 
 `D = ∑_i η_i (a_i - f_{σ i}) + ∑_i η_i Z_i / s_i`   (`labelD_eq_zed`),
 `η_i / s_i = 1/d + ξ_i / (p d) + η_i (1 / s_i - 1 / (p d))`.
@@ -434,7 +434,7 @@ lemma bernE_abs_quad_le {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) {d C κ : ℕ}
     _ = p * (d : ℝ) * Real.sqrt (8 * (κ : ℝ)) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
 
-/-! ### The second estimate of (D.7) -/
+/-! ### The second estimate of (5.15) -/
 
 lemma abs_errc_le {d C : ℕ} (hd : 0 < d) (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d)
     (σ : Equiv.Perm W) {f a b : W → ℝ} (hf : ∀ j, |f j| ≤ 1) {β₁ : ℝ}
@@ -467,7 +467,7 @@ lemma abs_errc_le {d C : ℕ} (hd : 0 < d) (hdeg : ∀ v, d ≤ H.degree v + C �
     _ ≤ (C : ℝ) / (d : ℝ) + β₁ / (d : ℝ) := add_le_add h1 h3
     _ = ((C : ℝ) + β₁) / (d : ℝ) := by ring
 
-/-- The second estimate of (D.7): `D = ∑_h ξ_h (a_h - b_{σ h}) + E` with `𝔼 |E| = O_p(1)`,
+/-- The second estimate of (5.15): `D = ∑_h ξ_h (a_h - b_{σ h}) + E` with `𝔼 |E| = O_p(1)`,
 uniformly in the supported permutation `σ`. -/
 theorem bernE_labelD_sub_le {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1) {d C κ : ℕ}
     (hpd : 1 ≤ p * (d : ℝ)) (hCd : 4 * C ≤ d) (hC2 : C ^ 2 ≤ d)

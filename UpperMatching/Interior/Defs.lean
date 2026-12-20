@@ -5,10 +5,9 @@ import UpperMatching.Perfect
 import UpperMatching.Fourier
 
 /-!
-# Sections 4 and 5: shared definitions
+# Sections 3 and 4: shared definitions
 
-The definitions used by the statements of Sections 4 and 5 of the article (Parts C and E of
-`proof.md`), with their basic properties.
+The definitions used by the statements of Sections 3 and 4, with their basic properties.
 
 * `Inst`: a `d`-regular graph on `2 d r` vertices; `Inst.FG`, `Inst.FH` are the two matching
   polynomials over `ℝ`, and `Inst.N = d r`.
@@ -16,15 +15,15 @@ The definitions used by the statements of Sections 4 and 5 of the article (Parts
   function of the size law of a real polynomial at activity `x`.
 * `Inst.deficit` (`D`), `Inst.relDeficit` (`δ`), `Inst.meanGap` (`Δ`), `Inst.fourierInt` (`I`),
   `Inst.IsSaddle`, and `Inst.C1 ε k x`, the inequality `I(x) ≤ ε δ(x) p_H(x, k)`.
-* `Negl`, `PolyBdd`: "negligible" and "polynomially bounded" sequences (`proof.md`, line 404).
+* `Negl`, `PolyBdd`: "negligible" and "polynomially bounded" sequences.
 * The matching law at a real activity: `Inst.Z`, `Inst.expect`, `Inst.freeProb`,
   `Inst.freeDeg` (`c_v`), `Inst.commonFree` (`t_*`), `Inst.W`.
 * `Inst.T` (triangles), `Inst.U` (three-edge paths with nonadjacent ends), `Inst.walk5`,
   `Inst.badEdges`, `Inst.b0`, `Inst.EditWithin`.
 * `logDerivCoeff`, `Inst.ell`: coefficients of `z F'(z) / F(z)` as a formal power series.
-* `Inst.mIn` (`min(k, N - k)`), `Inst.vac` (`N - k`), and `HoldsC1`: (C.1) along a sequence.
+* `Inst.mIn` (`min(k, N - k)`), `Inst.vac` (`N - k`), and `HoldsC1`: (3.4) along a sequence.
 
-The style of Sections 4 and 5 is sequential: every statement that involves a little-oh, a
+The style of Sections 3 and 4 is sequential: every statement that involves a little-oh, a
 negligible or a polynomially bounded quantity is a statement about an arbitrary sequence
 `ℕ → Inst` (so it applies to subsequences), and its conclusion holds for all large indices.
 -/
@@ -178,7 +177,7 @@ lemma blockR_eval_pos (d : ℕ) {x : ℝ} (hx : 0 ≤ x) : 0 < (blockR d).eval x
   have h := eval_map_matchPoly_pos (blockGraph d 1) Finset.univ hx
   rwa [matchPoly_blockGraph, pow_one] at h
 
-/-! ### Deficits and the Fourier quantities (`proof.md`, lines 259–284) -/
+/-! ### Deficits and the Fourier quantities -/
 
 /-- The log deficit `D(x) = log (F_H(x) / F_G(x))`. -/
 noncomputable def deficit (x : ℝ) : ℝ := Real.log (Γ.FH.eval x / Γ.FG.eval x)
@@ -199,7 +198,7 @@ is `k`.  (For `0 < k < N` such an `x` exists and is unique; when `N = 0` every `
 saddle for `k = 0`.) -/
 def IsSaddle (k : ℕ) (x : ℝ) : Prop := 0 < x ∧ pmean Γ.FH x = k
 
-/-- The inequality (C.1) with the explicit factor `ε`:
+/-- The inequality (3.4) with the explicit factor `ε`:
 `I(x) ≤ ε · δ(x) · p_H(x, k)`.  With `ε = 1` this is the Fourier criterion. -/
 def C1 (ε : ℝ) (k : ℕ) (x : ℝ) : Prop :=
   Γ.fourierInt x ≤ ε * (Γ.relDeficit x * pprob Γ.FH x k)
@@ -215,7 +214,7 @@ lemma exp_neg_deficit {x : ℝ} (hx : 0 ≤ x) :
   rw [relDeficit] at this
   linarith
 
-/-- The Fourier criterion (`proof.md`, lines 273–277): the inequality (C.1) with factor `1` at a
+/-- The Fourier criterion (Lemma 3.1): the inequality (3.4) with factor `1` at a
 positive activity gives `m_k(G) ≤ m_k(H)`. -/
 theorem matchCount_le_of_C1 {k : ℕ} {x : ℝ} (hx : 0 < x) (h : Γ.C1 1 k x) :
     matchCount Γ.G k ≤ matchCount (blockGraph Γ.d Γ.r) k := by
@@ -227,7 +226,7 @@ theorem matchCount_le_of_C1 {k : ℕ} {x : ℝ} (hx : 0 < x) (h : Γ.C1 1 k x) :
   rw [FG_coeff, FH_coeff] at hc
   exact_mod_cast hc
 
-/-- If the two matching polynomials coincide, (C.1) holds trivially: both sides are zero. -/
+/-- If the two matching polynomials coincide, (3.4) holds trivially: both sides are zero. -/
 lemma C1_of_eq (h : Γ.FG = Γ.FH) (ε : ℝ) (k : ℕ) {x : ℝ} (hx : 0 ≤ x) : Γ.C1 ε k x := by
   have hH := Γ.FH_eval_pos hx
   simp only [C1, fourierInt, relDeficit, h, sub_self, norm_zero,
@@ -235,7 +234,7 @@ lemma C1_of_eq (h : Γ.FG = Γ.FH) (ε : ℝ) (k : ℕ) {x : ℝ} (hx : 0 ≤ x)
 
 end Inst
 
-/-! ### Negligible and polynomially bounded sequences (`proof.md`, line 404) -/
+/-! ### Negligible and polynomially bounded sequences -/
 
 /-- `f` is negligible with respect to the parameter `m`: for every `A`, `|f n| · (m n)^A ≤ 1` for
 all large `n`.  When `m → ∞` this says `f = o(m^{-A})` for every fixed `A`. -/
@@ -296,7 +295,7 @@ namespace Inst
 
 variable (Γ : Inst)
 
-/-! ### The matching law at a real activity (`proof.md`, lines 357–360, 422–425) -/
+/-! ### The matching law at a real activity -/
 
 /-- The partition function `∑_M y^{|M|}` of the graph `G - S`. -/
 noncomputable def Z (y : ℝ) (S : Finset Γ.V) : ℝ := ∑ M ∈ matchFam Γ.G Sᶜ, y ^ M.card
@@ -350,7 +349,7 @@ lemma Wedge_comm (M : Finset (Sym2 Γ.V)) (u v : Γ.V) : Γ.Wedge M u v = Γ.Wed
   rw [ht]
   ring
 
-/-! ### Local defects (`proof.md`, lines 329, 432, 456) -/
+/-! ### Local defects -/
 
 /-- `T`: the number of triangles of `G` (unordered). -/
 noncomputable def T : ℕ := Set.ncard {t : Finset Γ.V | Γ.G.IsNClique 3 t}
@@ -386,7 +385,7 @@ def EditWithin (a : ℕ) : Prop :=
 
 end Inst
 
-/-! ### Formal logarithmic derivatives (`proof.md`, lines 336–351) -/
+/-! ### Formal logarithmic derivatives -/
 
 /-- The coefficient of `z^j` in the formal power series `z F'(z) / F(z)`; for `F(0) = 1` it is
 `j [z^j] log F(z)`. -/
@@ -406,7 +405,7 @@ def Inst.mIn (Γ : Inst) (k : ℕ) : ℝ := ((min k (Γ.N - k) : ℕ) : ℝ)
 /-- The vacancy count `N - k` as a real number. -/
 def Inst.vac (Γ : Inst) (k : ℕ) : ℝ := ((Γ.N - k : ℕ) : ℝ)
 
-/-- "(C.1) holds along the sequence": for every `ε > 0` the inequality
+/-- "(3.4) holds along the sequence": for every `ε > 0` the inequality
 `I(x) ≤ ε δ(x) p_H(x, k)` holds for all large indices. -/
 def HoldsC1 (S : ℕ → Inst) (k : ℕ → ℕ) (x : ℕ → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, (S n).C1 ε (k n) (x n)

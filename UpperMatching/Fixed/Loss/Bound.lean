@@ -1,13 +1,13 @@
 import UpperMatching.Fixed.Loss.Edits
 
 /-!
-# Lemma 6.7, part (c): the bound on `|W(z)|`
+# Lemma 5.10(ii), part (c): the bound on `|W(z)|`
 
-`proof.md`, lines 821–825.  With the weights `w_e(z) = ε_e z^{q(e)} / d` on the changed edges
+With the weights `w_e(z) = ε_e z^{q(e)} / d` on the changed edges
 of a paired cell structure in which every vertex has at least `d/(4r)` neighbours in its partner
 class:
 
-* `norm_add_le_exp` (the estimate of line 825): for `ρ ≤ α ≤ 1`, `0 ≤ a ≤ 1`, a complex number
+* `norm_add_le_exp`: for `ρ ≤ α ≤ 1`, `0 ≤ a ≤ 1`, a complex number
   `Σ` with `|Σ| ≤ a` and `Re Σ ≤ (1 - ς) a`, one has
   `|α + Σ|² ≤ (α + a)² - 2 α ς a`, hence `|α + Σ| ≤ exp (α + a - 1 - (ρ ς / 4) a)`;
 * `factor_bound`: the factor `1 + ∑_{e ∋ v} w_e` at a vertex `v`, for any subset of the changed
@@ -15,7 +15,7 @@ class:
   (regularity); so it is at most `exp (∑_{e ∋ v} g e)` with `g = -1/d` on missing edges and
   `g = (1 - ς/(32r))/d` on added edges, provided `Re z^q ≤ 1 - ς` for the charges of added
   edges (`ς = 0` on the whole torus, `ς = τ` on the box);
-* `norm_W_le`: by `norm_mpoly_le_exp` and (D.12),
+* `norm_W_le`: by `norm_mpoly_le_exp` and (5.26),
   `|W(z)| ≤ exp (r C²/d - ς η/(32 r)) + e^{2A} (4A/q + 4A² q/d)`, `A = 2C + r C²`, for every
   integer `q ≥ 1` (the degree threshold is `d / q`).
 -/
@@ -32,7 +32,7 @@ namespace Fixed
 
 namespace Loss
 
-/-- The estimate of `proof.md` line 825 for one factor. -/
+/-- The estimate for one factor. -/
 lemma norm_add_le_exp {α a ς ρ : ℝ} {z : ℂ} (hρ : 0 ≤ ρ) (hα : ρ ≤ α) (hα1 : α ≤ 1)
     (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hς : 0 ≤ ς) (hn : ‖z‖ ≤ a) (hre : z.re ≤ (1 - ς) * a) :
     ‖(α : ℂ) + z‖ ≤ Real.exp (α + a - 1 - ρ * ς / 4 * a) := by
@@ -83,7 +83,7 @@ other (added) edges. -/
 noncomputable def gfun (cls : V → Fin r × Bool) (d : ℕ) (c : ℝ) (e : Sym2 V) : ℝ :=
   if e ∈ (modelGraph cls partner).edgeSet then -((d : ℝ))⁻¹ else (1 - c) * ((d : ℝ))⁻¹
 
-/-- **The factor at a vertex** (`proof.md` 821–825). -/
+/-- **The factor at a vertex**. -/
 theorem factor_bound {G : SimpleGraph V} [DecidableRel G.Adj] {d C : ℕ} (hr : 0 < r)
     (hd : 0 < d) (hreg : G.IsRegularOfDegree d) {cls : V → Fin r × Bool}
     (hsz : CellSizes cls d C) (hpd : ∀ v, d ≤ 4 * r * partnerDeg G cls v)
@@ -213,7 +213,7 @@ theorem factor_bound {G : SimpleGraph V} [DecidableRel G.Adj] {d C : ℕ} (hr : 
   field_simp
   ring
 
-/-- **The bound on `|W(z)|`** (`proof.md` 814–825): uniform when `ς = 0`, improved by the
+/-- **The bound on `|W(z)|`**: uniform when `ς = 0`, improved by the
 factor `exp (-ς η / (32 r))` when `Re z^q ≤ 1 - ς` for the charges of the added edges. -/
 theorem norm_W_le {G : SimpleGraph V} [DecidableRel G.Adj] {d C : ℕ} (hr : 0 < r)
     (hd : 0 < d) (hreg : G.IsRegularOfDegree d) (hV : Fintype.card V = 2 * d * r)

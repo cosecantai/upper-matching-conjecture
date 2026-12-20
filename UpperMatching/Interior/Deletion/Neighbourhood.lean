@@ -1,13 +1,13 @@
 import UpperMatching.Interior.Deletion.Basic
 
 /-!
-# Lemma 4.6: the neighbourhood estimate (C.9)
+# Lemma 3.8: the neighbourhood estimate (3.35)
 
-`proof.md`, C.5, lines 408–415: for every vertex `v`,
+For every vertex `v`,
 
 `∑_{u ∼ v} E c_u ≤ d (1 + 1/y + 2 d / y) + 4 E W`      (`sum_expect_freeDeg_le`).
 
-The switching arguments of the source are carried out on partition functions: the weight of the
+The switching arguments are carried out on partition functions: the weight of the
 matchings containing given edges and missing given vertices is `y^{|L|} Z(cover L ∪ F)`
 (`wsum_eq`), and the "reverse move" counts are instances of the vertex recursion (`Z_rec_le`).
 -/
@@ -24,7 +24,7 @@ variable {Γ : Inst} (y : ℝ)
 
 /-! ### The pointwise inequality -/
 
-/-- `a ≤ 1 + 2 (a b - t) + 2 W` for `t ≤ min(a, b)` (`proof.md`, line 413). -/
+/-- `a ≤ 1 + 2 (a b - t) + 2 W` for `t ≤ min(a, b)`. -/
 lemma arith_le (a b t : ℕ) (ha : t ≤ a) (hb : t ≤ b) :
     (a : ℝ) ≤ 1 + 2 * ((a : ℝ) * b - t)
       + 2 * ((((a : ℝ) - b) ^ 2 + t) / ((1 + (a : ℝ)) * (1 + b))) := by
@@ -84,7 +84,7 @@ lemma mul_sub_commonFree_nonneg (M : Finset (Sym2 Γ.V)) (u u' : Γ.V) :
     exact_mod_cast h3
   linarith
 
-/-- The pointwise inequality behind (C.9): a vertex is free, or matched to some `u'`. -/
+/-- The pointwise inequality behind (3.35): a vertex is free, or matched to some `u'`. -/
 lemma freeDeg_le_split (M : Finset (Sym2 Γ.V)) (u : Γ.V) :
     (Γ.freeDeg M u : ℝ) ≤ (if u ∉ cover M then (Γ.freeDeg M u : ℝ) else 0)
       + ∑ u' : Γ.V, (if s(u, u') ∈ M then (1 : ℝ) else 0)
@@ -176,7 +176,7 @@ lemma num_free_eq (u : Γ.V) :
   · simp [h]
   · simp [h, freeDeg_cast]
 
-/-- `y E[1_{u free} c_u] ≤ 1` (`proof.md`, line 408). -/
+/-- `y E[1_{u free} c_u] ≤ 1`. -/
 lemma num_free_le (hy : 0 ≤ y) (u : Γ.V) :
     y * ∑ w ∈ nbr Γ ∅ u, wsum Γ y ∅ {u, w} ≤ Γ.Z y ∅ := by
   refine le_trans (le_of_eq ?_) (Z_rec_le y hy (Finset.notMem_empty u))
@@ -266,7 +266,7 @@ lemma pairW_eq_zero {u u' : Γ.V} (h : ¬ Γ.G.Adj u u') : pairW Γ y u u' = 0 :
   · rfl
 
 /-- The switching bound `E[1_{u u' ∈ M} (c_u c_{u'} - t)] ≤ 1/y` for a fixed neighbour `u'`
-(`proof.md`, lines 409–412: the reverse move determines both new edges). -/
+(the reverse move determines both new edges). -/
 lemma pairW_le (hy : 0 ≤ y) {u u' : Γ.V} (h : Γ.G.Adj u u') :
     y * pairW Γ y u u' ≤ Γ.Z y ∅ := by
   unfold pairW
@@ -320,7 +320,7 @@ lemma pairW_le (hy : 0 ≤ y) {u u' : Γ.V} (h : Γ.G.Adj u u') :
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum hinner) hy
     _ ≤ Γ.Z y ∅ := Z_rec_le y hy (Finset.notMem_empty u')
 
-/-- `E[1_{u matched}(c_u c_{u'} - t)] ≤ d / y` (`proof.md`, line 411). -/
+/-- `E[1_{u matched}(c_u c_{u'} - t)] ≤ d / y`. -/
 lemma sum_pairW_le (hy : 0 ≤ y) (u : Γ.V) :
     y * ∑ u' : Γ.V, pairW Γ y u u' ≤ Γ.d * Γ.Z y ∅ := by
   have e := Finset.sum_subset (Finset.subset_univ (nbr Γ ∅ u))
@@ -390,7 +390,7 @@ lemma sum_Wedge_le (M : Finset (Sym2 Γ.V)) (v : Γ.V) :
   · exact Γ.Wedge_nonneg M u u'
   · exact le_rfl
 
-/-- **Inequality (C.9)** (`proof.md`, line 414): for every vertex `v`,
+/-- **Inequality (3.35)**: for every vertex `v`,
 `∑_{u ∼ v} E c_u ≤ d (1 + 1/y + 2 d / y) + 4 E W`. -/
 theorem sum_expect_freeDeg_le (hy : 0 < y) (v : Γ.V) :
     ∑ u ∈ nbr Γ ∅ v, Γ.expect y (fun M => (Γ.freeDeg M u : ℝ))

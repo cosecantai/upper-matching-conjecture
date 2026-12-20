@@ -1,13 +1,13 @@
 import UpperMatching.Interior.Assembly
 
 /-!
-# Lemma 4.6 (bounded-deletion probabilities): partition functions under deletion
+# Lemma 3.8 (bounded-deletion probabilities): partition functions under deletion
 
 Basic facts about the partition functions `Inst.Z y S` of the graphs `G - S` and the free
-probabilities `Inst.freeProb y S v` (`proof.md`, C.5, lines 406–428):
+probabilities `Inst.freeProb y S v`:
 
 * `nbr Γ S v`: the neighbours of `v` outside `S`;
-* `Z_rec`, `freeProb_rec`: the vertex recursion (C.10);
+* `Z_rec`, `freeProb_rec`: the vertex recursion (3.32);
 * `wsum Γ y L F`: the total weight of the matchings of `G` that contain the edges `L` and leave
   the vertices `F` free, and `wsum_eq`: it is `y^{|L|} Z(cover L ∪ F)`;
 * `expect_subset`, `expect_subset_freeDeg`, `expect_freeDeg`: the expectations in the statements
@@ -55,7 +55,7 @@ lemma card_nbr_le (S : Finset Γ.V) (v : Γ.V) : (nbr Γ S v).card ≤ Γ.d := b
 lemma notMem_nbr_self (S : Finset Γ.V) (v : Γ.V) : v ∉ nbr Γ S v := fun h =>
   (mem_nbr.mp h).1.ne rfl
 
-/-! ### The vertex recursion (C.10) -/
+/-! ### The vertex recursion (3.32) -/
 
 /-- The vertex recursion for the partition function: a matching of `G - S` leaves `v` free or
 contains an edge `vw`. -/
@@ -104,7 +104,7 @@ lemma freeProb_pos (hy : 0 ≤ y) (S : Finset Γ.V) (v : Γ.V) : 0 < Γ.freeProb
 lemma freeProb_le_one (hy : 0 ≤ y) (S : Finset Γ.V) (v : Γ.V) : Γ.freeProb y S v ≤ 1 :=
   (div_le_one (Γ.Z_pos hy S)).mpr (Z_insert_le y hy S v)
 
-/-- The vertex recursion (C.10): `p_S(v) (1 + y ∑_{w ∼ v, w ∉ S} p_{S+v}(w)) = 1`. -/
+/-- The vertex recursion (3.32): `p_S(v) (1 + y ∑_{w ∼ v, w ∉ S} p_{S+v}(w)) = 1`. -/
 lemma freeProb_rec (hy : 0 ≤ y) {S : Finset Γ.V} {v : Γ.V} (hv : v ∉ S) :
     Γ.freeProb y S v * (1 + y * ∑ w ∈ nbr Γ S v, Γ.freeProb y (insert v S) w) = 1 := by
   unfold Inst.freeProb

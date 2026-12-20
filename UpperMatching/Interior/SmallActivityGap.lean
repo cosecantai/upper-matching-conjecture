@@ -1,9 +1,9 @@
 import UpperMatching.Interior.Statements
 
 /-!
-# Lemma 4.4, equation (C.5): the gap at small activity
+# Lemma 3.6(ii), equations (3.22)–(3.23): the gap at small activity
 
-`smallActivityGap_of : TreeExpansion → SmallActivityGap` (`proof.md`, lines 329–351).
+`smallActivityGap_of : TreeExpansion → SmallActivityGap`.
 
 The input `TreeExpansion` is a statement about the coefficients `logDerivCoeff F j` of the formal
 power series `z F'(z) / F(z)`.  The analytic content supplied here is:
@@ -16,8 +16,8 @@ power series `z F'(z) / F(z)`.  The analytic content supplied here is:
 * `Gap.exists_log`, `Gap.hasSum_log_real`: the same for `F ∈ ℚ[X]` with the coefficients
   `logDerivCoeff F j`, at complex points and (identifying the sum with the real logarithm) at
   real points.
-* `Gap.c5_of_tree`: the estimates of (C.5) with `ρ = 1 / (2 B + 512 C₀ B⁵)`, `c = 1/16`,
-  `C = 64`.
+* `Gap.c5_of_tree`: the estimates of (3.22)–(3.23) with `ρ = 1 / (2 B + 512 C₀ B⁵)`,
+  `c = 1/16`, `C = 64`.
 -/
 
 open Polynomial Finset Filter
@@ -404,7 +404,7 @@ lemma term_bound {C₀ B ρ : ℝ} (hC₀ : 0 < C₀) (hB : 1 ≤ B) (hρ0 : 0 <
       _ ≤ C₀ * B ^ 5 * ρ * a * (1 / 2) ^ m := by gcongr
       _ = 32 * C₀ * B ^ 5 * ρ * a * (1 / 2) ^ (m + 5) := by ring
 
-/-! ### Equation (C.5) -/
+/-! ### Equations (3.22)–(3.23) -/
 
 lemma matchPoly_coeff_zero (Γ : Inst) : (matchPoly Γ.G Finset.univ).coeff 0 = 1 := by
   rw [matchPoly_coeff, matchCount_zero]
@@ -419,8 +419,8 @@ lemma circleValue_map (F : ℚ[X]) (x t : ℝ) :
       = (F.map (algebraMap ℚ ℂ)).eval ((x : ℂ) * Complex.exp (Complex.I * (t : ℂ))) := by
   rw [circleValue, Polynomial.map_map, ← IsScalarTower.algebraMap_eq]
 
-/-- (C.5) for one instance, from the conclusions of the tree expansion for that instance, with
-`ρ = 1 / (2 B + 512 C₀ B⁵)`, `c = 1/16` and `C = 64`.  The number `w` is the value at
+/-- (3.22)–(3.23) for one instance, from the conclusions of the tree expansion for that
+instance, with `ρ = 1 / (2 B + 512 C₀ B⁵)`, `c = 1/16` and `C = 64`.  The number `w` is the value at
 `x e^{it}` of the series `∑_{j ≥ 1} ℓ_j z^j / j`. -/
 theorem c5_of_tree {C₀ B : ℝ} (hC₀ : 0 < C₀) (hB : 1 ≤ B) (Γ : Inst)
     (h1 : Γ.ell 1 = 0) (h2 : Γ.ell 2 = 0) (h3 : Γ.ell 3 = 3 * (Γ.T : ℚ))
@@ -574,8 +574,8 @@ theorem c5_of_tree {C₀ B : ℝ} (hC₀ : 0 < C₀) (hB : 1 ≤ B) (Γ : Inst)
 
 end Gap
 
-/-- **Lemma 4.4, equation (C.5)** (`proof.md`, lines 329–351): the small-activity gap, from the
-rooted-tree expansion.  With the constants `C₀, B` of the expansion, (C.5) holds with
+/-- **Lemma 3.6(ii), equations (3.22)–(3.23)**: the small-activity gap, from the
+rooted-tree expansion.  With the constants `C₀, B` of the expansion, (3.22)–(3.23) hold with
 `ρ = 1 / (2 B + 512 C₀ B⁵)`, `c = 1/16` and `C = 64`. -/
 theorem smallActivityGap_of (htree : TreeExpansion) : SmallActivityGap := by
   obtain ⟨C₀, B, hC₀, hB, h⟩ := htree

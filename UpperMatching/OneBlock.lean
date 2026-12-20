@@ -1,13 +1,13 @@
 import UpperMatching.OneBlock.Exchange
 
 /-!
-# The one-block derivative inequality (Proposition 3.5)
+# The one-block derivative inequality (Proposition 2.6)
 
 For a `d`-regular graph `G` on `2dr` vertices with matching polynomial `F`, and `b` the matching
 polynomial of one block `K_{d,d}`, the polynomial `r b' F - b F'` has nonnegative coefficients.
 
-The proof combines the two counts of Lemma 3.3 (`sum_free`, `sum_fdeg`), the dual polynomials of
-Lemma 3.4 (`exists_dual`) and the exchange inequality (`exchange_nn`):
+The proof combines the two counts of Lemma 2.4 (`sum_free`, `sum_fdeg`), the dual polynomials of
+Lemma 2.5 (`exists_dual`) and the exchange inequality (`exchange_nn`):
 `2 (r b' F - b F') = ∑_{M, w free} x^{|M|} (p - c(w) C)`, and `p - i C` is rewritten by the
 recurrence of the dual polynomials.
 -/
@@ -37,7 +37,7 @@ lemma X_mul_C_mul_X_pow (n : ℕ) : X * (C (n : ℚ) * X ^ (n - 1)) = (n : ℚ[X
     rw [Nat.add_sub_cancel, pow_succ, C_eq_natCast]
     ring
 
-/-- Lemma 3.3, first count: pairs (matching, free vertex). -/
+/-- Lemma 2.4, first count: pairs (matching, free vertex). -/
 lemma sum_free :
     ∑ M ∈ matchFam G Finset.univ, ∑ _w ∈ freeSet M, (X : ℚ[X]) ^ M.card
       = (Fintype.card V : ℚ[X]) * matchPoly G Finset.univ
@@ -50,7 +50,7 @@ lemma sum_free :
   have e := X_mul_C_mul_X_pow M.card
   linear_combination X ^ M.card * h + 2 * e
 
-/-- Lemma 3.3, second count: triples (matching, free vertex, free neighbour), i.e. matchings
+/-- Lemma 2.4, second count: triples (matching, free vertex, free neighbour), i.e. matchings
 with a marked oriented edge. -/
 lemma sum_fdeg :
     ∑ M ∈ matchFam G Finset.univ, ∑ w ∈ freeSet M, (fdeg G M w : ℚ[X]) * X ^ M.card
@@ -75,7 +75,7 @@ lemma sum_fdeg :
 end OneBlock
 
 open OneBlock in
-/-- Proposition 3.5: the one-block derivative inequality, coefficient by coefficient. -/
+/-- Proposition 2.6: the one-block derivative inequality, coefficient by coefficient. -/
 theorem oneBlock_coeff_nonneg {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (d r : ℕ) (hreg : G.IsRegularOfDegree d) (hV : Fintype.card V = 2 * d * r) (k : ℕ) :
     0 ≤ ((r : ℚ[X]) * derivative (blockPoly d) * matchPoly G Finset.univ

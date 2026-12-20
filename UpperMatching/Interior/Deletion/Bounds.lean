@@ -2,12 +2,12 @@ import UpperMatching.Interior.Deletion.Coupling
 import UpperMatching.Interior.Deletion.Neighbourhood
 
 /-!
-# Lemma 4.6: the bounds for one instance
+# Lemma 3.8: the bounds for one instance
 
-The deterministic part of `proof.md`, C.5, lines 419–428, for one instance `Γ` and one activity
+The deterministic part of the proof of Lemma 3.8, for one instance `Γ` and one activity
 `0 < y ≤ d`.  Put `g(u) = E c_u = ∑_{w ∼ u} p_∅(w)` (`gdeg`).
 
-* `good_of_c9`: if the right side of (C.9) is at most `d K / 2`, every vertex has at least `d/2`
+* `good_of_c9`: if the right side of (3.35) is at most `d K / 2`, every vertex has at least `d/2`
   neighbours `u` with `g(u) ≤ K`;
 * `freeProb_ge_of_gdeg_le`: such a vertex has `p_A(u) ≥ 1 / (d (K + l + 2))` for `|A| ≤ l`;
 * `freeProb_le_of_good`: then `p_A(v) ≤ 3 (K + l + 3) / y` for every vertex, if `6 l ≤ d`;
@@ -40,8 +40,8 @@ lemma one_le_d (hy : 0 < y) (hyd : y ≤ Γ.d) : (1 : ℝ) ≤ Γ.d := by
   have h' : 0 < Γ.d := by exact_mod_cast h
   exact_mod_cast h'
 
-/-- (C.9) and Markov's inequality: at least half of the neighbours of every vertex have
-`E c_u ≤ K` (`proof.md`, line 415). -/
+/-- (3.35) and Markov's inequality: at least half of the neighbours of every vertex have
+`E c_u ≤ K`. -/
 lemma good_of_c9 (hy : 0 < y) {K : ℝ} (hK : 0 < K)
     (hc9 : Γ.d * (1 + 1 / y + 2 * Γ.d / y) + 4 * Γ.expect y Γ.W ≤ Γ.d * (K / 2)) (v : Γ.V) :
     Γ.d ≤ 2 * ((nbr Γ ∅ v).filter fun u => gdeg Γ y u ≤ K).card := by
@@ -69,7 +69,7 @@ lemma good_of_c9 (hy : 0 < y) {K : ℝ} (hK : 0 < K)
   omega
 
 /-- A vertex with `E c_u ≤ K` is free with probability at least `1 / (d (K + l + 2))` after
-the deletion of at most `l` other vertices (`proof.md`, line 423). -/
+the deletion of at most `l` other vertices. -/
 lemma freeProb_ge_of_gdeg_le (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} {u : Γ.V}
     (hK : gdeg Γ y u ≤ K) {A : Finset Γ.V} {l : ℕ} (hA : A.card ≤ l) (hu : u ∉ A) :
     1 / (Γ.d * (K + l + 2)) ≤ Γ.freeProb y A u := by
@@ -105,7 +105,7 @@ lemma freeProb_ge_of_gdeg_le (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} {u : Γ.V
     _ ≤ Γ.freeProb y A u * (Γ.d * (K + l + 2)) := mul_le_mul_of_nonneg_left hle hp.le
 
 /-- If every vertex has `d/2` neighbours with `E c_u ≤ K`, every vertex is free with
-probability at most `3 (K + l + 3) / y` after at most `l` deletions (`proof.md`, line 423). -/
+probability at most `3 (K + l + 3) / y` after at most `l` deletions. -/
 lemma freeProb_le_of_good (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} (hK : 0 ≤ K) {l : ℕ}
     (hd : 6 * l ≤ Γ.d)
     (hgood : ∀ v : Γ.V, Γ.d ≤ 2 * ((nbr Γ ∅ v).filter fun u => gdeg Γ y u ≤ K).card)
@@ -167,7 +167,7 @@ lemma freeProb_le_of_good (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} (hK : 0 ≤ 
       _ = 1 := hrec
   rwa [mul_one_div, div_le_one (by positivity)] at h1
 
-/-- The universal lower bound (`proof.md`, line 423, "(C.10) once more"). -/
+/-- The universal lower bound, by (3.32) once more. -/
 lemma freeProb_ge_of_good (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} (hK : 0 ≤ K) {l : ℕ}
     (hd : 6 * (l + 1) ≤ Γ.d)
     (hgood : ∀ v : Γ.V, Γ.d ≤ 2 * ((nbr Γ ∅ v).filter fun u => gdeg Γ y u ≤ K).card)
@@ -209,7 +209,7 @@ lemma freeProb_ge_of_good (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} (hK : 0 ≤ 
     _ ≤ Γ.freeProb y A v * (Γ.d * (1 + 3 * (K + l + 4))) :=
         mul_le_mul_of_nonneg_left hle hp.le
 
-/-- **Lemma 4.6 for one instance**: if the right side of (C.9) is at most `d K / 2` and
+/-- **Lemma 3.8 for one instance**: if the right side of (3.35) is at most `d K / 2` and
 `6 (l + 1) ≤ d`, then with `P = 1 + 3 (K + l + 4) d / y` every free probability after at most `l`
 deletions lies between `1 / (P d)` and `P / d`. -/
 theorem freeProb_bounds (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} (hK : 0 < K)
@@ -236,7 +236,7 @@ theorem freeProb_bounds (hy : 0 < y) (hyd : y ≤ Γ.d) {K : ℝ} (hK : 0 < K)
     rw [e]
     nlinarith
 
-/-! ### Given disjoint edges (`proof.md`, line 428) -/
+/-! ### Given disjoint edges -/
 
 /-- The probability that the vertices of `A` are all free, as a product of successive free
 probabilities. -/

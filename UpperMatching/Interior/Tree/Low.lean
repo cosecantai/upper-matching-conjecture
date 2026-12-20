@@ -1,11 +1,11 @@
 import UpperMatching.Interior.Tree.Paths
 
 /-!
-# Lemma 4.4: the low orders and the two local defects
+# Lemma 3.5: the low orders and the two local defects
 
 * `sgnSum_two_sum`, `sgnSum_three_sum`: in a `d`-regular graph the sum of the discrepancies
   `sd` over the paths with two edges is `-Tri`, and over the paths with three edges it is
-  `Ups - R` with `0 ≤ R ≤ d · Tri` (`proof.md`, line 347).
+  `Ups - R` with `0 ≤ R ≤ d · Tri`.
 * `Tri_eq`, `Ups_eq`: `Tri` is six times the number of triangles and `Ups` is the number of
   ordered three-edge paths on four distinct vertices with nonadjacent ends.
 * `Tri_blockGraph`, `Ups_blockGraph`: both vanish for `r · K_{d,d}`.
@@ -59,7 +59,7 @@ lemma sgnSum_two (v : V) : sgnSum G d 2 v [] = -(tau G v : ℤ) := by
   subst this
   simp
 
-/-- The paths with two edges: the discrepancies are the triangles (`proof.md`, line 347). -/
+/-- The paths with two edges: the discrepancies are the triangles. -/
 theorem sgnSum_two_sum : ∑ v, sgnSum G d 2 v [] = -(Tri G : ℤ) := by
   rw [Finset.sum_congr rfl fun v _ => sgnSum_two hreg v, Finset.sum_neg_distrib, Tri]
   push_cast
@@ -87,7 +87,7 @@ lemma sd_three {v w u x : V} (hvw : G.Adj v w) (hwu : G.Adj w u) (huv : u ≠ v)
   simp only [List.length_cons, List.length_nil]
   split_ifs at h2 h3 ⊢ <;> omega
 
-/-- The paths with three edges (`proof.md`, line 347): the discrepancies are the three-edge
+/-- The paths with three edges: the discrepancies are the three-edge
 paths with nonadjacent ends, up to `d` times the number of triangles. -/
 theorem sgnSum_three_sum :
     ∃ R : ℕ, R ≤ d * Tri G ∧ ∑ v, sgnSum G d 3 v [] = (Ups G : ℤ) - (R : ℤ) := by

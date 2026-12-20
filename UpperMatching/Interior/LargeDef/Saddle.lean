@@ -3,17 +3,17 @@ import UpperMatching.Interior.LargeDef.Continuation
 import UpperMatching.Interior.LargeDef.Arc
 
 /-!
-# Lemma 4.3 at one saddle (`proof.md`, lines 307–325)
+# Lemma 3.4 at one saddle
 
-* `arc_estimate`: equation (C.4) in explicit form.  At a saddle with `m = min(k, N - k)`,
+* `arc_estimate`: equation (3.17) in explicit form.  At a saddle with `m = min(k, N - k)`,
   `D = D(x)`, a degree `ℓ ≥ 3` with `ℓ² ≤ m`, `D ≤ m`, `D m^A ≥ 1` and `m^{A+2} ≤ 2^ℓ`: for
   every real `t` with `|t| ≤ ℓ^{-8}` there is a logarithm `w` of `φ_G(x, t) / φ_H(x, t)` with
   `|w| ≤ (156 / ℓ²) D`.
-* `C1_of_scale`: (C.1) with the factor `ε` at a saddle, under explicit inequalities between
+* `C1_of_scale`: (3.4) with the factor `ε` at a saddle, under explicit inequalities between
   `m`, `ℓ`, `A`, `ε` and the constant `c` of the central mass.
 
 The arc is `|t| ≤ ℓ^{-8}` with `ℓ` of the order of `log m`, instead of `|t| ≤ m^{-1/3}` in the
-source: only natural powers occur, and the two requirements on the arc (`m τ² / log m → ∞` and
+paper: only natural powers occur, and the two requirements on the arc (`m τ² / log m → ∞` and
 `ℓ² √τ log m → 0`) hold in the same way.
 -/
 
@@ -23,7 +23,7 @@ open scoped Classical Real Topology
 
 namespace UpperMatching.LargeDef
 
-/-- Equation (C.4), explicit. -/
+/-- Equation (3.17), explicit. -/
 theorem arc_estimate (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.IsSaddle k x) (A ℓ : ℕ)
     (hℓ : 3 ≤ ℓ) (hmℓ : (ℓ : ℝ) ^ 2 ≤ Γ.mIn k) (hDm : Γ.deficit x ≤ Γ.mIn k)
     (hDlow : 1 ≤ Γ.deficit x * Γ.mIn k ^ A) (hpow : Γ.mIn k ^ (A + 2) ≤ 2 ^ ℓ)
@@ -148,7 +148,7 @@ theorem arc_estimate (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.IsSaddle k x) (A �
   rw [e]
   linarith
 
-/-- (C.1) at a saddle when `D ≤ log m`, under explicit inequalities. -/
+/-- (3.4) at a saddle when `D ≤ log m`, under explicit inequalities. -/
 theorem C1_of_moderate (Γ : Inst) {k : ℕ} {x ε c : ℝ} (hs : Γ.IsSaddle k x) (hε : 0 < ε)
     (hc : 0 < c) (A ℓ : ℕ) (hp : c ≤ pprob Γ.FH x k * √(Γ.mIn k))
     (hDlow : 1 ≤ Γ.deficit x * Γ.mIn k ^ A) (hDup : Γ.deficit x ≤ Real.log (Γ.mIn k))
@@ -253,7 +253,7 @@ theorem C1_of_moderate (Γ : Inst) {k : ℕ} {x ε c : ℝ} (hs : Γ.IsSaddle k 
       _ = π * (ε * c * D / √m) := by ring
   linarith
 
-/-- (C.1) with the factor `ε` at a saddle, under explicit inequalities between `m`, the
+/-- (3.4) with the factor `ε` at a saddle, under explicit inequalities between `m`, the
 degree `ℓ`, the exponent `A`, `ε` and the constant `c` of the central mass. -/
 theorem C1_of_scale (Γ : Inst) {k : ℕ} {x ε c : ℝ} (hs : Γ.IsSaddle k x) (hε : 0 < ε)
     (hc : 0 < c) (A ℓ : ℕ) (hp : c ≤ pprob Γ.FH x k * √(Γ.mIn k))

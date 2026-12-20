@@ -1,11 +1,11 @@
 import UpperMatching.Interior.Tree.Count
 
 /-!
-# Lemma 4.4, step 3: comparison with the model recursion
+# Lemma 3.5: comparison with the model recursion
 
 In `r · K_{d,d}` a vertex at depth `h` of a path-injective tree map has `alpha d h = d - ⌈h/2⌉`
-available children, so the tree counts there are given by the model recursion `sm d n h`
-(`proof.md`, line 343).  For a general graph, `D n v anc = tl n v anc - sm n |anc|` is the
+available children, so the tree counts there are given by the model recursion `sm d n h`.
+For a general graph, `D n v anc = tl n v anc - sm n |anc|` is the
 difference from the model, `sd v anc` is the difference between the actual and the model number
 of available children at a state, and `dl` is its absolute value.
 

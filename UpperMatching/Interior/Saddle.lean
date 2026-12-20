@@ -2,17 +2,17 @@ import UpperMatching.Interior.Statements
 import UpperMatching.Interior.Bernoulli
 
 /-!
-# Section 4.1 and Lemma 4.2: the saddle and the bound (C.3)
+# §3.1 and Lemma 3.3: the saddle and the bound (3.6)
 
 Proofs of four propositions of `Interior/Statements.lean`, from the Bernoulli representation of
 `Interior/Bernoulli.lean`:
 
-* `saddleExists : SaddleExists` (`proof.md`, lines 273 and 299): the mean size of the benchmark
+* `saddleExists : SaddleExists`: the mean size of the benchmark
   is continuous on `[0, ∞)`, is `0` at `0` and tends to `N` at infinity;
-* `saddleUnique : SaddleUnique` (`proof.md`, line 299): for `N > 0` the mean size of the
+* `saddleUnique : SaddleUnique`: for `N > 0` the mean size of the
   benchmark is strictly increasing;
-* `charFnBound : CharFnBound`, equation (C.3) (`proof.md`, lines 301–304);
-* `saddleVariance_of : BlockScale → SaddleVariance` (`proof.md`, lines 290 and 299).
+* `charFnBound : CharFnBound`, equation (3.6);
+* `saddleVariance_of : BlockScale → SaddleVariance` (Lemma 3.3(ii)).
 -/
 
 open Polynomial Finset Filter
@@ -23,7 +23,7 @@ namespace UpperMatching
 
 open _root_.UpperMatching.Bernoulli
 
-/-- Existence of the saddle (`proof.md`, lines 273 and 299). -/
+/-- Existence of the saddle. -/
 theorem saddleExists : SaddleExists := by
   intro Γ k hk hkN
   have hF := posFactored_FH Γ
@@ -42,7 +42,7 @@ theorem saddleExists : SaddleExists := by
   have : k = 0 := by exact_mod_cast hxk.symm
   omega
 
-/-- Uniqueness of the saddle (`proof.md`, line 299). -/
+/-- Uniqueness of the saddle. -/
 theorem saddleUnique : SaddleUnique := by
   intro Γ k x x' hN hs hs'
   refine ((posFactored_FH Γ).strictMonoOn_pmean hN).injOn (Set.mem_Ici.mpr hs.1.le)
@@ -50,12 +50,11 @@ theorem saddleUnique : SaddleUnique := by
   show pmean Γ.FH x = pmean Γ.FH x'
   rw [hs.2, hs'.2]
 
-/-- Equation (C.3) (`proof.md`, lines 301–304). -/
+/-- Equation (3.6). -/
 theorem charFnBound : CharFnBound := fun Γ _ t hx =>
   ⟨(factored_FG Γ).norm_pchar_le hx.le t, (factored_FH Γ).norm_pchar_le hx.le t⟩
 
-/-- Lemma 4.2, the variance at the saddle (`proof.md`, lines 290 and 299), from the block
-scale (C.2). -/
+/-- Lemma 3.3(ii), the variance at the saddle, from the block scale (3.5). -/
 theorem saddleVariance_of (hbs : BlockScale) : SaddleVariance := by
   intro Γ k x hs
   obtain ⟨hx, hk⟩ := hs

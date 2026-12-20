@@ -1,7 +1,7 @@
 import UpperMatching.Basic
 
 /-!
-# Real factors of the matching polynomial (Lemma 3.2)
+# Real factors of the matching polynomial (Lemma 2.3)
 
 The matching polynomial of a graph of maximum degree at most `d` on at most `2N` vertices is a
 product `∏_{i<N} (1 + x_i z)` with `0 ≤ x_i ≤ d²`.  This is the theorem of Heilmann and Lieb with
@@ -488,9 +488,9 @@ lemma factor_of_roots {p : ℝ[X]} {N : ℕ} {B : ℝ} (hB : 0 ≤ B) (h0 : p.co
 
 end Factor
 
-/-! ### Lemma 3.2 -/
+/-! ### Lemma 2.3 -/
 
-/-- Lemma 3.2 on an induced vertex set. -/
+/-- Lemma 2.3 on an induced vertex set. -/
 theorem matchPoly_factor_of_degree_le {V : Type*} (G : SimpleGraph V) (S : Finset V) (d N : ℕ)
     (hdeg : ∀ v ∈ S, (S.filter (G.Adj v)).card ≤ d) (hS : S.card ≤ 2 * N) :
     ∃ x : Fin N → ℝ, (∀ i, 0 ≤ x i ∧ x i ≤ (d : ℝ) ^ 2) ∧
@@ -501,7 +501,7 @@ theorem matchPoly_factor_of_degree_le {V : Type*} (G : SimpleGraph V) (S : Finse
   · rw [aeval_map_algebraMap] at hz
     exact root_matchPoly G hdeg hz
 
-/-- Lemma 3.2 for a `d`-regular graph on `2dr` vertices, `N = d r`. -/
+/-- Lemma 2.3 for a `d`-regular graph on `2dr` vertices, `N = d r`. -/
 theorem matchPoly_factor {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (d r : ℕ) (hreg : G.IsRegularOfDegree d) (hV : Fintype.card V = 2 * d * r) :
     ∃ x : Fin (d * r) → ℝ, (∀ i, 0 ≤ x i ∧ x i ≤ (d : ℝ) ^ 2) ∧

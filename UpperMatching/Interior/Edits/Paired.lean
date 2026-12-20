@@ -1,9 +1,9 @@
 import UpperMatching.Interior.Edits.Linear
 
 /-!
-# Lemma 4.9, steps 3 and 4: the two paired contributions
+# Lemma 3.12, steps 3 and 4: the two paired contributions
 
-`proof.md`, lines 493–519.  For an added edge `e` of `G` (not in the labelled copy `H`) paired
+For an added edge `e` of `G` (not in the labelled copy `H`) paired
 with a removed edge, the contribution to `F_H - F_G` is `z (F_{H - f} - F_{H - e})` with `f` an
 edge of `H`.  According to the position of `e` it is one of the polynomials
 
@@ -12,11 +12,11 @@ edge of `H`.  According to the position of `e` it is one of the polynomials
 
 Results:
 
-* `eval_L3`, `eval_L2`: equation (C.14), with `g = d - q`:
+* `eval_L3`, `eval_L2`: equation (3.44), with `g = d - q`:
   `L3(x) / F_H(x) = x V / d²` and `L2(x) / F_H(x) = x (g q - V) / (d² (d - 1))`;
 * `dom_L3`, `dom_L2`: both are dominated (`Edits.Dom`) with
   `β(t) = min(2, 2g) · |e^{it} - 1| · min(1, exp(-2 (V_H - 1/2) sin²(t/2)))`, by the decompositions
-  (C.15) into the polynomials `z² F_H(z) / ((1 + λ z)(1 + λ' z))`.
+  (3.46) into the polynomials `z² F_H(z) / ((1 + λ z)(1 + λ' z))`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -52,7 +52,7 @@ noncomputable def beta (d r : ℕ) (x t : ℝ) : ℝ :=
   min 2 (2 * ((d : ℝ) - pmean (blockR d) x)) * ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖
     * min 1 (gauss ((r : ℝ) * pvar (blockR d) x - 1 / 2) t)
 
-/-! ### The values at `x` (equation (C.14)) -/
+/-! ### The values at `x` (equation (3.44)) -/
 
 lemma mul_le_one_aux {a b : ℝ} (ha : a ≤ 1) (hb0 : 0 ≤ b) (hb : b ≤ 1) : a * b ≤ 1 := by
   nlinarith
@@ -119,7 +119,7 @@ lemma block_vals {d : ℕ} (hd : 0 < d) {x : ℝ} (hx : 0 < x) :
   · linear_combination (d : ℝ) * e3 + (d : ℝ) * e1 - x * e2 - (2 * (d : ℝ) - 1) * hq + hV
   · linear_combination (d : ℝ) * e4 + ((d : ℝ) - 1) * e1 - x * e2 - (2 * (d : ℝ) - 2) * hq + hV
 
-/-- Equation (C.14), an added edge between two blocks: `L3(x) = (x V / d²) F_H(x)`. -/
+/-- Equation (3.44), an added edge between two blocks: `L3(x) = (x V / d²) F_H(x)`. -/
 theorem eval_L3 {d r : ℕ} (hd : 0 < d) (hr : 2 ≤ r) {x : ℝ} (hx : 0 < x) :
     (L3 d r).eval x = eta3 d x * (blockR d).eval x ^ r := by
   obtain ⟨h1, h2, -⟩ := block_vals hd hx
@@ -134,7 +134,7 @@ theorem eval_L3 {d r : ℕ} (hd : 0 < d) (hr : 2 ≤ r) {x : ℝ} (hx : 0 < x) :
     - (x * (blockR d).eval x ^ (r - 2)
         * ((d : ℝ) * kx (d - 1) d x + ((d : ℝ) - pmean (blockR d) x) * (blockR d).eval x)) * h1
 
-/-- Equation (C.14), an added edge inside one side of a block:
+/-- Equation (3.44), an added edge inside one side of a block:
 `L2(x) = (x (g q - V) / (d² (d - 1))) F_H(x)`. -/
 theorem eval_L2 {d r : ℕ} (hd : 2 ≤ d) (hr : 1 ≤ r) {x : ℝ} (hx : 0 < x) :
     (L2 d r).eval x = eta2 d x * (blockR d).eval x ^ r := by
@@ -151,7 +151,7 @@ theorem eval_L2 {d r : ℕ} (hd : 2 ≤ d) (hr : 1 ≤ r) {x : ℝ} (hx : 0 < x)
   rw [hev, eta2, hpow, div_mul_eq_mul_div, eq_div_iff (mul_ne_zero (pow_ne_zero 2 hd') hd1)]
   linear_combination (x * (blockR d).eval x ^ (r - 1)) * (((d : ℝ) - 1) * h2 - (d : ℝ) * h3)
 
-/-! ### The decompositions (C.15) and the domination -/
+/-! ### The decompositions (3.46) and the domination -/
 
 section Factor
 
@@ -234,7 +234,7 @@ lemma eval_bi_pos (i : Fin d) : 0 < (bi l i).eval x :=
 lemma eval_bik_pos (i k : Fin d) : 0 < (bik l i k).eval x :=
   Bernoulli.eval_prod_linear_pos (fun j _ => (hl j).le) hx.le
 
-/-- A component (C.15) of `L3`: two copies of the factor `1 + λ_i z`, from two blocks, are
+/-- A component (3.46) of `L3`: two copies of the factor `1 + λ_i z`, from two blocks, are
 omitted. -/
 lemma dom_T3 {r : ℕ} (hr : 2 ≤ r) (i : Fin d) (t : ℝ) :
     Dom (blockR d ^ r) x t (beta d r x t) (X ^ 2 * (blockR d ^ (r - 2) * bi l i ^ 2)) := by
@@ -268,7 +268,7 @@ lemma dom_T3 {r : ℕ} (hr : 2 ≤ r) (i : Fin d) (t : ℝ) :
           push_cast
           ring
 
-/-- A component (C.15) of `L2`: the factors `1 + λ_i z` and `1 + λ_k z` of one block are
+/-- A component (3.46) of `L2`: the factors `1 + λ_i z` and `1 + λ_k z` of one block are
 omitted. -/
 lemma dom_T2 {r : ℕ} (hr : 1 ≤ r) {i k : Fin d} (hk : k ∈ Finset.univ.erase i) (t : ℝ) :
     Dom (blockR d ^ r) x t (beta d r x t) (X ^ 2 * (blockR d ^ (r - 1) * bik l i k)) := by
@@ -302,7 +302,7 @@ lemma dom_T2 {r : ℕ} (hr : 1 ≤ r) {i k : Fin d} (hk : k ∈ Finset.univ.eras
 
 end Factor
 
-/-- **(C.15) for an added edge between two blocks**: `L3` is dominated. -/
+/-- **(3.46) for an added edge between two blocks**: `L3` is dominated. -/
 theorem dom_L3 {d r : ℕ} (hd : 0 < d) (hr : 2 ≤ r) {x : ℝ} (hx : 0 < x) (t : ℝ) :
     Dom (blockR d ^ r) x t (beta d r x t) (L3 d r) := by
   obtain ⟨l, hl, hb⟩ := exists_factor_blockR d
@@ -326,7 +326,7 @@ theorem dom_L3 {d r : ℕ} (hd : 0 < d) (hr : 2 ≤ r) {x : ℝ} (hx : 0 < x) (t
   rw [hexp]
   exact Dom.sum _ _ fun i _ => (dom_T3 (fun i => (hl i).1) hb' hx hr i t).C_mul (hl i).1.le
 
-/-- **(C.15) for an added edge inside one side of a block**: `L2` is dominated. -/
+/-- **(3.46) for an added edge inside one side of a block**: `L2` is dominated. -/
 theorem dom_L2 {d r : ℕ} (hd : 2 ≤ d) (hr : 1 ≤ r) {x : ℝ} (hx : 0 < x) (t : ℝ) :
     Dom (blockR d ^ r) x t (beta d r x t) (L2 d r) := by
   obtain ⟨l, hl, hb⟩ := exists_factor_blockR d

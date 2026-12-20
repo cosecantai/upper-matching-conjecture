@@ -1,22 +1,20 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Lemma 6.3, part (a): a moment toolkit for `bernE`
+# Lemma 5.3(i), part (a): a moment toolkit for `bernE`
 
 `bernE p F` is the expectation of `F R` when each element of `W` is retained in `R` independently
-with probability `p`.  This file contains what the proof of `RevealColumnBound` needs about it
-(`proof.md` lines 672–676):
+with probability `p`.  This file contains what the proof of `RevealColumnBound` needs about it:
 
 * `bernE_split`: conditioning on one coordinate; `Indep a F` (`F` does not depend on whether
   `a ∈ R`) and `bernE_indep`: `𝔼 [g(η_a) F] = (p g(1) + (1 - p) g(0)) 𝔼 F`;
 * `bernE_exp_le`: `𝔼 exp (∑_{h ∈ S} c_h ξ_h) ≤ exp (∑_{h ∈ S} c_h²)` for `|c_h| ≤ 1`, where
   `ξ_h = η_h - p` are the centred indicators;
 * `bernE_moment`: `𝔼 (∑_{h ∈ S} c_h ξ_h)^{2a} ≤ 2 e (2a)! N^a` when `N ≥ 1`
-  (the source expands and discards the products with a singleton index; here the bound comes
-  from the exponential moment); the hypothesis is `∑_{h ∈ S} c_h² ≤ N`;
+  (from the exponential moment); the hypothesis is `∑_{h ∈ S} c_h² ≤ N`;
 * `bernE_eta_mul_sq_sum`: `𝔼 [η_k (∑_{h ≠ k} c_h ξ_h)²] = p · p (1 - p) ∑_{h ≠ k} c_h²`;
 * `bernE_quad_sq_le`: the second moment of a quadratic form `∑_{i ≠ h} a_{ih} ξ_i ξ_h`
-  (the "singleton rule" of the source, line 678).
+  (the "singleton rule" of (5.6)).
 -/
 
 set_option linter.unusedSectionVars false

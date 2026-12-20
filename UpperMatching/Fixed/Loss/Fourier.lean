@@ -1,22 +1,20 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Lemma 6.7, part (a): the vacancy coefficients as averages over a finite torus
+# Lemma 5.10(ii), part (a): the vacancy coefficients as averages over a finite torus
 
-`proof.md`, lines 771–779 and 812 (`⟨T(z) z^{-w}⟩`, `T ≥ 0`, the open box of line 825).
-
-The source integrates over the torus `[-π, π]^r`.  Here the integral is replaced by the average
+The paper integrates over the torus `[-π, π]^r`.  Here the integral is replaced by the average
 over the finite grid of the points `z_j = exp (2π i k_j / M)`, `k ∈ {0, …, M-1}^r`, which
 computes the same coefficients as soon as `M` exceeds the range of the exponents (no measure
-theory is needed, and positivity of `T` is used pointwise exactly as in the source).
+theory is needed, and positivity of `T` is used pointwise exactly as in the paper).
 
 * `chi θ n = exp (i ∑_j θ_j n_j)`, the character `z^n` at the point of angles `θ`;
 * `sum_grid_chi`: orthogonality on the grid, `∑_k χ_k(n) = M^r [n = 0]` for `|n_j| < M`;
-* `Tfun L θ = (∑_j 2 cos θ_j)^{2L} / (2L)!`, the function `T` of the source, real and
+* `Tfun L θ = (∑_j 2 cos θ_j)^{2L} / (2L)!`, the function `T` of the paper, real and
   nonnegative (`Tfun_nonneg`), equal to `∑_f χ(∑_i q(f_i)) / (2L)!` over the words `f` of
   length `2L` (`Tfun_eq_sum_chi`);
 * `tcoef_eq_avg`: `tcoef r L w = M^{-r} ∑_k T(θ_k) χ_k(-w)` when `|w_j| + 2L < M`;
-* the box of line 825: `box r m` is the set of grid points (for `M = 24 r m`) with
+* the box of the paper: `box r m` is the set of grid points (for `M = 24 r m`) with
   `(3j+1) m ≤ k_j < (3j+2) m`; it has `m^r` elements (`card_box`); on it the angles satisfy
   `InBox` (`inBox_ang`), hence `T ≥ 1/(2L)!` (`Tfun_ge_of_inBox`) and
   `Re z^{q(x)+q(y)} ≤ 1 - τ` for every pair of classes `x, y` that are not partners
@@ -286,7 +284,7 @@ lemma card_box (r m : ℕ) : (box r m).card = m ^ r := by
     omega
   rw [Finset.prod_congr rfl h, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-/-- The angles are in the box of the source: `θ_j ∈ [(3j+1) ρ, (3j+2) ρ]`, `ρ = π/(12r)`
+/-- The angles are in the box of the paper: `θ_j ∈ [(3j+1) ρ, (3j+2) ρ]`, `ρ = π/(12r)`
 (small, positive, strictly increasing angles). -/
 def InBox (r : ℕ) (θ : Fin r → ℝ) : Prop :=
   ∀ j : Fin r, (3 * (j : ℝ) + 1) * (π / (12 * r)) ≤ θ j
@@ -354,7 +352,7 @@ lemma Tfun_ge_of_inBox (hr : 0 < r) (L : ℕ) {θ : Fin r → ℝ} (h : InBox r 
   unfold Tfun
   exact div_le_div_of_nonneg_right (one_le_pow₀ hsum) (by positivity)
 
-/-- The constant `τ` of the source: `Re z^q ≤ 1 - τ` on the box for the charges of the added
+/-- The constant `τ` (`ω` in the paper): `Re z^q ≤ 1 - τ` on the box for the charges of the added
 edges. -/
 noncomputable def tau (r : ℕ) : ℝ := 1 - Real.cos (π / (6 * r))
 

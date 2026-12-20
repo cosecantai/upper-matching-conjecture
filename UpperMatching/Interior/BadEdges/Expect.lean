@@ -1,7 +1,7 @@
 import UpperMatching.Interior.BadEdges.Count
 
 /-!
-# Lemma 4.7: expectations, the weights `W_{uv}`, and matched pairs
+# Lemma 3.9: expectations, the weights `W_{uv}`, and matched pairs
 
 Linearity and monotonicity of `Inst.expect`, elementary bounds for `Inst.Wedge` and `Inst.W`,
 and basic facts about the edges of a matching.

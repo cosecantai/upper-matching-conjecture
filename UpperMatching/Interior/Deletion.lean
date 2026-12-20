@@ -1,11 +1,11 @@
 import UpperMatching.Interior.Deletion.Bounds
 
 /-!
-# Lemma 4.6 (bounded-deletion probabilities)
+# Lemma 3.8 (bounded-deletion probabilities)
 
-`proof.md`, C.5, lines 406–428.  The two statements of `Interior/Statements.lean`:
+The two statements of `Interior/Statements.lean`:
 
-* `boundedDeletion : BoundedDeletion`: in the regime of Lemma 4.6, after the deletion of at most
+* `boundedDeletion : BoundedDeletion`: in the regime of Lemma 3.8, after the deletion of at most
   `l` vertices every remaining vertex is free with probability between `1/(P d)` and `P/d`,
   with `P = 1 + 3 (16 d/y + l + 4) d/y`;
 * `boundedDeletionEdges : BoundedDeletionEdges`: the statements about `l` given disjoint edges,
@@ -46,7 +46,7 @@ end Deletion
 
 open Deletion
 
-/-- **Lemma 4.6, vertices** (`proof.md`, lines 406–426). -/
+/-- **Lemma 3.8(i)**. -/
 theorem boundedDeletion : BoundedDeletion := by
   intro S y m hR l
   have hR1 : ∀ n, 1 ≤ ((S n).d : ℝ) / y n := fun n => (one_le_div (hR.pos n)).mpr (hR.le n)
@@ -98,7 +98,7 @@ theorem boundedDeletion : BoundedDeletion := by
     exact freeProb_bounds (y n) hy hyd (K := 16 * (((S n).d : ℝ) / y n)) (by positivity)
       hc9 hd6 hA hv
 
-/-- **Lemma 4.6, edges** (`proof.md`, lines 406 and 428), from the vertex statement with the
+/-- **Lemma 3.8(ii)**, from the vertex statement with the
 deletion budget `2 l`. -/
 theorem boundedDeletionEdges : BoundedDeletionEdges := by
   intro S y m hR l

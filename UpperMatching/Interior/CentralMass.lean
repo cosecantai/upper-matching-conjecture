@@ -4,7 +4,7 @@ import UpperMatching.Interior.BlockScale
 import UpperMatching.Interior.Saddle
 
 /-!
-# Lemma 4.2: the central mass (`proof.md`, lines 290 and 301–305)
+# Lemma 3.3(iv): the central mass
 
 At a saddle (the mean of the size law of the benchmark is the integer `k`) the probability of the
 value `k` is at least `c / √m`, `m = min(k, N - k)`, with the absolute constants `c = 1/40` and
@@ -18,7 +18,7 @@ the size law of a polynomial `P` at activity `x` and
 * `integral_ker`: `∫_{-π}^{π} ker = 2π p_k`.
 * `ker_ge_parabola`: if the mean is `k`, then `ker t ≥ 1 - V t²/2` for every `t`
   (`cos u ≥ 1 - u²/2`; only the variance `V` is used).
-* `abs_ker_le`: `|ker t| ≤ |φ(x, t)|`, which is at most `exp(-2 V t²/π²)` for `|t| ≤ π` by (C.3).
+* `abs_ker_le`: `|ker t| ≤ |φ(x, t)|`, which is at most `exp(-2 V t²/π²)` for `|t| ≤ π` by (3.6).
 * `integral_lower`: a continuous `g` with `g ≥ 1 - s² t²/2` everywhere and
   `g ≥ -exp(-2 s² t²/π²)` on `[-π, π]`, `s ≥ 1`, has `∫_{-π}^{π} g ≥ (9/50)/s`.  The interval is
   cut at `±τ`, `τ = 19/(10 s)`; the Gaussian tails are bounded with the factor `t/τ ≥ 1`, which
@@ -295,7 +295,7 @@ lemma pprob_mul_sqrt_ge {P : ℝ[X]} {n : ℕ} (hF : Factored P n) (hcoef : ∀ 
 end Central
 
 open _root_.UpperMatching.Bernoulli in
-/-- Lemma 4.2, the central mass (`proof.md`, lines 290 and 305), from the variance at the saddle:
+/-- Lemma 3.3(iv), the central mass, from the variance at the saddle:
 `p_H(x, k) √m ≥ 1/40` at every saddle with `5 ≤ k ≤ N - 5`. -/
 theorem centralMass_of (hsv : SaddleVariance) : CentralMass := by
   refine ⟨1 / 40, by norm_num, 5, ?_⟩
@@ -316,7 +316,7 @@ theorem centralMass_of (hsv : SaddleVariance) : CentralMass := by
   have h0 : 0 ≤ pprob Γ.FH x k * Real.sqrt (pvar Γ.FH x) := mul_nonneg hp (Real.sqrt_nonneg _)
   nlinarith
 
-/-- Lemma 4.2, the central mass (`proof.md`, lines 290 and 305). -/
+/-- Lemma 3.3(iv), the central mass. -/
 theorem centralMass : CentralMass := centralMass_of (saddleVariance_of blockScale)
 
 end UpperMatching

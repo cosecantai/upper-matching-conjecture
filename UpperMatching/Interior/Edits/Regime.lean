@@ -2,9 +2,9 @@ import UpperMatching.Interior.Edits.Core
 import UpperMatching.Interior.Assembly
 
 /-!
-# Lemma 4.9, step 5: from the pointwise estimate to (C.1) for one instance
+# Lemma 3.12, step 5: from the pointwise estimate to (3.4) for one instance
 
-`proof.md`, lines 519–521 and 585–595.  `Edits.core` gives, for a labelled copy `H'` of the
+`Edits.core` gives, for a labelled copy `H'` of the
 benchmark with `a₀` added edges, a number `η` with `|δ - η| ≤ ρ` and
 `(1 - δ) |φ_H(t) - φ_G(t)| ≤ η β(t) + 2ρ`, `ρ = (4 a₀/d)²`.  Here:
 
@@ -15,7 +15,7 @@ benchmark with `a₀` added edges, a number `η` with `|δ - η| ≤ ρ` and
 * `fourierInt_le_gauss`: `I(x) ≤ η π / (2v) + 2ρ` if `0 < v ≤ V_H - 1/2`
   (the integral of `2|t| exp(-2 v t²/π²)`);
 * `fourierInt_le_const`: `I(x) ≤ 4 g η + 2ρ`;
-* `C1_of_core`: (C.1) with the factor `ε` from these bounds;
+* `C1_of_core`: (3.4) with the factor `ε` from these bounds;
 * `C1_signed`, `C1_few`: the two per-instance conclusions (many vacancies / a fixed number of
   vacancies).
 -/
@@ -277,7 +277,7 @@ lemma fourierInt_le_const (Γ : Inst) {x η ρ : ℝ} (hη : 0 ≤ η)
 
 /-! ### The conclusion for one instance -/
 
-/-- (C.1) with the factor `ε` from the estimates of `exists_core` and a bound `B` for the
+/-- (3.4) with the factor `ε` from the estimates of `exists_core` and a bound `B` for the
 integral: it suffices that `B ≤ ε p₀ / 2` and `T (2 + ε p₀) ≤ ε p₀`, where `2ρ ≤ T η` and
 `p₀ ≤ p_H(x, k)`. -/
 theorem C1_of_core (Γ : Inst) {k : ℕ} {x η ρ B T ε p₀ : ℝ} (hη : 0 ≤ η)
@@ -311,9 +311,9 @@ theorem C1_of_core (Γ : Inst) {k : ℕ} {x η ρ B T ε p₀ : ℝ} (hη : 0 �
     _ ≤ ε * (δ * pprob Γ.FH x k) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hp h5) hε.le
 
-/-- **Lemma 4.9 for one instance** (`proof.md`, lines 519–521).  With `m = N - k = s²`,
+/-- **Lemma 3.12 for one instance**.  With `m = N - k = s²`,
 `s ≥ 3`, `d ≥ m²`, `(a/d) m³ ≤ 1`, `p_H(x, k) ≥ c/√m` with `0 < c ≤ 1`, and `m` large enough
-(`ε c √m ≥ 40`, `ε c m ≥ 640 (2 + ε)`), the inequality (C.1) holds with the factor `ε`. -/
+(`ε c √m ≥ 40`, `ε c m ≥ 640 (2 + ε)`), the inequality (3.4) holds with the factor `ε`. -/
 theorem C1_signed (hbs : BlockScale) (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.IsSaddle k x) {a : ℕ}
     (hedit : Γ.EditWithin a) {s c ε : ℝ} (hsm : s ^ 2 = Γ.vac k) (hs3 : 3 ≤ s)
     (hdm : Γ.vac k ^ 2 ≤ Γ.d) (ham : (a : ℝ) / Γ.d * Γ.vac k ^ 3 ≤ 1) (hc0 : 0 < c)
@@ -400,9 +400,9 @@ theorem C1_signed (hbs : BlockScale) (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.Is
       _ ≤ ε * c * s ^ 3 / s ^ 4 := div_le_div_of_nonneg_right h3 (by positivity)
       _ = ε * (c / s) := by field_simp
 
-/-- **The parallel step of Theorem 5.2 for one instance** (`proof.md`, lines 585–595).  With
+/-- **Lemma 4.2(iii) for one instance**.  With
 `N - k = s₀ ≥ 1`, `r ≥ s₀`, `d ≥ 6`, `8a ≤ d`, `p_H(x, k) ≥ p₀ > 0`, `8 s₀ ≤ ε p₀ r` and
-`640 (a/d)(2 + ε p₀) ≤ ε p₀`, the inequality (C.1) holds with the factor `ε`. -/
+`640 (a/d)(2 + ε p₀) ≤ ε p₀`, the inequality (3.4) holds with the factor `ε`. -/
 theorem C1_few (hbs : BlockScale) (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.IsSaddle k x) {a : ℕ}
     (hedit : Γ.EditWithin a) {s₀ : ℕ} (hk : k + s₀ = Γ.N) (hs0 : 0 < s₀) (hd : 6 ≤ Γ.d)
     (hrs : s₀ ≤ Γ.r) (had : 8 * a ≤ Γ.d) {ε p₀ : ℝ} (hε : 0 < ε) (hp0 : 0 < p₀)

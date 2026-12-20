@@ -1,9 +1,9 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# (D.12): the exact degree and edge-count identities for added and missing edges
+# Lemma 5.9(i): the exact degree and edge-count identities for added and missing edges
 
-`proof.md`, lines 795–800 (article (29)).  For a `d`-regular graph `G` on `2 d r` vertices and
+For a `d`-regular graph `G` on `2 d r` vertices and
 any paired labelling `cls : V → Fin r × Bool` with complete model `K = modelGraph cls partner`:
 
 * at every vertex `v`, `deg_{E_-}(v) + d = deg_{E_+}(v) + |partner class of v|`
@@ -107,7 +107,7 @@ lemma card_added_at (G : SimpleGraph V) (cls : V → Fin r × Bool) (v : V) :
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, SimpleGraph.sdiff_adj,
     modelGraph_partner_adj]
 
-/-- **(D.12), at a vertex**: `deg_{E_-}(v) + deg_G(v) = deg_{E_+}(v) + |partner class of v|`. -/
+/-- **Lemma 5.9(i), at a vertex**: `deg_{E_-}(v) + deg_G(v) = deg_{E_+}(v) + |partner class of v|`. -/
 lemma vertex_balance (G : SimpleGraph V) (cls : V → Fin r × Bool) (v : V) :
     ((missingEdges G (modelGraph cls partner)).filter fun e => v ∈ e).card
         + (Finset.univ.filter fun u => G.Adj v u).card
@@ -151,7 +151,7 @@ end Paired
 end Edit
 
 open Edit in
-/-- **(D.12)** (`proof.md` 795–800): the exact degree and edge-count identities. -/
+/-- **Lemma 5.9(i)**: the exact degree and edge-count identities. -/
 theorem editBalance : EditBalance := by
   intro r V _ G _ d hreg hV cls
   have hvert : ∀ v, ((missingEdges G (modelGraph cls partner)).filter fun e => v ∈ e).card + d

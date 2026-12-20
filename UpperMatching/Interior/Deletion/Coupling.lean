@@ -1,15 +1,15 @@
 import UpperMatching.Interior.Deletion.Basic
 
 /-!
-# Lemma 4.6: deleting a vertex changes an expected free count by at most one
+# Lemma 3.8: deleting a vertex changes an expected free count by at most one
 
-The coupling step of `proof.md`, C.5 (line 417), in a form that needs no explicit coupling: for
+The deletion step of the proof of Lemma 3.8, in a form that needs no explicit coupling: for
 a vertex `v ∉ S` and a set `X` of vertices other than `v`,
 
 `|∑_{x ∈ X} p_S(x) - ∑_{x ∈ X} p_{S+v}(x)| ≤ 1 - p_S(v)`
 
 (`sum_freeProb_insert`).  The bound `1 - p_S(v)` instead of `1` is what makes the induction on
-the number of vertices close: it records that the coupling of the source is the identity when
+the number of vertices close: it records that the coupling is the identity when
 `v` is free.  Consequently after deleting a set `A` the expected number of free vertices in any
 set disjoint from `A` changes by at most `|A|` (`sum_freeProb_deleted`).
 -/
@@ -60,7 +60,7 @@ lemma freeProb_mix (hy : 0 ≤ y) {S : Finset Γ.V} {v x : Γ.V} (hv : v ∉ S) 
   rw [h, Finset.insert_comm v x S]
   field_simp
 
-/-- **Coupling bound** (`proof.md`, line 417).  Deleting `v` changes the expected number of free
+/-- **Coupling bound**.  Deleting `v` changes the expected number of free
 vertices in a set `X ∌ v` by at most `1 - p_S(v)`. -/
 theorem sum_freeProb_insert (hy : 0 ≤ y) (S : Finset Γ.V) (v : Γ.V) (hv : v ∉ S)
     (X : Finset Γ.V) (hX : v ∉ X) :
@@ -139,7 +139,7 @@ theorem sum_freeProb_insert (hy : 0 ≤ y) (S : Finset Γ.V) (v : Γ.V) (hv : v 
         exact mul_le_of_le_one_right (hq0 w) (hBabs w hw)
 
 /-- After deleting a set `A`, the expected number of free vertices in a set `X` disjoint from
-`A` changes by at most `|A|` (`proof.md`, line 417, last sentence). -/
+`A` changes by at most `|A|`. -/
 theorem sum_freeProb_deleted (hy : 0 ≤ y) (A X : Finset Γ.V) (hAX : Disjoint X A) :
     |∑ x ∈ X, Γ.freeProb y ∅ x - ∑ x ∈ X, Γ.freeProb y A x| ≤ A.card := by
   induction A using Finset.induction_on with

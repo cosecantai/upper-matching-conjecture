@@ -1,11 +1,11 @@
 import UpperMatching.Interior.BadEdges.Swap
 
 /-!
-# Lemma 4.7, step 3: the exchange inequality
+# Lemma 3.9, step 3: the exchange inequality
 
-The tuples `(u, v, w, z, s, t)` counted in the proof (`proof.md`, lines 442–446), the tuples
+The tuples `(u, v, w, z, s, t)` counted in the proof, the tuples
 that can be recovered from the new matching, the injection, and the resulting inequality
-`E #𝒯 ≤ 2 (L+2)² (L+3)² d² E[J₀ min(1, W/d)]`, which is the upper half of (C.11).
+`E #𝒯 ≤ 2 (L+2)² (L+3)² d² E[J₀ min(1, W/d)]`, which is the upper half of (3.39).
 -/
 
 set_option linter.unusedSectionVars false
@@ -23,7 +23,7 @@ abbrev Tuple (Γ : Inst) : Type := (Γ.V × Γ.V) × Γ.V × Γ.V × Γ.V × Γ.
 def onT {Γ : Inst} (P : Γ.V → Γ.V → Γ.V → Γ.V → Γ.V → Γ.V → Prop) (τ : Tuple Γ) : Prop :=
   P τ.1.1 τ.1.2 τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2
 
-/-- The tuples counted for the matching `M` (`proof.md`, line 442): `(u, v)` is an oriented bad
+/-- The tuples counted for the matching `M`: `(u, v)` is an oriented bad
 edge, the configuration of step 1 holds, `uw, vz, st ∈ M`, the free degrees of `u, v, s, t` are
 at most `L`, and `W_{st} = 0`. -/
 structure Tup (Γ : Inst) (L : ℕ) (M : Finset (Sym2 Γ.V)) (u v w z s t : Γ.V) : Prop where
@@ -38,7 +38,7 @@ structure Tup (Γ : Inst) (L : ℕ) (M : Finset (Sym2 Γ.V)) (u v w z s t : Γ.V
   ct : Γ.freeDeg M t ≤ L
   wst : Γ.Wedge M s t = 0
 
-/-- The tuples that can be read off from the new matching `M'` (`proof.md`, line 446): `uv` is a
+/-- The tuples that can be read off from the new matching `M'`: `uv` is a
 matched oriented bad edge, `w, z` are free neighbours of `u, v`, whose free degrees are at most
 `L + 2`, `s ~ w`, `st ∈ M'` and `W'_{st} ≥ 1/(L+3)²`. -/
 structure Tup' (Γ : Inst) (L : ℕ) (M : Finset (Sym2 Γ.V)) (u v w z s t : Γ.V) : Prop where
@@ -99,7 +99,7 @@ lemma sum_mul_ite (F : Finset (Finset (Sym2 Γ.V))) (y : ℝ) (P : Finset (Sym2 
   rw [Finset.sum_filter]
   exact Finset.sum_congr rfl fun M _ => by split_ifs <;> simp
 
-/-- The injection (`proof.md`, line 446): the weighted number of counted tuples is at most `y`
+/-- The injection: the weighted number of counted tuples is at most `y`
 times the weighted number of recoverable tuples. -/
 theorem exchange {y : ℝ} (hy : 0 ≤ y) (L : ℕ) :
     Γ.expect y (fun M => (cnt (onT (Tup Γ L M)) : ℝ))
@@ -141,7 +141,7 @@ theorem exchange {y : ℝ} (hy : 0 ≤ y) (L : ℕ) :
         exact Finset.mem_filter.mpr ⟨((hP M hM.2).swapOK hM.1).swap_mem,
           hP' _ ((hP M hM.2).swap hM.1)⟩
 
-/-- The inverse count (`proof.md`, line 446): at most `J₀ (L+2)² min(d, #{st : W_{st} ≥ θ})`
+/-- The inverse count: at most `J₀ (L+2)² min(d, #{st : W_{st} ≥ θ})`
 recoverable tuples. -/
 lemma cnt_tup' {M : Finset (Sym2 Γ.V)} (hM : M ∈ matchFam Γ.G Finset.univ) (L : ℕ) :
     cnt (onT (Tup' Γ L M)) ≤ J0 Γ M * (L + 2) * (L + 2) *
@@ -196,7 +196,7 @@ lemma cnt_tup'_le {M : Finset (Sym2 Γ.V)} (hM : M ∈ matchFam Γ.G Finset.univ
     _ ≤ (J0 Γ M : ℝ) * ((L : ℝ) + 2) ^ 2 * min (Γ.d : ℝ) (2 * ((L : ℝ) + 3) ^ 2 * Γ.W M) :=
         mul_le_mul_of_nonneg_left (min_le_min le_rfl hE') hJ
 
-/-- The upper half of (C.11) (`proof.md`, lines 446–449):
+/-- The upper half of (3.39):
 `E #𝒯 ≤ 2 (L+2)² (L+3)² d² E[J₀ min(1, W/d)]`. -/
 theorem exchange_bound {y : ℝ} (hy : 0 < y) (hyd : y ≤ Γ.d) (L : ℕ) :
     Γ.expect y (fun M => (cnt (onT (Tup Γ L M)) : ℝ))

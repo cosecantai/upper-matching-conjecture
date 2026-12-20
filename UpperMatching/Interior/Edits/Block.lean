@@ -2,16 +2,14 @@ import UpperMatching.Interior.Edits.Expansion
 import UpperMatching.Interior.NoDefect
 
 /-!
-# Lemma 4.9, step 2: the block estimates
-
-`proof.md`, lines 483–491.
+# Lemma 3.12, step 2: the block estimates
 
 ## The polynomials of the complete bipartite pieces
 
 `Edits.kx a b x` is the value at `x` of the matching polynomial `kPoly a b` of `K_{a,b}`.
 
 * `kx_sq_le`: `K_{a,b}(x)² ≤ K_{a,a}(x) K_{b,b}(x)` (Cauchy–Schwarz);
-* `kx_diag`: `x^u (d)_u K_{d-u,d-u}(x) ≤ K_{d,d}(x)`; this is the source's
+* `kx_diag`: `x^u (d)_u K_{d-u,d-u}(x) ≤ K_{d,d}(x)`; this is the paper's
   `x^u E[(J)_u²] = E[(d - J)_u] ≤ (d)_u`, compared coefficient by coefficient;
 * `kx_block_bound`: `(d x)^{u+v} K_{d-u,d-v}(x)² ≤ 2^{u+v} K_{d,d}(x)²` for `u, v ≤ d/2`.
 
@@ -171,7 +169,7 @@ lemma pow_le_descFactorial {d u : ℕ} (hu : 2 * u ≤ d) : d ^ u ≤ 2 ^ u * d.
           Nat.mul_le_mul ih' (by omega)
       _ = 2 ^ u * 2 * ((d - u) * d.descFactorial u) := by ring
 
-/-- The estimate for one block (`proof.md`, line 489):
+/-- The estimate for one block:
 `(d x)^{u+v} K_{d-u,d-v}(x)² ≤ 2^{u+v} K_{d,d}(x)²` when `u, v ≤ d/2`. -/
 lemma kx_block_bound {d u v : ℕ} (hu : 2 * u ≤ d) (hv : 2 * v ≤ d) {x : ℝ} (hx : 0 ≤ x) :
     ((d : ℝ) * x) ^ (u + v) * kx (d - u) (d - v) x ^ 2 ≤ 2 ^ (u + v) * kx d d x ^ 2 := by
@@ -386,7 +384,7 @@ lemma matchPoly_label : matchPoly H Finset.univ = blockPoly d ^ r := by
   exact h
 
 include φ in
-/-- **The residual estimate** (`proof.md`, lines 489–491): for a set `U` of `2s ≤ d/2`
+/-- **The residual estimate**: for a set `U` of `2s ≤ d/2`
 vertices, `(d x)^s F_{H-U}(x) ≤ 2^s F_H(x)`. -/
 lemma resid_bound (U : Finset V) {s : ℕ} (hU : U.card = 2 * s) (hd : 2 * U.card ≤ d) {x : ℝ}
     (hx : 0 ≤ x) :

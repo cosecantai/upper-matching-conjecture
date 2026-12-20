@@ -1,9 +1,9 @@
 import UpperMatching.Fixed.Statements
 
 /-!
-# Section 6.6: the reassignment of vertices with few neighbours in their partner class
+# Lemma 5.9(ii): the reassignment of vertices with few neighbours in their partner class
 
-`proof.md`, line 793 (article Section 6.6, first paragraph).  Let `G` be `d`-regular on `2 d r`
+Let `G` be `d`-regular on `2 d r`
 vertices with a paired labelling `cls : V → Fin r × Bool` whose classes have between `d - C` and
 `d + C` vertices and with at most `C d` added edges (edges of `G` that do not join partner
 classes).
@@ -323,7 +323,7 @@ end Paired
 
 end Reassign
 
-/-- **Section 6.6, the reassignment** (`proof.md` 793), with `C' = 5 C` and `d₀ = 16 r C`. -/
+/-- **Lemma 5.9(ii), the reassignment**, with `C' = 5 C` and `d₀ = 16 r C`. -/
 theorem partnerDegreeReassign : PartnerDegreeReassign := by
   intro r hr C
   refine ⟨5 * C, 16 * r * C, ?_⟩

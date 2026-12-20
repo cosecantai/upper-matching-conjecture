@@ -1,13 +1,13 @@
 import UpperMatching.Interior.BadEdges.Exchange
 
 /-!
-# Lemma 4.7, step 2: the lower bound for the expected number of tuples
+# Lemma 3.9, step 2: the lower bound for the expected number of tuples
 
-`Lemma46 Γ y P` records the conclusions of Lemma 4.6 for one instance.  From it:
+`Lemma46 Γ y P` records the conclusions of Lemma 3.8 for one instance.  From it:
 for each configuration of step 1 the three edges `uw, vz, st` are in the random matching with
 probability at least `1/(P d³)`, and conditionally the four free degrees are at most `L` with
 probability at least one half when `L ≥ 8 P` (Markov).  The tuples with `W_{st} ≠ 0` are
-discarded at a cost `2 N (1+L)² E W` (`proof.md`, line 442).
+discarded at a cost `2 N (1+L)² E W`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -18,7 +18,7 @@ open scoped Classical
 
 namespace UpperMatching.BadEdges
 
-/-- The conclusions of Lemma 4.6 (`BoundedDeletionEdges` with at most three edges) for one
+/-- The conclusions of Lemma 3.8 (`BoundedDeletionEdges` with at most three edges) for one
 instance. -/
 structure Lemma46 (Γ : Inst) (y P : ℝ) : Prop where
   ypos : 0 < y
@@ -100,7 +100,7 @@ lemma three_edges {u v w z s t : Γ.V} (huv : Γ.G.Adj u v) (g : Geo Γ u v w z 
       simp [mem_cover, g.wv, g.zw.symm, g.ws.ne, g.tw.symm]
   exact h3
 
-/-- Step 2, the probability of one configuration (`proof.md`, line 442; Lemma 4.6 and Markov). -/
+/-- Step 2, the probability of one configuration (Lemma 3.8 and Markov). -/
 lemma expect_pre_ge {y P : ℝ} (h46 : Lemma46 Γ y P) {L : ℕ} (hL : 8 * P ≤ L)
     {u v w z s t : Γ.V} (hbad : BadO Γ (u, v)) (g : Geo Γ u v w z s t) :
     1 / (2 * P * (Γ.d : ℝ) ^ 3)
@@ -240,7 +240,7 @@ lemma expect_cnt_pre_ge {y P : ℝ} (h46 : Lemma46 Γ y P) (hd : 800 ≤ Γ.d) {
   rw [h2]
   linarith
 
-/-- The discarded tuples (`proof.md`, line 442): for a fixed matching and oriented bad edge,
+/-- The discarded tuples: for a fixed matching and oriented bad edge,
 `w, z` are determined and there are at most `2 (1+L)² W` choices of `(s, t)`. -/
 lemma cnt_disc_le {M : Finset (Sym2 Γ.V)} (hM : M ∈ matchFam Γ.G Finset.univ) (L : ℕ) :
     (cnt (onT (Disc Γ L M)) : ℝ) ≤ 2 * (NO Γ : ℝ) * (1 + (L : ℝ)) ^ 2 * Γ.W M := by
@@ -272,7 +272,7 @@ lemma cnt_disc_le {M : Finset (Sym2 Γ.V)} (hM : M ∈ matchFam Γ.G Finset.univ
   have hN : (0 : ℝ) ≤ NO Γ := Nat.cast_nonneg _
   nlinarith [mul_le_mul_of_nonneg_left hE' hN]
 
-/-- Step 2 (`proof.md`, line 442): the lower half of (C.11),
+/-- Step 2: the lower half of (3.39),
 `E #𝒯 ≥ N d / (160 P) - 2 N (1+L)² E W`. -/
 theorem lower_bound {y P : ℝ} (h46 : Lemma46 Γ y P) (hd : 800 ≤ Γ.d) {L : ℕ}
     (hL : 8 * P ≤ L) :

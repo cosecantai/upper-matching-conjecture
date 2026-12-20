@@ -1,19 +1,19 @@
 import UpperMatching.Interior.Results
 
 /-!
-# Lemma 4.3, step 5: from (C.4) to (C.1) (`proof.md`, lines 321–325)
+# Lemma 3.4, step 4: from (3.17) to (3.4)
 
 Deterministic statements at one saddle.
 
 * `one_sub_pvar_mul_sq_le`: `|φ(x, t)|² ≥ 1 - V t²` for a law of independent trials.
 * `fourierJ_le_of_arc`: if on the arc `|t| ≤ τ` the two characteristic functions satisfy
-  `φ_G = φ_H e^w` with `|w| ≤ η D` (this is (C.4)), `η D ≤ 1/50`, `V_H ≥ m/5` and
+  `φ_G = φ_H e^w` with `|w| ≤ η D` (this is (3.17)), `η D ≤ 1/50`, `V_H ≥ m/5` and
   `m τ² ≥ 1`, then
   `∫_{-π}^{π} |φ_H - φ_G| ≤ 18 η D / √m + 4π exp(-m τ² / 150)`.
   The value `t₀ = m^{-1/2}` gives `V_G ≥ m/30`, which bounds `φ_G` off the arc.
-* `C1_of_fourierJ`: (C.1) with the factor `ε` follows from
+* `C1_of_fourierJ`: (3.4) with the factor `ε` follows from
   `∫ |φ_H - φ_G| ≤ 2π ε c D / √m` and `p_H(x, k) √m ≥ c`.
-* `C1_of_large`: (C.1) when `D ≥ log m` (`proof.md`, line 311).
+* `C1_of_large`: (3.4) when `D ≥ log m`.
 -/
 
 open Polynomial Finset Filter MeasureTheory
@@ -92,7 +92,7 @@ lemma integral_gauss_le {b : ℝ} (hb : 0 < b) :
   exact setIntegral_le_integral (integrable_exp_neg_mul_sq hb)
     (Eventually.of_forall fun t => (Real.exp_pos _).le)
 
-/-- The bound for `∫ |φ_H - φ_G|` from the arc estimate (C.4). -/
+/-- The bound for `∫ |φ_H - φ_G|` from the arc estimate (3.17). -/
 theorem fourierJ_le_of_arc (Γ : Inst) {x m τ η D : ℝ} (hx : 0 < x) (hm : 0 < m)
     (hV : m / 5 ≤ pvar Γ.FH x) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) (hmτ : 1 ≤ m * τ ^ 2)
     (hηD0 : 0 ≤ η * D) (hηD : η * D ≤ 1 / 50)
@@ -218,9 +218,9 @@ theorem fourierJ_le_of_arc (Γ : Inst) {x m τ η D : ℝ} (hx : 0 < x) (hm : 0 
   have h3 : 2 * E * (π - -π) = 4 * π * E := by ring
   linarith
 
-/-! ### From the integral to (C.1) -/
+/-! ### From the integral to (3.4) -/
 
-/-- (C.1) with the factor `ε` from `∫ |φ_H - φ_G| ≤ 2π ε c D / √m` and `p_H √m ≥ c`. -/
+/-- (3.4) with the factor `ε` from `∫ |φ_H - φ_G| ≤ 2π ε c D / √m` and `p_H √m ≥ c`. -/
 theorem C1_of_fourierJ (Γ : Inst) {k : ℕ} {x ε c m : ℝ} (hx : 0 < x) (hε : 0 < ε)
     (hc : 0 ≤ c) (hm : 0 < m) (hp : c ≤ pprob Γ.FH x k * √m)
     (hJ : ∫ t in (-π)..π, ‖pchar Γ.FH x t - pchar Γ.FG x t‖
@@ -250,7 +250,7 @@ theorem C1_of_fourierJ (Γ : Inst) {k : ℕ} {x ε c m : ℝ} (hx : 0 < x) (hε 
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right hexp (div_nonneg hc hsm.le)) hε.le
 
-/-- (C.1) with the factor `ε` when `D ≥ log m` (`proof.md`, line 311). -/
+/-- (3.4) with the factor `ε` when `D ≥ log m`. -/
 theorem C1_of_large (Γ : Inst) {k : ℕ} {x ε c m : ℝ} (hx : 0 < x) (hε : 0 < ε)
     (hc : 0 ≤ c) (hm : 2 ≤ m) (hp : c ≤ pprob Γ.FH x k * √m)
     (hD : Real.log m ≤ Γ.deficit x) (hbig : 4 ≤ ε * c * √m) : Γ.C1 ε k x := by

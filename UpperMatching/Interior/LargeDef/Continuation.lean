@@ -1,7 +1,7 @@
 import UpperMatching.Interior.Results
 
 /-!
-# Lemma 4.3, steps 2 and 3: the analytic continuation of the deficit (`proof.md`, lines 313–315)
+# Lemma 3.4, steps 1 and 2: the analytic continuation of the deficit
 
 For a saddle `x` of an instance, a function `L : ℂ → ℂ` is a *continuation of the deficit with
 mass `S`* (`IsContinuation`) if it is holomorphic on `|s| < 1/2`, satisfies
@@ -307,7 +307,7 @@ theorem exists_continuation_bwd (Γ : Inst) {x : ℝ} (hx : 0 < x) :
     rw [h1, h2]
     ring
 
-/-! ### The orientation (`proof.md`, line 313) -/
+/-! ### The orientation -/
 
 /-- `μ_G ≤ μ_H` at every positive activity. -/
 lemma pmean_FG_le (Γ : Inst) {x : ℝ} (hx : 0 < x) : pmean Γ.FG x ≤ pmean Γ.FH x := by
@@ -324,7 +324,7 @@ lemma pmean_FG_le (Γ : Inst) {x : ℝ} (hx : 0 < x) : pmean Γ.FG x ≤ pmean �
     exact div_nonneg (mul_nonneg hx.le h) (mul_pos hH hG).le
   linarith
 
-/-- The expected number of vacancies of `G` is at most `2 D + 2 (N - μ_H)`.  (The source has
+/-- The expected number of vacancies of `G` is at most `2 D + 2 (N - μ_H)`.  (The paper has
 `D + (e - 1)(N - μ_H)`, from the interval `[x/e, x]`; here the interval is `[x/2, x]` and the
 mean value theorem replaces the integral.) -/
 lemma vac_FG_le (Γ : Inst) {x : ℝ} (hx : 0 < x) :

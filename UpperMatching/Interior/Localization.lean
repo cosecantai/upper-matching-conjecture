@@ -4,23 +4,23 @@ import UpperMatching.Interior.SignedEdits
 import UpperMatching.Interior.FewVacanciesEdits
 
 /-!
-# Sections 4 and 5: the localization corollary
+# Sections 3 and 4: the localization corollary
 
 The propositions whose proofs build on `Interior/Results.lean` are collected here.
 -/
 
 namespace UpperMatching
 
-/-- Lemma 4.3: deficits above an inverse power. -/
+/-- Lemma 3.4: deficits above an inverse power. -/
 theorem largeDeficit : LargeDeficit := largeDeficit_of centralMass
 
-/-- Lemma 4.9: signed edits. -/
+/-- Lemma 3.12: signed edits. -/
 theorem signedEdits : SignedEdits := signedEdits_of centralMass
 
-/-- Theorem 5.2, the case of small deficits after labelling. -/
+/-- Lemma 4.2(iii), the case of small deficits after labelling. -/
 theorem fewVacanciesEdits : FewVacanciesEdits := fewVacanciesEdits_of poissonMass
 
-/-- **Corollary 5.3**: a violation has boundedly many blocks and boundedly many vacancies. -/
+/-- **Corollary 4.4**: a violation has boundedly many blocks and boundedly many vacancies. -/
 theorem localization :
     ∃ C : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d r k : ℕ),
       G.IsRegularOfDegree d → Fintype.card V = 2 * d * r →

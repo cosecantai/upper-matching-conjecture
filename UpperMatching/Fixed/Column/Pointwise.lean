@@ -2,19 +2,18 @@ import UpperMatching.Fixed.Column.Bern
 import UpperMatching.Fixed.Column.Matrix
 
 /-!
-# Lemma 6.3, part (c): the linearisation (D.4), pointwise
+# Lemma 5.3(i), part (c): the linearisation (5.10), pointwise
 
 For a supported permutation `σ`, a set `R` of retained rows and a column `σ k`, with `m = p d`,
 `B_{ih} = A_{i,σ(h)}`, `s_i = ∑_h B_{ih} η_h`,
 `T - 1 = (1/m) ∑_h (B_{hk} - (BᵗB)_{hk}/d) ξ_h + E_k` (`T_decomp`), where the error `E_k` is made
 of two deterministic terms of size `C/d`, `C/m`, the quadratic form
-`∑_{i,h} B_{ik} B_{ih} ξ_i ξ_h / m²` and the Taylor remainders of `1/s_i` (`proof.md` 678).
+`∑_{i,h} B_{ik} B_{ih} ξ_i ξ_h / m²` and the Taylor remainders of `1/s_i`.
 
-The source expands `1/s_i` on a good event.  Here the exact identity
+The exact identity
 `1/s = 1/m - (s - m)/m² + (s - m)²/(m² s)` is used, and for `s ≥ 1` the remainder is at most
-`2 (s - m)²/m³ + 4 (s - m)⁴/m⁴` (`rho_bounds`), so no event is needed; similarly
-`(1 - T)²/(1 + T) ≥ (T - 1)²/4 - (T - 1)⁴/16` for all `T ≥ 0` (`scalar_main`) replaces the bound
-`T ≤ 3` on the good event.  The result is `pointwise`:
+`2 (s - m)²/m³ + 4 (s - m)⁴/m⁴` (`rho_bounds`); similarly
+`(1 - T)²/(1 + T) ≥ (T - 1)²/4 - (T - 1)⁴/16` for all `T ≥ 0` (`scalar_main`).  The result is `pointwise`:
 `(1 - T)²/(1 + T) ≥ L'_k²/(16 m²) - Err_k`, where `L'_k = ∑_{h ≠ k} c_{kh} ξ_h` and `Err_k ≥ 0`
 is a sum of terms whose expectations are `O(1/d²)`.
 -/
@@ -270,9 +269,9 @@ lemma Err_nonneg (C : ℕ) (k : W) (R : Finset W) :
   unfold Err
   positivity
 
-/-! ### The decomposition (D.4) -/
+/-! ### The decomposition (5.10) -/
 
-/-- (D.4) as an exact identity. -/
+/-- (5.10) as an exact identity. -/
 lemma T_decomp {p : ℝ} (hp : p ≠ 0) {d : ℕ} (hd : d ≠ 0) (R : Finset W) (k : W) :
     revealT H σ R (σ k) - 1
       = (∑ h, cK H σ d k h * xi p R h) / (p * (d : ℝ))
@@ -428,7 +427,7 @@ lemma Qfull_eq (R : Finset W) (k : W) :
   rw [Finset.sum_add_distrib, Finset.sum_ite_eq]
   simp
 
-/-- **The pointwise form of (D.4)–(D.5)**: for every set `R` of retained rows and every `k`,
+/-- **The pointwise form of (5.10)–(5.12)**: for every set `R` of retained rows and every `k`,
 `(1 - T_{σ k})² / (1 + T_{σ k}) ≥ L'_k² / (16 m²) - Err_k`. -/
 theorem pointwise (hσ : ∀ v, H.Adj v (σ v)) {C : ℕ}
     (hdeg : ∀ v, d ≤ H.degree v + C ∧ H.degree v ≤ d) (hd : 0 < d) (hp0 : 0 < p) (hp1 : p ≤ 1)

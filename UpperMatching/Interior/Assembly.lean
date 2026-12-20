@@ -1,17 +1,16 @@
 import UpperMatching.Interior.Statements
 
 /-!
-# Sections 4 and 5: the assembly
+# Sections 3 and 4: the assembly
 
 The derivations that combine the lemma statements of `Interior/Statements.lean`:
 
-* `editStability_of`: Lemma 4.8 from Lemmas 4.4, 4.5, 4.7, the rounding statement and the
-  one-block inequality (`proof.md`, lines 458–461);
-* `interiorTheorem_of`: Theorem 4.1 (`proof.md`, C.9, lines 523–531);
+* `editStability_of`: Lemma 3.11 from Lemmas 3.6(ii), 3.7, 3.9, 3.10 and the
+  one-block inequality;
+* `interiorTheorem_of`: Theorem 3.2;
 * `interiorBound_of`: `m_k(G) ≤ m_k(H)` for `K ≤ k ≤ N - K`, through the Fourier criterion;
-* `fixedVacancy_of`, `manyBlocks_of`, `manyBlocksBound_of`: Theorem 5.2 (`proof.md`, E.2,
-  lines 573–595);
-* `localization_of_bounds`, `localization_of`: Corollary 5.3 (`proof.md`, E.3, lines 597–608).
+* `fixedVacancy_of`, `manyBlocks_of`, `manyBlocksBound_of`: Lemma 4.2(iv) and Theorem 4.3;
+* `localization_of_bounds`, `localization_of`: Corollary 4.4.
 
 Everything here is proved; the hypotheses are the propositions of `Interior/Statements.lean`.
 -/
@@ -90,7 +89,7 @@ lemma ratio_monotoneOn (h30 : OneBlockCoeffNonneg) (Γ : Inst) :
     rw [hd.deriv]
     exact div_nonneg (oneBlock_eval_nonneg h30 Γ (le_of_lt hx)) (sq_nonneg _)
 
-/-- The deficit is nondecreasing on `[0, ∞)` (`proof.md`, line 271). -/
+/-- The deficit is nondecreasing on `[0, ∞)`. -/
 lemma deficit_mono (h30 : OneBlockCoeffNonneg) (Γ : Inst) {x y : ℝ} (hx : 0 ≤ x)
     (hxy : x ≤ y) : Γ.deficit x ≤ Γ.deficit y := by
   unfold Inst.deficit
@@ -109,7 +108,7 @@ lemma deficit_nonneg (h30 : OneBlockCoeffNonneg) (Γ : Inst) {x : ℝ} (hx : 0 �
   rw [← deficit_zero Γ]
   exact deficit_mono h30 Γ le_rfl hx
 
-/-! ### Elementary bounds for (C.1) -/
+/-! ### Elementary bounds for (3.4) -/
 
 lemma fourierJ_nonneg (Γ : Inst) (x : ℝ) :
     0 ≤ ∫ t in (-π)..π, ‖pchar Γ.FH x t - pchar Γ.FG x t‖ :=
@@ -152,7 +151,7 @@ lemma fourierInt_le_exp (Γ : Inst) {x : ℝ} (hx : 0 ≤ x) :
   rw [Inst.fourierInt, ← Γ.exp_neg_deficit hx]
   nlinarith
 
-/-- A sufficient condition for (C.1): a lower bound `η` for the deficit and `c` for the
+/-- A sufficient condition for (3.4): a lower bound `η` for the deficit and `c` for the
 reference probability. -/
 lemma C1_of_bound (Γ : Inst) {x ε η c : ℝ} {k : ℕ} (hx : 0 ≤ x) (hε : 0 < ε) (hη0 : 0 ≤ η)
     (hη : η ≤ Γ.deficit x) (hc0 : 0 ≤ c) (hc : c ≤ pprob Γ.FH x k)
@@ -182,8 +181,7 @@ lemma Negl.mul_polyBdd {f g m : ℕ → ℝ} (hf : Negl f m) (hg : PolyBdd g m)
     _ = |f n| * m n ^ (A + B) := by ring
     _ ≤ 1 := h1
 
-/-- If `c₃ e⁴ ≤ D` eventually and `D` is negligible, then `e` is negligible
-(`proof.md`, line 525: "Thus `1/d` is negligible"). -/
+/-- If `c₃ e⁴ ≤ D` eventually and `D` is negligible, then `e` is negligible. -/
 lemma negl_of_pow_four_le {D m e : ℕ → ℝ} (hm : Tendsto m atTop atTop) (hD : Negl D m)
     {c₃ : ℝ} (hc : 0 < c₃) (he0 : ∀ n, 0 ≤ e n) (h : ∀ᶠ n in atTop, c₃ * e n ^ 4 ≤ D n) :
     Negl e m := by
@@ -217,7 +215,7 @@ lemma negl_of_pow_four_le {D m e : ℕ → ℝ} (hm : Tendsto m atTop atTop) (hD
   have : 1 < (e n * m n ^ A) ^ 4 := one_lt_pow₀ hcon (by norm_num)
   linarith
 
-/-! ### Consequences of Lemma 4.4 and of the one-block inequality -/
+/-! ### Consequences of Lemma 3.6 and of the one-block inequality -/
 
 /-- `D(x) ≥ D(ρ/d) ≥ c (T (ρ/d)³ + U (ρ/d)⁴)` for `d x ≥ ρ`. -/
 lemma deficit_ge_of_C5 (h30 : OneBlockCoeffNonneg) {ρ c C : ℝ} (hρ : 0 < ρ) (h5 : C5 ρ c C)
@@ -239,7 +237,7 @@ lemma defect_of_ne (hnd : NoDefect) (Γ : Inst) (hne : Γ.FG ≠ Γ.FH) :
   have h' : 1 ≤ Γ.T + Γ.U := by omega
   exact_mod_cast h'
 
-/-- `D(x) ≥ c₃ / d⁴` for `d x ≥ ρ` when the graphs differ (`proof.md`, line 525). -/
+/-- `D(x) ≥ c₃ / d⁴` for `d x ≥ ρ` when the graphs differ. -/
 lemma deficit_ge_inv_pow (h30 : OneBlockCoeffNonneg) {ρ c C : ℝ} (hρ : 0 < ρ) (hc : 0 < c)
     (h5 : C5 ρ c C) (hnd : NoDefect) (Γ : Inst) (hd : 0 < Γ.d) (hne : Γ.FG ≠ Γ.FH) {x : ℝ}
     (hx : ρ ≤ Γ.d * x) :
@@ -275,7 +273,7 @@ lemma deficit_ge_inv_pow (h30 : OneBlockCoeffNonneg) {ρ c C : ℝ} (hρ : 0 < �
   have h8 := mul_le_mul_of_nonneg_left hb hU
   linarith
 
-/-! ### The scale of the saddle (`proof.md`, lines 527–530) -/
+/-! ### The scale of the saddle -/
 
 /-- At a saddle the block mean is `k / r`. -/
 lemma saddle_block (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.IsSaddle k x) :
@@ -284,7 +282,7 @@ lemma saddle_block (Γ : Inst) {k : ℕ} {x : ℝ} (hs : Γ.IsSaddle k x) :
   rw [Γ.FH_eq_pow, pmean_pow _ _ (Inst.blockR_eval_pos Γ.d hs.1.le).ne'] at h
   exact h
 
-/-- `proof.md`, lines 527–530.  At a saddle with `d x > ρ`, `m = min(k, N - k)` large and
+/-- At a saddle with `d x > ρ`, `m = min(k, N - k)` large and
 `d ≥ m²`: the minimum is `N - k`, and `d / x ≤ m³`. -/
 lemma saddle_scale (hbs : BlockScale) (Γ : Inst) {k : ℕ} {x ρ : ℝ} (hs : Γ.IsSaddle k x)
     (hkN : k ≤ Γ.N) (hr : 0 < Γ.r) (hρ : 0 < ρ) (hdx : ρ < Γ.d * x) (hm3 : 3 ≤ Γ.mIn k)
@@ -360,10 +358,10 @@ lemma saddle_scale (hbs : BlockScale) (Γ : Inst) {k : ℕ} {x ρ : ℝ} (hs : �
   have := mul_le_mul_of_nonneg_left hm3' hx.le
   linarith
 
-/-! ### Theorem 4.1 (`proof.md`, C.9) -/
+/-! ### Theorem 3.2 -/
 
-/-- **Theorem 4.1** (`proof.md`, lines 523–531): the interior theorem from the lemmas of
-Section 4. -/
+/-- **Theorem 3.2**: the interior theorem from the lemmas of
+Section 3. -/
 theorem interiorTheorem_of (h30 : OneBlockCoeffNonneg) (hbs : BlockScale) (hL2 : LargeDeficit)
     (hgap : SmallActivityGap) (hnd : NoDefect) (hsa : SmallActivity) (hes : EditStability)
     (hse : SignedEdits) : InteriorTheorem := by
@@ -392,7 +390,7 @@ theorem interiorTheorem_of (h30 : OneBlockCoeffNonneg) (hbs : BlockScale) (hL2 :
     have := hNpos n; rw [h] at this; simp at this
   have hne : ∀ n, (S n).FG ≠ (S n).FH := fun n h =>
     hbad n ((S n).C1_of_eq h ε (k n) (hxpos n).le)
-  -- Step 1 (Lemma 4.3): the deficit is negligible
+  -- Step 1 (Lemma 3.4): the deficit is negligible
   have hD : Negl (fun n => (S n).deficit (x n)) m := by
     by_contra hnot
     simp only [Negl, not_forall] at hnot
@@ -437,7 +435,7 @@ theorem interiorTheorem_of (h30 : OneBlockCoeffNonneg) (hbs : BlockScale) (hL2 :
     filter_upwards [hscale] with n hn
     rw [abs_of_nonneg (div_nonneg (Nat.cast_nonneg _) (hxpos n).le)]
     exact hn.2⟩
-  -- Steps 5 and 6: Lemmas 4.8 and 4.9
+  -- Steps 5 and 6: Lemmas 3.11 and 3.12
   obtain ⟨a, ha, hedit⟩ := hes S x m hm hdpos hxpos hinv hpoly hD
   have hvm : ∀ᶠ n in atTop, m n = (S n).vac (k n) := hscale.mono fun n hn => hn.1.symm
   have hc1 := hse S k x a hsad (hm.congr' hvm) (hinv.congr_param hvm) (ha.congr_param hvm)
@@ -445,7 +443,7 @@ theorem interiorTheorem_of (h30 : OneBlockCoeffNonneg) (hbs : BlockScale) (hL2 :
   obtain ⟨n, hn⟩ := hc1.exists
   exact hbad n hn
 
-/-! ### Lemma 4.8 from its parts (`proof.md`, lines 458–461) -/
+/-! ### Lemma 3.11 from its parts -/
 
 /-- `D'(y) = Δ(y) / y` for `y > 0`. -/
 lemma hasDerivAt_deficit (Γ : Inst) {y : ℝ} (hy : 0 < y) :
@@ -480,8 +478,8 @@ lemma Inst.expect_nonneg (Γ : Inst) {y : ℝ} (hy : 0 ≤ y) {f : Finset (Sym2 
   div_nonneg (Finset.sum_nonneg fun M _ => mul_nonneg (pow_nonneg hy _) (hf M))
     (Finset.sum_nonneg fun M _ => pow_nonneg hy _)
 
-/-- `proof.md`, line 458: an activity `y ∈ [Y/2, Y]`, `Y = min(d, x)`, at which the gap of the
-means is at most `2 D(x)` (the source has `D(x)/log 2`; the mean value theorem gives `2`). -/
+/-- An activity `y ∈ [Y/2, Y]`, `Y = min(d, x)`, at which the gap of the
+means is at most `2 D(x)`. -/
 lemma exists_small_meanGap (h30 : OneBlockCoeffNonneg) (Γ : Inst) (hd : 0 < Γ.d) {x : ℝ}
     (hx : 0 < x) :
     ∃ y : ℝ, 0 < y ∧ y ≤ Γ.d ∧ (Γ.d : ℝ) / y ≤ 2 * max 1 (Γ.d / x) ∧
@@ -518,8 +516,8 @@ lemma exists_small_meanGap (h30 : OneBlockCoeffNonneg) (Γ : Inst) (hd : 0 < Γ.
     rw [hslope, h4]
     linarith
 
-/-- **Lemma 4.8** (`proof.md`, lines 454–471) from the mismatch lemma, the sparse set of bad
-edges, Lemma 4.4, the one-block inequality and the rounding statement. -/
+/-- **Lemma 3.11** from the mismatch lemma, the sparse set of bad
+edges, Lemma 3.6(ii), the one-block inequality and the rounding statement. -/
 theorem editStability_of (h30 : OneBlockCoeffNonneg) (hgap : SmallActivityGap)
     (hmis : Mismatch) (hsb : SparseBadEdges) (hround : Rounding) : EditStability := by
   intro S x m hm hdpos hxpos hinv hpoly hD
@@ -612,10 +610,9 @@ theorem editStability_of (h30 : OneBlockCoeffNonneg) (hgap : SmallActivityGap)
       field_simp
     exact le_of_mul_le_mul_right (by rw [← he]; exact hUk.trans h7) hκ
 
-/-! ### Theorem 5.2 for a fixed number of vacancies (`proof.md`, lines 573–595) -/
+/-! ### Lemma 4.2(iv): a fixed number of vacancies -/
 
-/-- The deficit is positive at every positive activity when the two polynomials differ
-(`proof.md`, line 334). -/
+/-- The deficit is positive at every positive activity when the two polynomials differ. -/
 lemma deficit_pos (h30 : OneBlockCoeffNonneg) {ρ c C : ℝ} (hρ : 0 < ρ) (hc : 0 < c)
     (h5 : C5 ρ c C) (hnd : NoDefect) (Γ : Inst) (hd : 0 < Γ.d) (hne : Γ.FG ≠ Γ.FH) {x : ℝ}
     (hx : 0 < x) : 0 < Γ.deficit x := by
@@ -644,7 +641,7 @@ lemma deficit_pos (h30 : OneBlockCoeffNonneg) {ρ c C : ℝ} (hρ : 0 < ρ) (hc 
   have h4 := mul_pos hc h3
   linarith
 
-/-- `proof.md`, line 585: at a saddle with `s₀` vacancies and `s₀/r ≤ τ/4 ≤ 1/4`, one has
+/-- At a saddle with `s₀` vacancies and `s₀/r ≤ τ/4 ≤ 1/4`, one has
 `d ≤ τ x`. -/
 lemma saddle_scale_vac (hbs : BlockScale) (Γ : Inst) {k s₀ : ℕ} {x τ : ℝ}
     (hs : Γ.IsSaddle k x) (hks : k + s₀ = Γ.N) (hd : 0 < Γ.d) (hr : 0 < Γ.r) (hτ : 0 < τ)
@@ -675,7 +672,7 @@ lemma saddle_scale_vac (hbs : BlockScale) (Γ : Inst) {k s₀ : ℕ} {x τ : ℝ
     rw [← h1]; exact mul_le_mul_of_nonneg_left hsum hx.le
   linarith
 
-/-- The case `D → 0` of Theorem 5.2 (`proof.md`, lines 585–595): Lemma 4.8 applies with the
+/-- The case `D → 0` of Lemma 4.2(iv): Lemma 3.11 applies with the
 auxiliary parameter `m_* = log(1/D)`. -/
 lemma fewVacancies_small (h30 : OneBlockCoeffNonneg) (hbs : BlockScale) {ρ c C : ℝ}
     (hρ : 0 < ρ) (hc : 0 < c) (h5 : C5 ρ c C) (hnd : NoDefect) (hes : EditStability)
@@ -753,7 +750,7 @@ lemma fewVacancies_small (h30 : OneBlockCoeffNonneg) (hbs : BlockScale) {ρ c C 
     exact h1
   exact hfe s₀ hs₀ S k x a hsad hks hrt hdt (ha.tendsto_zero hmt) hedit
 
-/-- **Theorem 5.2 for a fixed number of vacancies** (`proof.md`, lines 573–595): the
+/-- **Lemma 4.2(iv)**, a fixed number of vacancies: the
 subsequence argument with the three cases `D → ∞`, `D` bounded away from `0` and `∞`,
 `D → 0`. -/
 theorem fixedVacancy_of (h30 : OneBlockCoeffNonneg) (hbs : BlockScale)
@@ -828,9 +825,9 @@ theorem fixedVacancy_of (h30 : OneBlockCoeffNonneg) (hbs : BlockScale)
     obtain ⟨n, hn⟩ := hc1.exists
     exact hbad (φ n) hn
 
-/-! ### The Fourier criterion: from (C.1) to the coefficient bounds -/
+/-! ### The Fourier criterion: from (3.4) to the coefficient bounds -/
 
-/-- Theorem 4.1, the coefficient bound (`proof.md`, line 284): `m_k(G) ≤ m_k(H)` for
+/-- Theorem 3.2, the coefficient bound: `m_k(G) ≤ m_k(H)` for
 `K ≤ k ≤ N - K`, from the interior theorem through the Fourier criterion. -/
 theorem interiorBound_of (hsad : SaddleExists) (hint : InteriorTheorem) : InteriorBound := by
   obtain ⟨K, hK⟩ := hint 1 one_pos
@@ -843,7 +840,7 @@ theorem interiorBound_of (hsad : SaddleExists) (hint : InteriorTheorem) : Interi
   exact (Inst.of G d r hreg hV).matchCount_le_of_C1 hx.1
     (hK (Inst.of G d r hreg hV) k x hx (by omega) (by show k + K ≤ d * r; omega))
 
-/-- Theorem 5.2, the coefficient bound (`proof.md`, line 571). -/
+/-- Theorem 4.3, the coefficient bound. -/
 theorem manyBlocksBound_of (hsad : SaddleExists) (hmb : ManyBlocks) : ManyBlocksBound := by
   obtain ⟨K, hK⟩ := hmb 1 one_pos
   refine ⟨K, ?_⟩
@@ -852,7 +849,7 @@ theorem manyBlocksBound_of (hsad : SaddleExists) (hmb : ManyBlocks) : ManyBlocks
   exact (Inst.of G d r hreg hV).matchCount_le_of_C1 hx.1
     (hK (Inst.of G d r hreg hV) k x hx hk0 hkN hk hrk)
 
-/-- Theorem 5.2 (`proof.md`, line 573, first sentences): a violation either has many vacancies,
+/-- Theorem 4.3: a violation either has many vacancies,
 excluded by the interior theorem, or one of finitely many numbers of vacancies. -/
 theorem manyBlocks_of (hint : InteriorTheorem) (hfv : FixedVacancy) : ManyBlocks := by
   intro ε hε
@@ -874,9 +871,9 @@ theorem manyBlocks_of (hint : InteriorTheorem) (hfv : FixedVacancy) : ManyBlocks
         (Finset.mem_range.mpr (by omega))
     exact hR (Γ.N - k) (by omega) Γ k x hx (by omega) (by omega)
 
-/-! ### Corollary 5.3 -/
+/-! ### Corollary 4.4 -/
 
-/-- Corollary 5.3 (`proof.md`, lines 597–608) from the two coefficient bounds: a violation has
+/-- Corollary 4.4 from the two coefficient bounds: a violation has
 `1 ≤ r ≤ C` and `1 ≤ N - k ≤ C`. -/
 theorem localization_of_bounds (hfix : FixedSize) (hmb : ManyBlocksBound) : Localization := by
   obtain ⟨K, hK⟩ := hmb
@@ -933,15 +930,15 @@ theorem localization_of_bounds (hfix : FixedSize) (hmb : ManyBlocksBound) : Loca
 
 /-! ### The whole chain -/
 
-/-- Theorem 4.1 from the lemma statements of Section 4 (with Lemma 4.8 expanded). -/
+/-- Theorem 3.2 from the lemma statements of Section 3 (with Lemma 3.11 expanded). -/
 theorem interiorTheorem_of_lemmas (h30 : OneBlockCoeffNonneg) (hbs : BlockScale)
     (hL2 : LargeDeficit) (hgap : SmallActivityGap) (hnd : NoDefect) (hsa : SmallActivity)
     (hmis : Mismatch) (hsb : SparseBadEdges) (hround : Rounding) (hse : SignedEdits) :
     InteriorTheorem :=
   interiorTheorem_of h30 hbs hL2 hgap hnd hsa (editStability_of h30 hgap hmis hsb hround) hse
 
-/-- **Corollary 5.3** (`proof.md`, lines 597–608) from the lemma statements of Sections 3, 4
-and 5. -/
+/-- **Corollary 4.4** from the lemma statements of Sections 2, 3
+and 4. -/
 theorem localization_of (h30 : OneBlockCoeffNonneg) (hsad : SaddleExists) (hbs : BlockScale)
     (hL2 : LargeDeficit) (hgap : SmallActivityGap) (hnd : NoDefect) (hsa : SmallActivity)
     (hmis : Mismatch) (hsb : SparseBadEdges) (hround : Rounding) (hse : SignedEdits)

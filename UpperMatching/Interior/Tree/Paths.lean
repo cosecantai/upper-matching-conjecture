@@ -1,7 +1,7 @@
 import UpperMatching.Interior.Tree.Compare
 
 /-!
-# Lemma 4.4, step 3: counting the discrepancies along paths
+# Lemma 3.5: counting the discrepancies along paths
 
 `extSum G k F v e base` is the sum of `F` over the paths with `k` edges that extend the state
 `(v, e ++ base)`; the function `F` is evaluated at the last vertex of the path and at the part
@@ -14,7 +14,7 @@ through `a` and the last edge (`triE`) or, at some earlier vertex of the path, a
 from `a` with nonadjacent ends (`uE`, summed along the path in `cumU`): `disP_le`.  Counting
 paths gives the bounds for `XT k = ∑_v extSum k (Xc 1) v [] []` (`XT_le`) and for the total
 potential `∑_v psi n v []` (`PT_le`) in terms of the numbers `Tri` of ordered triangles and
-`Ups` of ordered three-edge paths with nonadjacent ends (`proof.md`, line 345).
+`Ups` of ordered three-edge paths with nonadjacent ends.
 -/
 
 set_option linter.unusedSectionVars false
@@ -224,7 +224,7 @@ lemma Ac_Ec_Xc (v : V) : ∀ (L : List V) (n : ℕ),
     by_cases ha : G.Adj v u <;> by_cases ho : Odd n <;> simp [ha, ho] <;> omega
 
 /-- The discrepancy of the number of available children is at most the number of ancestors
-whose adjacency disagrees with odd distance (`proof.md`, line 345). -/
+whose adjacency disagrees with odd distance. -/
 lemma dl_le_Xc {d : ℕ} (hreg : ∀ v, (nbr G v).card = d) (v : V) (anc : List V)
     (hn : anc.Nodup) : dl G d v anc ≤ Xc G 1 v anc := by
   have h1 := card_av_add_Ac (G := G) v anc hn
@@ -278,7 +278,7 @@ lemma Wk_step {a : V} (base : List V) (v : V) (e : List V) (w : V) (h : Wk G a v
   · exact hw.2 (List.mem_append_left _ h1)
 
 /-- A missing odd chord from `a` gives a three-edge path from `a` with nonadjacent ends: take
-the first missing one (`proof.md`, line 345). -/
+the first missing one. -/
 theorem cumU_pos (a : V) : ∀ (L : List V) (v : V), Wk G a v L → Odd L.length → ¬ G.Adj a v →
     1 ≤ cumU G a v L
   | [], _, _, h, _ => by simp at h
@@ -632,7 +632,7 @@ lemma PT_three : PT G d 3 ≤ Tri G := by
   rw [PT_succ, PT_small hreg 2 le_rfl, mul_zero, zero_add]
   exact (Tot_le_XT hreg 2).trans (XT_two hd)
 
-/-- The total potential (`proof.md`, line 345). -/
+/-- The total potential. -/
 theorem PT_le (m : ℕ) :
     PT G d (m + 4) ≤ (m + 2) ^ 2 * d ^ (m + 1) * Tri G + (m + 2) ^ 3 * d ^ m * Ups G := by
   have hd : ∀ v, (nbr G v).card ≤ d := fun v => (hreg v).le

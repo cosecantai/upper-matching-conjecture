@@ -1,7 +1,7 @@
 import UpperMatching.Fixed.Residual.Weighted
 
 /-!
-# Residual counts (Lemma 6.6): the weighted sums of one piece at the weight `x = d`
+# Residual counts (Lemma 5.7): the weighted sums of one piece at the weight `x = d`
 
 The value at `x = d` of the matching polynomial of a complete bipartite piece `K_{a,b}` and of a
 clique `K_a`, with `a, b ≤ d + C`, compared with `d!`:
@@ -11,7 +11,7 @@ clique `K_a`, with `a, b ≤ d + C`, compared with `d!`:
   the loss of a clique cell (`(2j-1)!! ≤ √((2j)!) (2j+1)^{-1/4}`).
 
 The factorial estimate behind both is `factorial_mul_pow_self_le`:
-`j! d^d ≤ (2e)^C d! d^j e^{d-j}` for `j ≤ d + C` (`proof.md` 783: `w!/d! ≤ (e/d)^{d-w}`).
+`j! d^d ≤ (2e)^C d! d^j e^{d-j}` for `j ≤ d + C` (the estimate `w!/d! ≤ (e/d)^{d-w}` of the proof of Lemma 5.7(i)).
 -/
 
 set_option linter.unusedSectionVars false

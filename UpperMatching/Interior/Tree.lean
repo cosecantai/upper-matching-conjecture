@@ -2,7 +2,7 @@ import UpperMatching.Interior.Statements
 import UpperMatching.Interior.Tree.Low
 
 /-!
-# Lemma 4.4: the rooted-tree expansion (`proof.md`, lines 336–350)
+# Lemma 3.5: the rooted-tree expansion
 
 `treeExpansion : TreeExpansion`.  With `ℓ_j = j [z^j] (log F_H - log F_G)`:
 `ℓ_1 = ℓ_2 = 0`, `ℓ_3 = 3T`, `|ℓ_4 - U/2| ≤ C₀ d T`,
@@ -49,7 +49,7 @@ lemma abs_cast_le {z : ℤ} {K : ℕ} (h : z.natAbs ≤ K) : |(z : ℝ)| ≤ (K 
   rw [← Int.cast_abs, Int.abs_eq_natAbs]
   exact_mod_cast h
 
-/-- The crude bound of `proof.md`, line 341. -/
+/-- The crude bound in the proof of Lemma 3.5. -/
 lemma abs_logDerivCoeff_le (hd : ∀ v, (nbr G v).card ≤ d) (j : ℕ) (hj : 1 ≤ j) :
     |((logDerivCoeff (matchPoly G Finset.univ) j : ℚ) : ℝ)|
       ≤ 4 ^ j * (d : ℝ) ^ j * (Fintype.card V : ℝ) / 2 := by
@@ -189,7 +189,7 @@ lemma ell_eq (Γ : Inst) (j : ℕ) (hj : 1 ≤ j) :
 
 end Tree
 
-/-- **The rooted-tree expansion of Lemma 4.4** (`proof.md`, lines 336–350). -/
+/-- **The rooted-tree expansion of Lemma 3.5**. -/
 theorem treeExpansion : TreeExpansion := by
   refine ⟨200000, 128, by norm_num, by norm_num, fun Γ => ?_⟩
   have hreg := Tree.card_nbr_inst Γ

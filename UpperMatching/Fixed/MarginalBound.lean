@@ -1,12 +1,12 @@
 import UpperMatching.Fixed.Reveal
 
 /-!
-# Section 6.1: the marginal bound (Lemma 6.2, (D.2))
+# Section 5.1: the marginal bound (Lemma 5.2(iii))
 
-This file proves `marginalBound : MarginalBound` (`proof.md` lines 645–648, proof 659–663):
+This file proves `marginalBound : MarginalBound`:
 `∑_{i,j} (M_ij - P_ij)² / (M_ij + P_ij) ≤ 32 B₀(Ω)` when all degrees are at least `4`.
 
-## The route (that of the source)
+## The route
 
 Fix a row `i`, a column `j` and a retention probability `p ∈ [1/2, 1]`.  Put
 `X = 1[i ∈ R, j ∈ σR] Q_ij` and `Y = 1[i ∈ R, j ∈ σR] U_ij`.
@@ -21,7 +21,7 @@ Fix a row `i`, a column `j` and a retention probability `p ∈ [1/2, 1]`.  Put
   (`revealE_cs`) with `𝔼 (X - Y) = γ d (M_ij - P_ij)`, `γ d ≥ p / 2`, and
   `𝔼 (X + Y) ≤ 2 p (M_ij + P_ij)` gives `𝔼 [(X - Y)² / (X + Y)] ≥ (p / 8) (M - P)² / (M + P)`
   (`entry_bound`).
-* Summing over `i, j` and using the second inequality of (D.1): `J(p) ≥ (p / 16) S` on
+* Summing over `i, j` and using the second inequality of Lemma 5.2(ii): `J(p) ≥ (p / 16) S` on
   `[1/2, 1]`; integrating `J(p) / p` over this interval gives `B₀ ≥ S / 32`.
 
 The lemmas on `revealE` (`revealE_mono`, `revealE_cs`, linearity) are also used in
@@ -564,7 +564,7 @@ end Main
 end Marginal
 
 open Reveal Marginal in
-/-- **Lemma 6.2, (D.2)**: `∑_{i,j} (M_ij - P_ij)² / (M_ij + P_ij) ≤ 32 B₀(Ω)` when all degrees
+/-- **Lemma 5.2(iii)**: `∑_{i,j} (M_ij - P_ij)² / (M_ij + P_ij) ≤ 32 B₀(Ω)` when all degrees
 are at least `4`. -/
 theorem marginalBound : MarginalBound := by
   refine ⟨4, ?_⟩
