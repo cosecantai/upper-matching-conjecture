@@ -1,17 +1,34 @@
-# upper-matching-conjecture
+# The Upper Matching Conjecture for all sufficiently large graphs
 
-Proof of the upper matching conjecture for all but finitely many regular graphs: there is an
-absolute constant `n₀` such that for every `n ≥ n₀`, every `d` with `2d ∣ n` and every `k`, a
-`d`-regular graph on `n` vertices has at most as many matchings with `k` edges as the disjoint
-union of `n/(2d)` copies of the complete bipartite graph `K_{d,d}`. The constant `n₀` does not
-depend on `d`; it is not explicit. The conjecture for the orders below `n₀` remains open.
+**One cutoff for every degree and matching size, formally verified in Lean 4.**
 
-This repository contains the paper and a Lean 4 (Mathlib) formalization of the theorem.
+There is an absolute constant `n₀` such that for every `n ≥ n₀`, every positive
+degree `d` with `2d ∣ n`, and every matching size `k`, any `d`-regular graph on
+`n` vertices has at most as many `k`-edge matchings as the disjoint union of
+`n/(2d)` copies of `K_{d,d}`. This includes nonbipartite graphs.
 
-| | |
+[Davies, Jenssen and Perkins](https://arxiv.org/abs/2004.06695) proved the result
+with a threshold that could depend on `d`. The theorem here gives a single
+threshold even when `d` grows with `n`. The proof gives no numerical value for
+`n₀`, and the full all-orders conjecture remains open.
+
+| Resource | Link |
 |---|---|
-| Paper | [`paper/upper_matching.pdf`](paper/upper_matching.pdf) |
-| Lean theorem | `UpperMatching.upper_matching_of_large_order` in [`UpperMatching/Main.lean`](UpperMatching/Main.lean) |
+| Paper | [The upper matching conjecture for all but finitely many regular graphs](paper/upper_matching.pdf) |
+| Lean 4 / Mathlib proof | [`UpperMatching.upper_matching_of_large_order`](UpperMatching/Main.lean) |
+| Versioned release | [v1.0](https://github.com/cosecantai/upper-matching-conjecture/releases/tag/v1.0) |
+
+## Related results
+
+- **Kahn’s independent-set conjecture, at every admissible order.** The same
+  union of complete bipartite graphs maximizes the number of independent sets
+  of each size among regular graphs of the given degree and order.
+  [Paper and Lean proof](https://github.com/cosecantai/kahns-conjecture)
+- **Near-perfect matchings, at every admissible order.** For `d ≥ 3` and
+  `r ≥ 2`, a separate, independently reviewed result proves the upper matching
+  inequality at sizes `dr − 1` and `dr − 2`. The review covers the written
+  proof and its finite certificates.
+  [Cosecant proof and review](https://cosecant.ai/evidence/ea2a503e-7777-5a92-f593-9e856c8d294c?workspace=ws-9412bb5fc65f1424efedce8227062591)
 
 ## The theorem (`UpperMatching/Main.lean`)
 
