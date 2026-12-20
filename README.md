@@ -12,6 +12,13 @@ with a threshold that could depend on `d`. The theorem here gives a single
 threshold even when `d` grows with `n`. The proof gives no numerical value for
 `n₀`, and the full all-orders conjecture remains open.
 
+> **[Breaking the Square-Root Barrier for Upper Matching](paper/breaking_the_square_root_barrier.pdf)** · [LaTeX source](paper/breaking_the_square_root_barrier.tex)
+>
+> Why does a square root appear when we estimate the number of matchings of
+> a given size? This two-page note works through an example with disjoint
+> four-cycles and explains how the [Lean 4 theorem](UpperMatching/Main.lean)
+> reduces the earlier factor $2\sqrt{n}$ to the sharp factor $1$ for all $n \ge n_0$.
+
 | Resource | Link |
 |---|---|
 | Paper | [The upper matching conjecture for all but finitely many regular graphs](paper/upper_matching.pdf) |

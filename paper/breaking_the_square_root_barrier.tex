@@ -1,0 +1,163 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+
+\newcommand{\repo}{https://github.com/cosecantai/upper-matching-conjecture}
+\newcommand{\leanfile}[2]{\href{\repo/blob/v1.0/UpperMatching/#1.lean}{#2}}
+
+\title[The square-root barrier for upper matching]{Breaking the Square-Root Barrier for Upper Matching}
+\subjclass[2020]{05C70, 05C35, 05A16}
+\keywords{regular graph, matching polynomial, upper matching conjecture, Fourier inversion}
+\thanks{Companion to the paper of Sidhartha Mani and Pranjal Mittal~\cite{MM}.}
+
+\begin{document}
+
+\begin{abstract}
+Among $d$-regular graphs on $n$ vertices, with $2d\mid n$, the upper matching
+conjecture predicts that a union of copies of $K_{d,d}$ maximizes the number
+of matchings of each size. A bound on the matching polynomial at every
+positive argument gives the conjectured inequality up to a factor of
+$2\sqrt n$. We show that a loss of order $\sqrt n$ is inherent in extracting
+a coefficient from this bound using only nonnegativity of the coefficients.
+For a union of four-cycles we compute the optimal loss asymptotically.
+We explain how the theorem of Mani and Mittal gives the sharp factor of
+one for all sufficiently large orders, uniformly in the degree and the
+matching size.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite simple $d$-regular graph on $n=2dr$ vertices, where
+$d,r\ge1$, and let $H=rK_{d,d}$ be the disjoint union of $r$ complete
+bipartite graphs with $d$ vertices on each side. Write $m_k(G)$ for the
+number of matchings of size $k$ in $G$ and $F_G(z)=\sum_{k\ge0}m_k(G)z^k$
+for its matching polynomial. The upper matching conjecture asks whether $m_k(G)\le m_k(H)$ for all~$k$.
+
+\subsection*{Background}
+Davies, Jenssen, Perkins and Roberts
+\cite[Theorems~3 and~4]{DJPR17} proved that
+\begin{equation}\label{eq:djpr}
+  F_G(x)\le F_H(x) \quad (x>0),
+  \qquad m_k(G)\le 2\sqrt n\,m_k(H) \quad (k\ge0).
+\end{equation}
+Davies, Jenssen and Perkins \cite[Theorem~3]{DJP21} obtained the exact bound
+for each fixed $d$ once $n$ reaches a threshold $N(d)$. The next theorem gives one threshold even when the degree grows with the order. For instance, it covers every sufficiently large $d$ when $n=4d$.
+
+\begin{theorem}[Mani and Mittal {\cite[Theorem~1.1]{MM}}]\label{thm:main}
+There is an absolute constant $n_0$ such that for every $G$ as above with
+$n\ge n_0$ and every integer $k\ge0$,
+\[
+  m_k(G)\le m_k(H).
+\]
+\end{theorem}
+
+The theorem applies to nonbipartite graphs as well. Equality holds for
+$G=H$. The proof gives no numerical value for $n_0$, and the conjecture
+for all orders remains open.
+
+\subsection*{From polynomial values to coefficients}
+
+For $x>0$, give each matching $M$ of a graph $J$ probability $x^{|M|}/F_J(x)$.
+The probability of size $k$ is $p_J(k;x)=m_k(J)x^k/F_J(x)$. For $0\le k\le dr$,
+\begin{equation}\label{eq:loss}
+  \frac{m_k(G)}{m_k(H)}
+  =\frac{F_G(x)}{F_H(x)}\,\frac{p_G(k;x)}{p_H(k;x)}
+  \le\frac{1}{p_H(k;x)}.
+\end{equation}
+The inequality uses $F_G(x)\le F_H(x)$ and $p_G(k;x)\le1$. For $1\le k\le dr$,
+one can choose $x$ with $p_H(k;x)\ge1/(2\sqrt n)$ \cite[Lemma~2]{DJPR17},
+which gives the second bound in \eqref{eq:djpr}. At $k=0$ both counts are one.
+
+The estimate in \eqref{eq:loss} discards all information about the distribution
+of the matching size in $G$. We first quantify the cost of this step and
+then explain how the proof of Theorem~\ref{thm:main} uses both distributions.
+
+\section{The square-root loss}
+
+Consider all real polynomials $P$ with nonnegative coefficients satisfying $P(x)\le F_H(x)$
+for all $x>0$. The largest possible coefficient of $z^k$ is
+\[
+ B_k=\inf_{x>0}x^{-k}F_H(x).
+\]
+Indeed, if $c_k$ denotes this coefficient, then $c_kx^k\le P(x)\le F_H(x)$.
+Conversely, $P(z)=B_kz^k$ attains the bound. For $k>0$ this monomial lacks the constant term of a matching polynomial.
+
+\begin{proposition}\label{prop:cycles}
+Let $H=rK_{2,2}$, $n=4r$ and $a=(2+2\sqrt2)^{-1}$. As $r\to\infty$,
+\[
+  \frac{B_r}{m_r(H)}
+  =\inf_{x>0}\frac{1}{p_H(r;x)}
+  \sim\sqrt{\pi a n}.
+\]
+\end{proposition}
+
+\begin{proof}
+One four-cycle has polynomial $b(x)=1+4x+2x^2$. Since $F_H=b^r$,
+\[
+  B_r=\inf_{x>0}(x^{-1}+4+2x)^r=(4+2\sqrt2)^r.
+\]
+At the minimizer $x=1/\sqrt2$, the matching size in one block minus one
+takes values $-1,0,1$ with probabilities $a,1-2a,a$. Independence of
+the blocks and Fourier inversion give
+\[
+  p_H(r;1/\sqrt2)=\frac1{2\pi}\int_{-\pi}^{\pi}
+       \bigl(1-2a(1-\cos t)\bigr)^r\,dt
+       \sim\frac{1}{\sqrt{4\pi ar}}.
+\]
+With $t=u/\sqrt r$ the integrand tends to $e^{-au^2}$. For $|t|\le\pi$ the base is positive and
+$1-\cos t\ge2t^2/\pi^2$, so $e^{-4au^2/\pi^2}$ dominates the rescaled
+integrand extended by zero. Dominated convergence gives the asymptotic.
+Taking reciprocals gives the result since $n=4r$.
+\end{proof}
+
+\section{Recovering the exact inequality}\label{sec:exact}
+
+Keeping both probabilities in \eqref{eq:loss} yields
+\[
+  x^k\bigl(m_k(H)-m_k(G)\bigr)
+    =(F_H-F_G)p_H-F_G(p_G-p_H),
+\]
+where the polynomials are evaluated at $x$ and the probabilities at $(k;x)$.
+In the interior range, Mani and Mittal \cite{MM} choose $x$ so that the mean
+size in $H$ is $k$. Fourier inversion and stability estimates bound the second
+term by the first even when the two polynomial values are close.
+
+Together with estimates near the endpoints, this shows that any
+counterexample has both $r$ and $L=dr-k$ between $1$ and an absolute constant
+$C$ \cite[Corollary~4.4]{MM}. For each such pair, the inequality holds once
+$d\ge d_0(r,L)$ \cite[Theorem~5.1]{MM}. The maximum of $2r\,d_0(r,L)$ over
+these finitely many pairs gives the uniform cutoff in Theorem~\ref{thm:main}.
+
+\subsection*{Formal verification}
+The \href{\repo/releases/tag/v1.0}{Lean~4 proof} of Theorem~\ref{thm:main}
+combines the \leanfile{Interior/Localization}{localization bound}
+and the \leanfile{Fixed/FixedParameters}{fixed-parameter estimate}.
+The corresponding declaration in \texttt{UpperMatching/Main.lean} is
+\begin{center}
+  \leanfile{Main}{\texttt{UpperMatching.upper\_matching\_of\_large\_order}}.
+\end{center}
+
+\begin{thebibliography}{DJPR17}
+\bibitem[DJPR17]{DJPR17}
+E. Davies, M. Jenssen, W. Perkins and B. Roberts,
+\href{https://arxiv.org/abs/1508.04675}{\emph{Independent sets, matchings, and occupancy fractions}},
+J. Lond. Math. Soc. \textbf{96} (2017), 47--66.
+\bibitem[DJP21]{DJP21}
+E. Davies, M. Jenssen and W. Perkins,
+\href{https://arxiv.org/abs/2004.06695}{\emph{A proof of the upper matching conjecture for large graphs}},
+J. Combin. Theory Ser. B \textbf{151} (2021), 393--416.
+\bibitem[MM]{MM}
+S. Mani and P. Mittal,
+\href{\repo/blob/v1.0/paper/upper_matching.pdf}{\emph{The upper matching conjecture for all but finitely many regular graphs}}.
+\end{thebibliography}
+\end{document}
